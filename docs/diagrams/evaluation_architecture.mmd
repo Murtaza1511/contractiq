@@ -1,0 +1,17 @@
+flowchart LR
+  subgraph isolated [Not on the serving path]
+    labels[CUAD development labels]
+    v1[v1 strict score]
+    v21[v2.1 normalized score]
+    evidence[Evidence rates]
+    labels --> v1
+    labels --> v21
+    labels --> evidence
+  end
+  predictions[Stored predictions] --> v1
+  predictions --> v21
+  predictions --> evidence
+  v1 --> report[Research report]
+  v21 --> report
+  evidence --> report
+  sealed[Official test files] --> hash[SHA-256 check only]

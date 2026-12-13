@@ -1,0 +1,12 @@
+flowchart TD
+  request[Create extraction] --> room{serving budget has room?}
+  room -->|no| exhausted[409 budget_exhausted]
+  room -->|unset| missing[503 budget_not_configured]
+  room -->|yes| hold[BEGIN IMMEDIATE reservation]
+  hold --> call[Provider call]
+  call --> known{provider cost returned?}
+  known -->|yes, non-negative| debit[Debit that cost and commit]
+  known -->|missing or negative| reserveDebit[Debit the reserve]
+  call --> uncertain[outcome_unknown]
+  uncertain --> keep[Hold stays on the cap]
+  debit --> release[Unused reserve released]

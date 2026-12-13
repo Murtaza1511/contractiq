@@ -1,0 +1,15 @@
+stateDiagram-v2
+  [*] --> queued
+  queued --> reserved: worker claims lease
+  queued --> failed: rejected before dispatch
+  reserved --> running: dispatch recorded
+  reserved --> queued: lease expired before dispatch
+  reserved --> outcome_unknown: lease expired after dispatch
+  reserved --> failed: local failure
+  running --> completed: result stored
+  running --> failed: local or provider failure
+  running --> outcome_unknown: response not finalized
+  running --> queued: undispatched recovery
+  outcome_unknown --> completed: local reconcile of stored response
+  completed --> [*]
+  failed --> [*]

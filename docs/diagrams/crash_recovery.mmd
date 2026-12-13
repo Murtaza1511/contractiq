@@ -1,0 +1,11 @@
+flowchart TD
+  start[Worker starts] --> scan[Expired leases]
+  scan --> dispatched{provider_dispatched?}
+  dispatched -->|no| requeue[queued and release reservation]
+  dispatched -->|yes, no stored response| unknown1[outcome_unknown provider_outcome_unconfirmed]
+  dispatched -->|yes, response stored| unknown2[outcome_unknown response_not_finalized]
+  unknown1 --> stop[Do not call the provider again]
+  unknown2 --> reconcile[Admin reconcile checks generation id and document hash]
+  reconcile --> ok{assembly succeeds?}
+  ok -->|yes| done[completed and settle]
+  ok -->|no| reject[409 reconcile_rejected, hold stays]

@@ -1,0 +1,15 @@
+{
+  "Document Name": ["this agreement", "agreement"],
+  "Parties": ["parties", "between"],
+  "Agreement Date": ["dated", "entered into", "agreement date"],
+  "Effective Date": ["effective date", "effective as of"],
+  "Expiration Date": ["expiration", "shall expire", "term of"],
+  "Renewal Term": ["renewal", "renew", "successive"],
+  "Notice Period To Terminate Renewal": ["prior written notice", "notice of non-renewal", "notice period"],
+  "Governing Law": ["governing law", "governed by", "laws of"],
+  "Anti-Assignment": ["assignment", "assign"],
+  "Cap On Liability": ["limitation of liability", "aggregate liability", "liability"],
+  "Termination For Convenience": ["termination for convenience", "terminate for convenience", "for convenience"],
+  "License Grant": ["hereby grants", "license"],
+  "Audit Rights": ["audit", "books and records", "inspect"]
+}

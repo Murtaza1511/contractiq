@@ -1,0 +1,11 @@
+flowchart TD
+  upload[POST /api/v1/documents] --> name[safe PDF filename]
+  name --> space[free-space check]
+  space --> size[size cap]
+  size --> hash[SHA-256]
+  hash --> owned{tenant already owns this hash?}
+  owned -->|yes| duplicate[200 duplicate]
+  owned -->|no| quota[document and storage quota]
+  quota --> blob[atomic write under blobs]
+  blob --> row[documents.sqlite row]
+  row --> created[201 document id]

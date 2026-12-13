@@ -1,0 +1,168 @@
+name: contractiq
+
+x-service-limits: &service-limits
+  read_only: true
+  tmpfs:
+    - /tmp:mode=1777,size=67108864
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+  deploy:
+    resources:
+      limits:
+        cpus: "1.0"
+        memory: 1G
+        pids: 256
+
+services:
+  storage-init:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: contractiq:local
+    user: "0:0"
+    entrypoint: ["/usr/local/bin/contractiq-init-storage"]
+    environment:
+      CONTRACTIQ_DATA_DIR: /var/lib/contractiq
+    volumes:
+      - contractiq-data:/var/lib/contractiq
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777,size=67108864
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETUID
+      - SETGID
+    security_opt:
+      - no-new-privileges:true
+    network_mode: none
+    restart: "no"
+
+  api:
+    image: contractiq:local
+    user: "10001:10001"
+    init: true
+    command:
+      - python
+      - -m
+      - uvicorn
+      - contractiq.api.main:create_app
+      - --factory
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+    depends_on:
+      storage-init:
+        condition: service_completed_successfully
+    environment:
+      CONTRACTIQ_DATA_DIR: /var/lib/contractiq
+      CONTRACTIQ_SERVICE_USER: contractiq
+      CONTRACTIQ_LOG_LEVEL: INFO
+      HOME: /tmp
+      CONTRACTIQ_TENANT_MAX_DAILY_JOBS: "200"
+      CONTRACTIQ_TENANT_MAX_ACTIVE_JOBS: "20"
+      CONTRACTIQ_TENANT_MAX_DOCUMENTS: "1000"
+      CONTRACTIQ_TENANT_MAX_STORED_BYTES: "1073741824"
+      CONTRACTIQ_UPLOAD_MAX_BYTES: "67108864"
+    env_file:
+      - docker/staging.env
+    networks:
+      - proxy
+    volumes:
+      - contractiq-data:/var/lib/contractiq
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen("http://127.0.0.1:8000/ready", timeout=2)
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 15s
+    restart: unless-stopped
+    stop_grace_period: 20s
+    <<: *service-limits
+
+  worker:
+    image: contractiq:local
+    user: "10001:10001"
+    init: true
+    command:
+      - python
+      - -m
+      - contractiq.api.worker
+    depends_on:
+      storage-init:
+        condition: service_completed_successfully
+    environment:
+      CONTRACTIQ_DATA_DIR: /var/lib/contractiq
+      CONTRACTIQ_SERVICE_USER: contractiq
+      CONTRACTIQ_LOG_LEVEL: INFO
+      HOME: /tmp
+      CONTRACTIQ_TENANT_MAX_DAILY_JOBS: "200"
+      CONTRACTIQ_TENANT_MAX_ACTIVE_JOBS: "20"
+      CONTRACTIQ_TENANT_MAX_DOCUMENTS: "1000"
+      CONTRACTIQ_TENANT_MAX_STORED_BYTES: "1073741824"
+      CONTRACTIQ_UPLOAD_MAX_BYTES: "67108864"
+    env_file:
+      - docker/staging.env
+      - docker/staging.worker.env
+    networks:
+      - egress
+    volumes:
+      - contractiq-data:/var/lib/contractiq
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import json, os, pathlib; payload = json.loads(pathlib.Path("/var/lib/contractiq/serving/worker.json").read_text()); os.kill(int(payload["pid"]), 0)
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 20s
+    restart: on-failure
+    stop_grace_period: 190s
+    <<: *service-limits
+
+  proxy:
+    image: caddy:2.10.2@sha256:c3d7ee5d2b11f9dc54f947f68a734c84e9c9666c92c88a7f30b9cba5da182adb
+    user: "0:0"
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["cp /usr/bin/caddy /tmp/caddy && exec /tmp/caddy run --config /etc/caddy/Caddyfile --adapter caddyfile"]
+    networks:
+      - proxy
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:8443:8443"
+    volumes:
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777,exec,size=67108864
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+networks:
+  proxy:
+  egress:
+
+volumes:
+  contractiq-data:
+  caddy-data:
+  caddy-config:

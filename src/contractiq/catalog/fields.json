@@ -1,0 +1,375 @@
+{
+  "version": "cuad-v1",
+  "attribution": "Field text from CUAD v1 (The Atticus Project), CC BY 4.0. https://www.atticusprojectai.org/cuad",
+  "fields": [
+    {
+      "field_id": "Document Name",
+      "task": "normalized_value",
+      "description": "The name of the contract",
+      "answer_format": "Contract Name",
+      "group": null,
+      "active": true,
+      "notes": null
+    },
+    {
+      "field_id": "Parties",
+      "task": "normalized_value",
+      "description": "The two or more parties who signed the contract",
+      "answer_format": "Entity or individual names",
+      "group": null,
+      "active": true,
+      "notes": null
+    },
+    {
+      "field_id": "Agreement Date",
+      "task": "normalized_value",
+      "description": "The date of the contract",
+      "answer_format": "Date (mm/dd/yyyy)",
+      "group": "1",
+      "active": true,
+      "notes": null
+    },
+    {
+      "field_id": "Effective Date",
+      "task": "normalized_value",
+      "description": "The date when the contract is effective",
+      "answer_format": "Date (mm/dd/yyyy)",
+      "group": "1",
+      "active": true,
+      "notes": null
+    },
+    {
+      "field_id": "Expiration Date",
+      "task": "normalized_value",
+      "description": "On what date will the contract's initial term expire?",
+      "answer_format": "Date (mm/dd/yyyy) / Perpetual",
+      "group": "1",
+      "active": true,
+      "notes": null
+    },
+    {
+      "field_id": "Renewal Term",
+      "task": "normalized_value",
+      "description": "What is the renewal term after the initial term expires? This includes automatic extensions and unilateral extensions with prior notice.",
+      "answer_format": "[Successive] number of years/months / Perpetual",
+      "group": "1",
+      "active": true,
+      "notes": null
+    },
+    {
+      "field_id": "Notice Period To Terminate Renewal",
+      "task": "normalized_value",
+      "description": "What is the notice period required to terminate renewal?",
+      "answer_format": "Number of days/months/year(s)",
+      "group": "1",
+      "active": true,
+      "notes": null
+    },
+    {
+      "field_id": "Governing Law",
+      "task": "normalized_value",
+      "description": "Which state/country's law governs the interpretation of the contract?",
+      "answer_format": "Name of a US State / non-US Province, Country",
+      "group": null,
+      "active": true,
+      "notes": null
+    },
+    {
+      "field_id": "Most Favored Nation",
+      "task": "clause_presence",
+      "description": "Is there a clause that if a third party gets better terms on the licensing or sale of technology/goods/services described in the contract, the buyer of such technology/goods/services under the contract shall be entitled to those better terms?",
+      "answer_format": "Yes/No",
+      "group": null,
+      "active": false,
+      "notes": null
+    },
+    {
+      "field_id": "Competitive Restriction Exception",
+      "task": "clause_presence",
+      "description": "This category includes the exceptions or carveouts to Non-Compete, Exclusivity and No-Solicit of Customers above.",
+      "answer_format": "Yes/No",
+      "group": "2",
+      "active": false,
+      "notes": null
+    },
+    {
+      "field_id": "Non-Compete",
+      "task": "clause_presence",
+      "description": "Is there a restriction on the ability of a party to compete with the counterparty or operate in a certain geography or business or technology sector?",
+      "answer_format": "Yes/No",
+      "group": "2",
+      "active": false,
+      "notes": null
+    },
+    {
+      "field_id": "Exclusivity",
+      "task": "clause_presence",
+      "description": "Is there an exclusive dealing commitment with the counterparty? This includes a commitment to procure all \u201crequirements\u201d from one party of certain technology, goods, or services or a prohibition on licensing or selling technology, goods or services to third parties, or a prohibition on collaborating or working with other parties), whether during the contract or after the contract ends (or both).",
+      "answer_format": "Yes/No",
+      "group": "2",
+      "active": false,
+      "notes": null
+    },
+    {
+      "field_id": "No-Solicit Of Customers",
+      "task": "clause_presence",
+      "description": "Is a party restricted from contracting or soliciting customers or partners of the counterparty, whether during the contract or after the contract ends (or both)?",
+      "answer_format": "Yes/No",
+      "group": "2",
+      "active": false,
+      "notes": null
+    },
+    {
+      "field_id": "No-Solicit Of Employees",
+      "task": "clause_presence",
+      "description": "Is there a restriction on a party\u2019s soliciting or hiring employees and/or contractors from the counterparty, whether during the contract or after the contract ends (or both)?",
+      "answer_format": "Yes/No",
+      "group": null,
+      "active": false,
+      "notes": null
+    },
+    {
+      "field_id": "Non-Disparagement",
+      "task": "clause_presence",
+      "description": "Is there a requirement on a party not to disparage the counterparty?",
+      "answer_format": "Yes/No",
+      "group": null,
+      "active": false,
+      "notes": null
+    },
+    {
+      "field_id": "Termination For Convenience",
+      "task": "clause_presence",
+      "description": "Can a party terminate this contract without cause (solely by giving a notice and allowing a waiting period to expire)?",
+      "answer_format": "Yes/No",
+      "group": null,
+      "active": true,
+      "notes": null
+    },
+    {
+      "field_id": "Rofr/Rofo/Rofn",
+      "task": "clause_presence",
+      "description": "Is there a clause granting one party a right of first refusal, right of first offer or right of first negotiation to purchase, license, market, or distribute equity interest, technology, assets, products or services?",
+      "answer_format": "Yes/No",
+      "group": null,
+      "active": false,
+      "notes": null
+    },
+    {
+      "field_id": "Change Of Control",
+      "task": "clause_presence",
+      "description": "Does one party have the right to terminate or is consent or notice required of the counterparty if such party undergoes a change of control, such as a merger, stock sale, transfer of all or substantially all of its assets or business, or assignment by operation of law?",
+      "answer_format": "Yes/No",
+      "group": "3",
+      "active": false,
+      "notes": null
+    },
+    {
+      "field_id": "Anti-Assignment",
+      "task": "clause_presence",
+      "description": "Is consent or notice required of a party if the contract is assigned to a third party?",
+      "answer_format": "Yes/No",
+      "group": "3",
+      "active": true,
+      "notes": null
+    },
+    {
+      "field_id": "Revenue/Profit Sharing",
+      "task": "clause_presence",
+      "description": "Is one party required to share revenue or profit with the counterparty for any technology, goods, or services?",
+      "answer_format": "Yes/No",
+      "group": null,
+      "active": false,
+      "notes": null
+    },
+    {
+      "field_id": "Price Restrictions",
+      "task": "clause_presence",
+      "description": "Is there a restriction on the ability of a party to raise or reduce prices of technology, goods, or services provided?",
+      "answer_format": "Yes/No",
+      "group": null,
+      "active": false,
+      "notes": null
+    },
+    {
+      "field_id": "Minimum Commitment",
+      "task": "clause_presence",
+      "description": "Is there a minimum order size or minimum amount or units per-time period that one party must buy from the counterparty under the contract?",
+      "answer_format": "Yes/No",
+      "group": null,
+      "active": false,
+      "notes": null
+    },
+    {
+      "field_id": "Volume Restriction",
+      "task": "clause_presence",
+      "description": "Is there a fee increase or consent requirement, etc. if one party\u2019s use of the product/services exceeds certain threshold?",
+      "answer_format": "Yes/No",
+      "group": null,
+      "active": false,
+      "notes": null
+    },
+    {
+      "field_id": "Ip Ownership Assignment",
+      "task": "clause_presence",
+      "description": "Does intellectual property created by one party become the property of the counterparty, either per the terms of the contract or upon the occurrence of certain events?",
+      "answer_format": "Yes/No",
+      "group": null,
+      "active": false,
+      "notes": null
+    },
+    {
+      "field_id": "Joint Ip Ownership",
+      "task": "clause_presence",
+      "description": "Is there any clause providing for joint or shared ownership of intellectual property between the parties to the contract?",
+      "answer_format": "Yes/No",
+      "group": null,
+      "active": false,
+      "notes": null
+    },
+    {
+      "field_id": "License Grant",
+      "task": "clause_presence",
+      "description": "Does the contract contain a license granted by one party to its counterparty?",
+      "answer_format": "Yes/No",
+      "group": "4",
+      "active": true,
+      "notes": null
+    },
+    {
+      "field_id": "Non-Transferable License",
+      "task": "clause_presence",
+      "description": "Does the contract limit the ability of a party to transfer the license being granted to a third party?",
+      "answer_format": "Yes/No",
+      "group": "4",
+      "active": false,
+      "notes": null
+    },
+    {
+      "field_id": "Affiliate License-Licensor",
+      "task": "clause_presence",
+      "description": "Does the contract contain a license grant by affiliates of the licensor or that includes intellectual property of affiliates of the licensor?",
+      "answer_format": "Yes/No",
+      "group": "4",
+      "active": false,
+      "notes": null
+    },
+    {
+      "field_id": "Affiliate License-Licensee",
+      "task": "clause_presence",
+      "description": "Does the contract contain a license grant to a licensee (incl. sublicensor) and the affiliates of such licensee/sublicensor?",
+      "answer_format": "Yes/No",
+      "group": "4",
+      "active": false,
+      "notes": "category_descriptions.csv leaves the answer format blank. The CSV stores Yes/No."
+    },
+    {
+      "field_id": "Unlimited/All-You-Can-Eat-License",
+      "task": "clause_presence",
+      "description": "Is there a clause granting one party an \u201centerprise,\u201d \u201call you can eat\u201d or unlimited usage license?",
+      "answer_format": "Yes/No",
+      "group": "4",
+      "active": false,
+      "notes": null
+    },
+    {
+      "field_id": "Irrevocable Or Perpetual License",
+      "task": "clause_presence",
+      "description": "Does the contract contain a license grant that is irrevocable or perpetual?",
+      "answer_format": "Yes/No",
+      "group": "4",
+      "active": false,
+      "notes": null
+    },
+    {
+      "field_id": "Source Code Escrow",
+      "task": "clause_presence",
+      "description": "Is one party required to deposit its source code into escrow with a third party, which can be released to the counterparty upon the occurrence of certain events (bankruptcy, insolvency, etc.)?",
+      "answer_format": "Yes/No",
+      "group": null,
+      "active": false,
+      "notes": null
+    },
+    {
+      "field_id": "Post-Termination Services",
+      "task": "clause_presence",
+      "description": "Is a party subject to obligations after the termination or expiration of a contract, including any post-termination transition, payment, transfer of IP, wind-down, last-buy, or similar commitments?",
+      "answer_format": "Yes/No",
+      "group": "5",
+      "active": false,
+      "notes": null
+    },
+    {
+      "field_id": "Audit Rights",
+      "task": "clause_presence",
+      "description": "Does a party have the right to audit the books, records, or physical locations of the counterparty to ensure compliance with the contract?",
+      "answer_format": "Yes/No",
+      "group": "5",
+      "active": true,
+      "notes": null
+    },
+    {
+      "field_id": "Uncapped Liability",
+      "task": "clause_presence",
+      "description": "Is a party\u2019s liability uncapped upon the breach of its obligation in the contract? This also includes uncap liability for a particular type of breach such as IP infringement or breach of confidentiality obligation.",
+      "answer_format": "Yes/No",
+      "group": "6",
+      "active": false,
+      "notes": null
+    },
+    {
+      "field_id": "Cap On Liability",
+      "task": "clause_presence",
+      "description": "Does the contract include a cap on liability upon the breach of a party\u2019s obligation? This includes time limitation for the counterparty to bring claims or maximum amount for recovery.",
+      "answer_format": "Yes/No",
+      "group": "6",
+      "active": true,
+      "notes": null
+    },
+    {
+      "field_id": "Liquidated Damages",
+      "task": "clause_presence",
+      "description": "Does the contract contain a clause that would award either party liquidated damages for breach or a fee upon the termination of a contract (termination fee)?",
+      "answer_format": "Yes/No",
+      "group": null,
+      "active": false,
+      "notes": null
+    },
+    {
+      "field_id": "Warranty Duration",
+      "task": "clause_presence",
+      "description": "What is the duration of any warranty against defects or errors in technology, products, or services provided under the contract?",
+      "answer_format": "Number of months or years",
+      "group": null,
+      "active": false,
+      "notes": "category_descriptions.csv calls the answer a duration. The master CSV stores Yes/No. The catalog follows the CSV."
+    },
+    {
+      "field_id": "Insurance",
+      "task": "clause_presence",
+      "description": "Is there a requirement for insurance that must be maintained by one party for the benefit of the counterparty?",
+      "answer_format": "Yes/No",
+      "group": null,
+      "active": false,
+      "notes": null
+    },
+    {
+      "field_id": "Covenant Not To Sue",
+      "task": "clause_presence",
+      "description": "Is a party restricted from contesting the validity of the counterparty\u2019s ownership of intellectual property or otherwise bringing a claim against the counterparty for matters unrelated to the contract?",
+      "answer_format": "Yes/No",
+      "group": null,
+      "active": false,
+      "notes": null
+    },
+    {
+      "field_id": "Third Party Beneficiary",
+      "task": "clause_presence",
+      "description": "Is there a non-contracting party who is a beneficiary to some or all of the clauses in the contract and therefore can enforce its rights against a contracting party?",
+      "answer_format": "Yes/No",
+      "group": null,
+      "active": false,
+      "notes": null
+    }
+  ]
+}

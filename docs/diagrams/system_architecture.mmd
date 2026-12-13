@@ -1,0 +1,20 @@
+flowchart TB
+  subgraph research [Research path]
+    manifest[Frozen 82-contract development manifest]
+    gold[contractiq.gold]
+    scorer[Evaluator v1 and v2.1]
+    manifest --> gold
+    gold --> scorer
+  end
+  subgraph serving [Serving path]
+    client[API client]
+    api[FastAPI]
+    store[SQLite jobs and budget]
+    worker[Worker process]
+    client --> api
+    api --> store
+    store --> worker
+  end
+  worker --> pipeline[Extraction pipeline]
+  pipeline --> scorer
+  gold -. not imported by extraction or API .-> pipeline

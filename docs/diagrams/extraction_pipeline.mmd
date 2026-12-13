@@ -1,0 +1,15 @@
+flowchart TD
+  job[Claimed job] --> pdf[Read contained blob]
+  pdf --> text{Enough text?}
+  text -->|no| ocr[needs_ocr and stop]
+  text -->|yes| pages[pypdfium2 page text]
+  pages --> context[Full-document context within token budget]
+  context --> reserve[Budget reservation]
+  reserve --> call[OpenRouter adapter]
+  call --> parse[JSON parse]
+  parse --> model[Pydantic schema 1.0.0]
+  model --> repair{schema valid?}
+  repair -->|no, once| call
+  repair -->|yes| quotes[verify_quote]
+  quotes --> support[value support, semantic_support stays not_evaluated]
+  support --> save[Store result and debit]

@@ -1,0 +1,8 @@
+flowchart TB
+  loop[127.0.0.1:8080 and :8443] --> caddy[Caddy local TLS]
+  caddy --> api[API container uid 10001]
+  api --> volume[Named volume]
+  worker[Worker container uid 10001] --> volume
+  worker --> openrouter[OpenRouter via egress network]
+  api -. no published host port .-> worker
+  init[storage-init, no network] --> volume
