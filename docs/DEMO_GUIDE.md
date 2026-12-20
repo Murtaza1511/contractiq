@@ -1,86 +1,90 @@
 # Demo guide
 
-Six minutes, local machine, no public URL. Use a one-page PDF you wrote yourself. Do not upload a CUAD file, a client contract, or any PDF you would not put on a slide. Do not show `.env`, an API key, or a provider generation id. If a result pane shows one, cover it.
+Current local demonstration. The browser workspace is the default path. This guide does not use the earlier external file `demo-agreement.pdf`.
 
-A stub file that is only `%PDF` fails parsing. The demo PDF needs a real text layer: a title, two party names, one date, and one governing-law sentence is enough. That toy file is not the 82-contract benchmark. Say so out loud.
+The current sample is the fictional agreement `demo/fixtures/lumen_harbor_services_agreement.pdf`. It is not a CUAD contract, and it is not the 82-contract development set.
 
-Budget: set `CONTRACTIQ_SERVING_BUDGET_USD` to a small positive number such as `1` before starting the worker. A missing budget is a failed start, not a demo surprise.
+Do not show `.env`, an API key, or a provider generation id.
 
-## 0:00 — Problem
+## Browser path
+
+Python 3.12 and the project virtualenv are enough. Docker is not required.
+
+```bash
+.venv/bin/python -m contractiq.showcase start --detach
+```
+
+Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/). Choose **Try a sample agreement**, wait for the job, and review the extracted terms with their evidence quotes.
+
+Stop with:
+
+```bash
+.venv/bin/python -m contractiq.showcase stop
+```
+
+The default showcase mode uses the offline demonstration provider. It needs no API key. Run details distinguish a demo run from a live model run. The browser never receives the local API key.
+
+Optional live extraction:
+
+```bash
+export OPENROUTER_API_KEY
+.venv/bin/python -m contractiq.showcase start --live --detach
+```
+
+The key stays in the environment. Live mode spends provider budget.
+
+Full walkthrough: [SHOWCASE_DEMO_WALKTHROUGH.md](SHOWCASE_DEMO_WALKTHROUGH.md). Setup: [SHOWCASE_LOCAL_SETUP.md](SHOWCASE_LOCAL_SETUP.md). Sample contract: [SHOWCASE_SAMPLE_CONTRACT.md](SHOWCASE_SAMPLE_CONTRACT.md).
+
+## What to say
 
 Contracts hide a few facts in a long PDF. A model can return fluent JSON that cites a sentence the file does not contain. ContractIQ checks the quote against the parsed text and scores that behavior on a frozen development split. It does not score the official CUAD test set.
 
-## 0:40 — Architecture
-
-Open `docs/diagrams/serving_architecture.mmd` and `docs/diagrams/extraction_pipeline.mmd`.
-
-Say three sentences:
+On the sample agreement:
 
 - The API stores the PDF and a job. It does not call the model.
 - The worker parses with pypdfium2, calls the provider, validates the schema, and runs `verify_quote`.
 - Gold labels are not imported by that path. Evaluation is a separate program.
+- A located quote is not proof that the extracted value is correct.
+- `semantic_support` stays `not_evaluated`.
+- Renewal Term and Notice Period To Terminate Renewal can show a found quote whose extracted value is not written in that passage.
 
-## 1:40 — Submit
+If a job ends as `outcome_unknown`, stop. Do not submit that document again. The reservation stays.
 
-With the API and worker running as in the README:
+## Research numbers
 
-```bash
-curl -sS -H "X-API-Key: $CONTRACTIQ_DEMO_KEY" \
-  -F "file=@./demo-agreement.pdf" \
-  http://127.0.0.1:8000/api/v1/documents
-```
+Read the 82-contract v2.1 row: Luna micro-F1 `0.696875`, Terra `0.6965572457966372`. They are development-set scores, close, and not a winner. Party v002 raised grounding and collapsed Parties F1, so that prompt was rejected. The 10-contract pilot is a different sample with higher F1. It is not the baseline.
 
-Use the loopback HTTPS URL from `docs/TLS_AND_REVERSE_PROXY.md` if the Docker stack is up instead of a process on port 8000. Port 8000 is not published by Compose.
+The sample PDF did not produce those F1 numbers.
 
-Point at `201`, the document id, and `duplicate: false`. Upload the same file again and point at `200` and `duplicate: true`.
-
-## 2:20 — Worker
+## Optional command-line showcase
 
 ```bash
-curl -sS -H "X-API-Key: $CONTRACTIQ_DEMO_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"model":"~openai/gpt-luna-latest"}' \
-  http://127.0.0.1:8000/api/v1/documents/DOCUMENT_ID/extractions
+.venv/bin/python -m contractiq.showcase demo
 ```
 
-The response is `202` and `queued`. Switch to the worker log. A healthy line has a job id and a stage. It should not contain the key or the PDF bytes.
+That command uses the same sample PDF and the real local endpoints. It reads the showcase key from `data/showcase-demo/.demo-api-key` and does not print the key.
 
-Poll `GET /api/v1/extractions/EXTRACTION_ID` until `status` is `completed` or `failed`. If it is `outcome_unknown`, stop. Do not submit the document again. Explain that the reservation stays.
+## Optional API process, without the workspace
 
-## 3:20 — Result and evidence
+The README also documents a direct API and worker. That path is for operators and tests. It is not the current browser demo.
 
-Open the result route only if the status is `completed`. Show one field's `state` and whether the quote was found once. Say that a unique quote is not proof the value is correct. `semantic_support` stays `not_evaluated`.
+```bash
+python -m contractiq.api.admin create-key --tenant local --label dev
+export CONTRACTIQ_SERVING_BUDGET_USD=1
+uvicorn contractiq.api.main:create_app --factory
+python -m contractiq.api.worker
+```
 
-If the demo key has no credit, skip the live call. Show the 82-contract table in the README instead. Do not pretend the toy PDF produced those F1 numbers.
+Upload `demo/fixtures/lumen_harbor_services_agreement.pdf`. A missing serving budget is a failed worker start.
 
-## 4:10 — Budget
+If the Docker stack is up, use the loopback HTTPS URL in [TLS_AND_REVERSE_PROXY.md](TLS_AND_REVERSE_PROXY.md). Compose does not publish container port 8000. The showcase UI is port 8765.
 
-Show the configured serving budget in the worker log, not a secret. Say the job reserved an estimate before the call and debited the provider cost after. Missing provider cost debits the reserve. The research `$15` cap is a different budget.
+## Limits
 
-## 4:40 — Job lifecycle
+Not production-ready. Single-host SQLite is the default demo backend. Encryption at rest is unverified. OCR is not an extraction step. The official test set is sealed. Source code is under the MIT License in the root `LICENSE` file. CUAD and third-party dependencies keep their own licenses.
 
-Open `docs/diagrams/durable_job_lifecycle.mmd`. Walk `queued`, `reserved`, `running`, `completed`. Then point at `outcome_unknown` and say it is not retried.
+## Screenshots
 
-## 5:20 — Research numbers
+The current capture list is in the repository README. Capture the workspace, not a reconstructed screen. Crop API keys and home-directory prompts. Do not photograph a CUAD contract.
 
-Read the 82-contract v2.1 row: Luna micro-F1 `0.696875`, Terra `0.6965572457966372`. Say they are development-set scores, close, and not a winner. Mention Party v002: grounding went up, Parties F1 collapsed, prompt rejected. One sentence on the 10-contract pilot: different sample, higher F1, not the baseline.
-
-## 6:00 — Limits
-
-Not production-ready. Single-host SQLite. Encryption at rest unverified. OCR not implemented. Official test set sealed. Source code is under the MIT License in the root `LICENSE` file. CUAD and third-party dependencies keep their own licenses.
-
-## Screenshots to capture
-
-Take these yourself. Do not invent them.
-
-1. README architecture diagram.
-2. `POST /documents` response with `duplicate: false`, keys cropped.
-3. The same upload with `duplicate: true`.
-4. `202` extraction response showing `queued`.
-5. Worker log with job id and stage, no key and no generation id.
-6. Status payload at `completed` or, if you stage it, `outcome_unknown`.
-7. One result field showing quote existence, not a real customer's contract.
-8. The 82-contract score table.
-9. `docs/PRODUCTION_READINESS.md` opened at "Not implemented."
-
-Crop the terminal prompt if it shows a home directory you do not want public.
+Older API-oriented screenshot and presentation notes remain in the tree as history. See [archive/README.md](archive/README.md).

@@ -92,8 +92,9 @@ def _uncertain(store: ServingStore, document_id: str, *, tenant: str = "tenant-a
         reserved_usd=Decimal("0.02"),
         cap_usd=Decimal("2"),
         now=start,
+        lease_owner="worker",
     )
-    store.mark_dispatched(job.job_id, now=start, lease_seconds=5)
+    store.mark_dispatched(job.job_id, now=start, lease_seconds=5, lease_owner="worker")
     return job.job_id
 
 
@@ -201,6 +202,13 @@ def test_stored_blob_path_outside_the_directory_is_refused(tmp_path: Path) -> No
     source = tmp_path / "contract.pdf"
     source.write_bytes(PDF)
     stored = documents.add_pdf(source)
+    store.record_document(
+        tenant_id="tenant-a",
+        document_id=stored.document_id,
+        filename=stored.filename,
+        sha256=stored.sha256,
+        byte_size=stored.byte_size,
+    )
     outside = tmp_path / "secret.pdf"
     outside.write_bytes(PDF)
     documents._conn.execute("UPDATE documents SET blob_path = ?", (str(outside),))
@@ -262,6 +270,13 @@ def test_reconciliation_rejects_the_wrong_generation_job_and_a_second_pass(tmp_p
     source = tmp_path / "contract.pdf"
     source.write_bytes(PDF)
     stored = documents.add_pdf(source)
+    store.record_document(
+        tenant_id="tenant-a",
+        document_id=stored.document_id,
+        filename=stored.filename,
+        sha256=stored.sha256,
+        byte_size=stored.byte_size,
+    )
     job_id = _uncertain(store, stored.document_id)
     other = _uncertain(store, "d" * 64)
     store.save_provider_response(
@@ -276,8 +291,10 @@ def test_reconciliation_rejects_the_wrong_generation_job_and_a_second_pass(tmp_p
         provider_usd=Decimal("0.01"),
         content=_absent(),
         document_sha256=stored.document_id,
+        now=datetime(2026, 12, 13, tzinfo=UTC),
+        lease_owner="worker",
     )
-    store.mark_outcome_unknown(job_id, "response_not_finalized")
+    store.mark_outcome_unknown(job_id, "response_not_finalized", now=datetime(2026, 12, 13, tzinfo=UTC), lease_owner="worker")
     holds = store.holds()
     with pytest.raises(ApiError, match="generation id"):
         reconcile_job(
@@ -298,8 +315,8 @@ def test_reconciliation_rejects_the_wrong_generation_job_and_a_second_pass(tmp_p
     )
     connection.commit()
     connection.close()
-    store.mark_outcome_unknown(other, "response_not_finalized")
-    with pytest.raises(ApiError, match="document"):
+    store.mark_outcome_unknown(other, "response_not_finalized", now=datetime(2026, 12, 13, tzinfo=UTC), lease_owner="worker")
+    with pytest.raises(ApiError, match="no stored response"):
         reconcile_job(other, store=store, documents=documents, settings=settings, parser=FakeParser())
     assert store.job(other).status == "outcome_unknown"
 
@@ -333,6 +350,13 @@ def test_malformed_response_does_not_complete_or_leak(tmp_path: Path) -> None:
     source = tmp_path / "contract.pdf"
     source.write_bytes(PDF)
     stored = documents.add_pdf(source)
+    store.record_document(
+        tenant_id="tenant-a",
+        document_id=stored.document_id,
+        filename=stored.filename,
+        sha256=stored.sha256,
+        byte_size=stored.byte_size,
+    )
     job_id = _uncertain(store, stored.document_id)
     store.save_provider_response(
         request_id="req-bad",
@@ -346,8 +370,10 @@ def test_malformed_response_does_not_complete_or_leak(tmp_path: Path) -> None:
         provider_usd=Decimal("0.01"),
         content="not-json " + SENTINEL,
         document_sha256=stored.document_id,
+        now=datetime(2026, 12, 13, tzinfo=UTC),
+        lease_owner="worker",
     )
-    store.mark_outcome_unknown(job_id, "response_not_finalized")
+    store.mark_outcome_unknown(job_id, "response_not_finalized", now=datetime(2026, 12, 13, tzinfo=UTC), lease_owner="worker")
     with pytest.raises(ApiError, match="assembled") as caught:
         reconcile_job(job_id, store=store, documents=documents, settings=settings, parser=FakeParser())
     assert SENTINEL not in str(caught.value)
@@ -369,12 +395,15 @@ def test_missing_cost_debits_the_reserve_and_a_second_commit_is_refused(tmp_path
     assert debited == reservation.reserved_usd
     assert "omitted" in note
     job = store.create_job(tenant_id="tenant-a", document_id="a" * 64, requested_model=PRIMARY_MODEL_ID)
-    store.claim_next("worker", now=datetime(2026, 12, 13, tzinfo=UTC), lease_seconds=30)
+    start = datetime(2026, 12, 13, tzinfo=UTC)
+    store.claim_next("worker", now=start, lease_seconds=30)
     reservation_id = store.try_reserve(
         job_id=job.job_id,
         estimated_usd=Decimal("0.01"),
         reserved_usd=Decimal("0.02"),
         cap_usd=Decimal("2"),
+        now=start,
+        lease_owner="worker",
     )
     store.commit_reservation(
         reservation_id,
@@ -382,6 +411,8 @@ def test_missing_cost_debits_the_reserve_and_a_second_commit_is_refused(tmp_path
         input_tokens=3,
         output_tokens=1,
         rejected_before_work=False,
+        now=start,
+        lease_owner="worker",
     )
     assert store.holds() == Decimal("0.02")
     with pytest.raises(RuntimeError, match="already committed"):
@@ -391,6 +422,8 @@ def test_missing_cost_debits_the_reserve_and_a_second_commit_is_refused(tmp_path
             input_tokens=3,
             output_tokens=1,
             rejected_before_work=False,
+            now=start,
+            lease_owner="worker",
         )
     assert store.holds() == Decimal("0.02")
     with pytest.raises(ApiError, match="reservation"):

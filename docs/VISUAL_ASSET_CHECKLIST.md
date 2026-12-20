@@ -1,5 +1,7 @@
 # Visual asset checklist
 
+Status: historical. Inspected on 13 December 2026. The current screenshot list is in the repository README.
+
 Inspected the repository on 13 December 2026. No PNG, SVG, JPG, or WebP files are part of the project. Do not draw a chart that is not in an artifact.
 
 ## Already available as text

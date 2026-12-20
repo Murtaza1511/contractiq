@@ -162,6 +162,18 @@ Phase 11 sent two development contracts through this stack, alias `~openai/gpt-l
 
 **Limit.** There is no external pager in this repository.
 
+## Glyph recovery was not shipped
+
+**Problem.** A fictional page lost two periods because `get_text_bounded` stops at the page box. pdfplumber still returned them. Shipping that difference would move quotes and offsets.
+
+**Decision.** The production parser stays `get_text_bounded`. `CONTRACTIQ_GLYPH_RECOVERY` defaults to `off`. `shadow` may count eligible insertions and must not change the document. `on` fails startup. After a checksum-verified pass over the frozen 82-contract split, 0 of 1,665 pages were eligible and 0 glyphs were accepted, so the diagnostic was not promoted.
+
+**Alternatives.** Replace every thin page with pdfplumber. Splice any dropped glyph. Guess an alignment when more than one index set fits.
+
+**Tradeoff.** The shadow code and the negative study remain in the repository. They cost a pdfium re-read when an operator turns `shadow` on, and they do not improve the published F1.
+
+**Limit.** Zero eligible pages on this split does not prove every PDF text layer is complete. The conclusion is [GLYPH_RECOVERY_RESEARCH_CONCLUSION.md](GLYPH_RECOVERY_RESEARCH_CONCLUSION.md).
+
 ## What the tests do and do not show
 
 The suite at the end of Phase 11 was 223 tests. They cover auth, tenant isolation, quotas, the budget gate, symlink refusal, backup sealing, worker shutdown, and the import boundary. They do not show a public deployment, encryption, a selected model, or a kill during a live provider read. [PRODUCTION_READINESS.md](PRODUCTION_READINESS.md) keeps that list.

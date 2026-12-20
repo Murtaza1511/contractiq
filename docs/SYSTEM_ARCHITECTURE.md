@@ -1,6 +1,6 @@
 # System architecture
 
-Status: Phase 1 design note. The implemented serving split, job states, and gold-label boundary are in `docs/diagrams/` and `docs/ENGINEERING_CASE_STUDY.md`. Where this file disagrees with those, the later documents win.
+Status: Phase 1 design note. The implemented serving split, job states, and gold-label boundary are in `docs/diagrams/` and `docs/ENGINEERING_CASE_STUDY.md`. Where this file disagrees with those, the later documents win. OCR in section 3.4 is a design. Extraction stops at `needs_ocr` and does not run an OCR engine. Glyph recovery was measured and not adopted: `docs/GLYPH_RECOVERY_RESEARCH_CONCLUSION.md`.
 
 The pipeline is a sequence of narrow stages. Each stage has a typed input, a typed output, and tests that do not need the next stage to exist. Stages share a document id and a run id. They do not share a god object that "handles the PDF."
 

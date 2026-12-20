@@ -1,0 +1,54 @@
+{
+  "files": {
+    "pilot_pdfs/TRANSMONTAIGNEPARTNERSLLC_03_13_2020-EX-10.9-SERVICES AGREEMENT.PDF": {
+      "sha256": "23b8364f24d6eeb07378af8a1c0c61cb7f076b0b9d98bfe941f4b164bf1f6240",
+      "bytes": 111850,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_III/Service/TRANSMONTAIGNEPARTNERSLLC_03_13_2020-EX-10.9-SERVICES%20AGREEMENT.PDF?download=true"
+    },
+    "pilot_pdfs/RangeResourcesLouisianaInc_20150417_8-K_EX-10.5_9045501_EX-10.5_Transportation Agreement.pdf": {
+      "sha256": "9ae3b024ee3a9d07bdd4bfc07df6a0da1e2aeddf735dbf8a0251543268d4052c",
+      "bytes": 309578,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_I/Transportation/RangeResourcesLouisianaInc_20150417_8-K_EX-10.5_9045501_EX-10.5_Transportation%20Agreement.pdf?download=true"
+    },
+    "pilot_pdfs/BIOFRONTERAAG_04_29_2019-EX-4.17-SUPPLY AGREEMENT.PDF": {
+      "sha256": "06253bcab778a677088b7845afca7f757ab91df1416bbb31066d44490568700a",
+      "bytes": 200511,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_III/Supply/BIOFRONTERAAG_04_29_2019-EX-4.17-SUPPLY%20AGREEMENT.PDF?download=true"
+    },
+    "pilot_pdfs/RemarkHoldingsInc_20081114_10-Q_EX-10.24_2895649_EX-10.24_Content License Agreement.pdf": {
+      "sha256": "24ece2e12483a18bcf423669d6e8460f7229648ec7827688cfe1cb6ba13c8e08",
+      "bytes": 288065,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_I/License_Agreements/RemarkHoldingsInc_20081114_10-Q_EX-10.24_2895649_EX-10.24_Content%20License%20Agreement.pdf?download=true"
+    },
+    "pilot_pdfs/VerizonAbsLlc_20200123_8-K_EX-10.4_11952335_EX-10.4_Service Agreement.pdf": {
+      "sha256": "b1da4842b679e8fffe5937d533e8df6f4e8c47325b62195d4ad8d532b5b82b30",
+      "bytes": 530998,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_I/Service/VerizonAbsLlc_20200123_8-K_EX-10.4_11952335_EX-10.4_Service%20Agreement.pdf?download=true"
+    },
+    "pilot_pdfs/FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT_AMENDMENT.pdf": {
+      "sha256": "76e3cd5fc7ddf48d8898991a316b2cdebe2150a901e6e3fba9cca98bae037f2a",
+      "bytes": 52963,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_II/Commercial%20Contracts%20%28Part%20II-A%29/Service/FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV%20AGREE-SERVICES%20AGREEMENT_AMENDMENT.pdf?download=true"
+    },
+    "pilot_pdfs/LUCIDINC_04_15_2011-EX-10.9-DISTRIBUTOR AGREEMENT.PDF": {
+      "sha256": "810079a0c81dd298527b7cce01325e460f867d7a7684e2b14c54aafba340c847",
+      "bytes": 37875,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_III/Distributor/LUCIDINC_04_15_2011-EX-10.9-DISTRIBUTOR%20AGREEMENT.PDF?download=true"
+    },
+    "pilot_pdfs/XpresspaGroupInc_20190401_10-K_EX-10.28_11599457_EX-10.28_Marketing Agreement.pdf": {
+      "sha256": "f58e78e987e71bdb8c3756fa5d0980b04a667bb47ba016c4e5c435e3cd88745d",
+      "bytes": 216432,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_I/Marketing/XpresspaGroupInc_20190401_10-K_EX-10.28_11599457_EX-10.28_Marketing%20Agreement.pdf?download=true"
+    },
+    "pilot_pdfs/AURASYSTEMSINC_06_16_2010-EX-10.25-STRATEGIC ALLIANCE AGREEMENT.PDF": {
+      "sha256": "309e83921f5899a2bd05238c05c67b120254b03f360fb5143abcd98e53dbbb14",
+      "bytes": 86737,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_III/Strategic%20Alliance/AURASYSTEMSINC_06_16_2010-EX-10.25-STRATEGIC%20ALLIANCE%20AGREEMENT.PDF?download=true"
+    },
+    "pilot_pdfs/STAMPSCOMINC_06_24_1999-EX-10.18-SPONSORSHIP AGREEMENT.PDF": {
+      "sha256": "d751292c7a041d17c78642107f95ebf5816ca6cabb7e0939e36a03ef4249edc8",
+      "bytes": 74686,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_II/Commercial%20Contracts%20%28Part%20II-A%29/Sponsorship/STAMPSCOMINC_06_24_1999-EX-10.18-SPONSORSHIP%20AGREEMENT.PDF?download=true"
+    }
+  }
+}

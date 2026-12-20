@@ -8,7 +8,7 @@ plain-text retry.
 import time
 import uuid
 from dataclasses import dataclass, field
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 
 from contractiq.catalog.fields import FieldCatalog
 from contractiq.extraction.assemble import assemble_output
@@ -294,6 +294,10 @@ class ExtractionPipeline:
                 timeout_s=self.timeout_s,
                 request_id=request_id,
             )
+            if getattr(completion, "provider_cost_state", "") == "malformed" and not getattr(
+                self.model, "preserve_unsettled_failure", False
+            ):
+                raise InvalidOperation("provider cost was malformed")
         except ProviderError as exc:
             _log.warning(
                 "provider_call_failed",
@@ -302,6 +306,8 @@ class ExtractionPipeline:
                 stage="provider",
                 error_class=exc.classification,
             )
+            if getattr(self.model, "preserve_unsettled_failure", False):
+                raise
             duration_ms = int((time.perf_counter() - started) * 1000)
             # Payment, auth, and schema rejections are not retried here.
             # HALT_CLASSIFICATIONS stops the rest of the pilot.
@@ -349,6 +355,16 @@ class ExtractionPipeline:
             # the classification is also in HALT_CLASSIFICATIONS.
             return fields, issues, False, True
         except Exception as exc:
+            if getattr(self.model, "preserve_unsettled_failure", False):
+                _log.error(
+                    "provider_call_failed",
+                    document_id=document_id,
+                    run_id=self.run_id,
+                    stage="provider",
+                    error_class="unexpected",
+                    error_type=type(exc).__name__,
+                )
+                raise
             duration_ms = int((time.perf_counter() - started) * 1000)
             reconciliation = self.budget.commit(
                 reservation,
@@ -393,13 +409,16 @@ class ExtractionPipeline:
             self._persist_attempt(attempt)
             raise
         duration_ms = int((time.perf_counter() - started) * 1000)
-        provider_usd = _reported_provider_cost(self.model, completion, timeout_s=self.timeout_s)
+        cost_malformed = getattr(completion, "provider_cost_state", "") == "malformed"
+        provider_usd = None if cost_malformed else _reported_provider_cost(self.model, completion, timeout_s=self.timeout_s)
         reconciliation = self.budget.commit(
             reservation,
             provider_usd=provider_usd,
             input_tokens=completion.input_tokens,
             output_tokens=completion.output_tokens,
             rejected_before_work=False,
+            cost_malformed=cost_malformed,
+            provider_cost_text=getattr(completion, "provider_cost_raw", None) if cost_malformed else None,
         )
         fields, issues, schema_ok = assemble_output(
             completion.content,

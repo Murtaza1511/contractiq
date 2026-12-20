@@ -22,6 +22,10 @@ def get_documents(request: Request) -> DocumentRepository:
     return request.app.state.documents
 
 
+def get_objects(request: Request):
+    return getattr(request.app.state, "objects", None)
+
+
 def require_tenant(
     request: Request,
     x_api_key: Annotated[str | None, Header()] = None,

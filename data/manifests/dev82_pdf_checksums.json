@@ -1,0 +1,414 @@
+{
+  "files": {
+    "TRANSMONTAIGNEPARTNERSLLC_03_13_2020-EX-10.9-SERVICES AGREEMENT.PDF": {
+      "sha256": "23b8364f24d6eeb07378af8a1c0c61cb7f076b0b9d98bfe941f4b164bf1f6240",
+      "bytes": 111850,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_III/Service/TRANSMONTAIGNEPARTNERSLLC_03_13_2020-EX-10.9-SERVICES%20AGREEMENT.PDF?download=true"
+    },
+    "RangeResourcesLouisianaInc_20150417_8-K_EX-10.5_9045501_EX-10.5_Transportation Agreement.pdf": {
+      "sha256": "9ae3b024ee3a9d07bdd4bfc07df6a0da1e2aeddf735dbf8a0251543268d4052c",
+      "bytes": 309578,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_I/Transportation/RangeResourcesLouisianaInc_20150417_8-K_EX-10.5_9045501_EX-10.5_Transportation%20Agreement.pdf?download=true"
+    },
+    "BIOFRONTERAAG_04_29_2019-EX-4.17-SUPPLY AGREEMENT.PDF": {
+      "sha256": "06253bcab778a677088b7845afca7f757ab91df1416bbb31066d44490568700a",
+      "bytes": 200511,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_III/Supply/BIOFRONTERAAG_04_29_2019-EX-4.17-SUPPLY%20AGREEMENT.PDF?download=true"
+    },
+    "RemarkHoldingsInc_20081114_10-Q_EX-10.24_2895649_EX-10.24_Content License Agreement.pdf": {
+      "sha256": "24ece2e12483a18bcf423669d6e8460f7229648ec7827688cfe1cb6ba13c8e08",
+      "bytes": 288065,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_I/License_Agreements/RemarkHoldingsInc_20081114_10-Q_EX-10.24_2895649_EX-10.24_Content%20License%20Agreement.pdf?download=true"
+    },
+    "VerizonAbsLlc_20200123_8-K_EX-10.4_11952335_EX-10.4_Service Agreement.pdf": {
+      "sha256": "b1da4842b679e8fffe5937d533e8df6f4e8c47325b62195d4ad8d532b5b82b30",
+      "bytes": 530998,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_I/Service/VerizonAbsLlc_20200123_8-K_EX-10.4_11952335_EX-10.4_Service%20Agreement.pdf?download=true"
+    },
+    "FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT_AMENDMENT.pdf": {
+      "sha256": "76e3cd5fc7ddf48d8898991a316b2cdebe2150a901e6e3fba9cca98bae037f2a",
+      "bytes": 52963,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_II/Commercial%20Contracts%20%28Part%20II-A%29/Service/FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV%20AGREE-SERVICES%20AGREEMENT_AMENDMENT.pdf?download=true"
+    },
+    "LUCIDINC_04_15_2011-EX-10.9-DISTRIBUTOR AGREEMENT.PDF": {
+      "sha256": "810079a0c81dd298527b7cce01325e460f867d7a7684e2b14c54aafba340c847",
+      "bytes": 37875,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_III/Distributor/LUCIDINC_04_15_2011-EX-10.9-DISTRIBUTOR%20AGREEMENT.PDF?download=true"
+    },
+    "XpresspaGroupInc_20190401_10-K_EX-10.28_11599457_EX-10.28_Marketing Agreement.pdf": {
+      "sha256": "f58e78e987e71bdb8c3756fa5d0980b04a667bb47ba016c4e5c435e3cd88745d",
+      "bytes": 216432,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_I/Marketing/XpresspaGroupInc_20190401_10-K_EX-10.28_11599457_EX-10.28_Marketing%20Agreement.pdf?download=true"
+    },
+    "AURASYSTEMSINC_06_16_2010-EX-10.25-STRATEGIC ALLIANCE AGREEMENT.PDF": {
+      "sha256": "309e83921f5899a2bd05238c05c67b120254b03f360fb5143abcd98e53dbbb14",
+      "bytes": 86737,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_III/Strategic%20Alliance/AURASYSTEMSINC_06_16_2010-EX-10.25-STRATEGIC%20ALLIANCE%20AGREEMENT.PDF?download=true"
+    },
+    "STAMPSCOMINC_06_24_1999-EX-10.18-SPONSORSHIP AGREEMENT.PDF": {
+      "sha256": "d751292c7a041d17c78642107f95ebf5816ca6cabb7e0939e36a03ef4249edc8",
+      "bytes": 74686,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_II/Commercial%20Contracts%20%28Part%20II-A%29/Sponsorship/STAMPSCOMINC_06_24_1999-EX-10.18-SPONSORSHIP%20AGREEMENT.PDF?download=true"
+    },
+    "CHANGEPOINTCORP_03_08_2000-EX-10.6-LICENSE AND HOSTING AGREEMENT.PDF": {
+      "sha256": "38c558681f151ce76793fef1dd5637b713bbdf9165d28b2b6c475021b9a0b521",
+      "bytes": 162550,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_III/Hosting/CHANGEPOINTCORP_03_08_2000-EX-10.6-LICENSE%20AND%20HOSTING%20AGREEMENT.PDF?download=true"
+    },
+    "LOYALTYPOINTINC_11_16_2004-EX-10.2-RESELLER AGREEMENT.PDF": {
+      "sha256": "3dfe8e61fc1cf051bc2646c19099b51d3c780070c8f2b69b0c53ae53db7bedcb",
+      "bytes": 132047,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_II/Commercial%20Contracts%20%28Part%20II-A%29/Reseller/LOYALTYPOINTINC_11_16_2004-EX-10.2-RESELLER%20AGREEMENT.PDF?download=true"
+    },
+    "OTISWORLDWIDECORP_04_03_2020-EX-10.4-INTELLECTUAL PROPERTY AGREEMENT by and among UNITED TECHNOLOGIES CORPORATION, OTIS WORLDWIDE CORPORATION and CARRIER ~1.PDF": {
+      "sha256": "63dacf425a934ff9fd0299574b89963eb2f9f9a4176ae1f96ccc79ca05903aed",
+      "bytes": 178707,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_III/IP/OTISWORLDWIDECORP_04_03_2020-EX-10.4-INTELLECTUAL%20PROPERTY%20AGREEMENT%20by%20and%20among%20UNITED%20TECHNOLOGIES%20CORPORATION%2C%20OTIS%20WORLDWIDE%20CORPORATION%20and%20CARRIER%20~1.PDF?download=true"
+    },
+    "MPLXLP_06_17_2015-EX-10.1-TRANSPORTATION SERVICES AGREEMENT.PDF": {
+      "sha256": "7fa6d1466b4c82afb06e35b204a2825ccc4010129f77fa11682409137b89976a",
+      "bytes": 1452180,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_II/Commercial%20Contracts%20%28Part%20II-A%29/Transportation/MPLXLP_06_17_2015-EX-10.1-TRANSPORTATION%20SERVICES%20AGREEMENT.PDF?download=true"
+    },
+    "AzulSa_20170303_F-1A_EX-10.3_9943903_EX-10.3_Maintenance Agreement2.pdf": {
+      "sha256": "8160e0472b7ba8fe90057d0f1fbb0ff7d0eae441317891219227aa61cb313ae3",
+      "bytes": 193120,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_I/Maintenance/AzulSa_20170303_F-1A_EX-10.3_9943903_EX-10.3_Maintenance%20Agreement2.pdf?download=true"
+    },
+    "SLOVAKWIRELESSFINANCECOBV_03_28_2001-EX-4.(B)(II).3-Maintenance and support contract for SICAP(R) modules.PDF": {
+      "sha256": "f28f6a6871f5df6db523cc87fbc6a53b44e1b2a67a36ff39c421c910369fd373",
+      "bytes": 67003,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_III/Maintenance/SLOVAKWIRELESSFINANCECOBV_03_28_2001-EX-4.%28B%29%28II%29.3-Maintenance%20and%20support%20contract%20for%20SICAP%28R%29%20modules.PDF?download=true"
+    },
+    "CERES,INC_01_25_2012-EX-10.20-Collaboration Agreement.PDF": {
+      "sha256": "47aecdabb5438fa71f2c223d4f9bb7cd00133f96b0eda52c69ed9e621dfa9b9d",
+      "bytes": 1557129,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_III/Collaboration/CERES%2CINC_01_25_2012-EX-10.20-Collaboration%20Agreement.PDF?download=true"
+    },
+    "UpjohnInc_20200121_10-12G_EX-2.6_11948692_EX-2.6_Manufacturing Agreement_ Supply Agreement.pdf": {
+      "sha256": "893909bf198d75e1b608756b10eea3b698b42cc0d5de30d984f0da48e797ecbb",
+      "bytes": 484132,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_I/Manufacturing/UpjohnInc_20200121_10-12G_EX-2.6_11948692_EX-2.6_Manufacturing%20Agreement_%20Supply%20Agreement.pdf?download=true"
+    },
+    "BIOAMBERINC_04_10_2013-EX-10.34-DEVELOPMENT AGREEMENT (1).pdf": {
+      "sha256": "08676c1ea03a5e316cd1f2d737cfb77cc5f45678e15b0ccf06ac20a48f81863c",
+      "bytes": 112177,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_II/Commercial%20Contracts%20%28Part%20II-A%29/Development/BIOAMBERINC_04_10_2013-EX-10.34-DEVELOPMENT%20AGREEMENT%20%281%29.pdf?download=true"
+    },
+    "TALLGRASSENERGY,LP_02_20_2020-EX-99.26-JOINT FILING AGREEMENT.PDF": {
+      "sha256": "b715c3a892baa685a38be0763616a59e7ffa77e1a0ef541ca75d0dfac41ec1e5",
+      "bytes": 83390,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_III/Joint%20Venture%20_%20Filing/TALLGRASSENERGY%2CLP_02_20_2020-EX-99.26-JOINT%20FILING%20AGREEMENT.PDF?download=true"
+    },
+    "Freecook_20180605_S-1_EX-10.3_11233807_EX-10.3_Hosting Agreement.pdf": {
+      "sha256": "4f7f73fad7d3f00c1f17c11894ac56867d049a7de006b38f172120e5c7bf458e",
+      "bytes": 133030,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_I/Hosting/Freecook_20180605_S-1_EX-10.3_11233807_EX-10.3_Hosting%20Agreement.pdf?download=true"
+    },
+    "VirtuosoSurgicalInc_20191227_1-A_EX1A-6 MAT CTRCT_11933379_EX1A-6 MAT CTRCT_License Agreement.pdf": {
+      "sha256": "e0662f69d153fc3fb97351871313886aaae50d0d923c38c2be3cd7a20a8086f6",
+      "bytes": 197269,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_I/License_Agreements/VirtuosoSurgicalInc_20191227_1-A_EX1A-6%20MAT%20CTRCT_11933379_EX1A-6%20MAT%20CTRCT_License%20Agreement.pdf?download=true"
+    },
+    "BANGIINC_05_25_2005-EX-10-Premium Managed Hosting Agreement.PDF": {
+      "sha256": "fa64219e1d671f17b214f84473fd32957899a96b869088dcbab3dd41b3b22cdb",
+      "bytes": 79883,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_II/Commercial%20Contracts%20%28Part%20II-A%29/Hosting/BANGIINC_05_25_2005-EX-10-Premium%20Managed%20Hosting%20Agreement.PDF?download=true"
+    },
+    "FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT_SECONDAMENDMENT.pdf": {
+      "sha256": "c2aa328d1773a05653521920f08b92be952a9e9d116e938a230a5cda0a935d48",
+      "bytes": 53867,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_II/Commercial%20Contracts%20%28Part%20II-A%29/Service/FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV%20AGREE-SERVICES%20AGREEMENT_SECONDAMENDMENT.pdf?download=true"
+    },
+    "AIRTECHINTERNATIONALGROUPINC_05_08_2000-EX-10.4-FRANCHISE AGREEMENT.PDF": {
+      "sha256": "0d9366515ac2c431134596f3fb88620a6e9f3685e0d516512f52d202dd68459d",
+      "bytes": 106449,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_III/Franchise/AIRTECHINTERNATIONALGROUPINC_05_08_2000-EX-10.4-FRANCHISE%20AGREEMENT.PDF?download=true"
+    },
+    "HealthcareIntegratedTechnologiesInc_20190812_8-K_EX-10.1_11776966_EX-10.1_Reseller Agreement.pdf": {
+      "sha256": "7c8b2686abcb9c1418b46b6c6972ed676272965fb4bedb91a84f4dffa353e14b",
+      "bytes": 219462,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_I/Reseller/HealthcareIntegratedTechnologiesInc_20190812_8-K_EX-10.1_11776966_EX-10.1_Reseller%20Agreement.pdf?download=true"
+    },
+    "ELANDIAINTERNATIONALINC_04_25_2007-EX-10.21-Outsourcing Agreement.PDF": {
+      "sha256": "549c1bcf2225b88a899265bc032e2daf0ecbac4fdfe589f4466dd3ccac1669a1",
+      "bytes": 399777,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_III/Outsourcing/ELANDIAINTERNATIONALINC_04_25_2007-EX-10.21-Outsourcing%20Agreement.PDF?download=true"
+    },
+    "CardlyticsInc_20180112_S-1_EX-10.16_11002987_EX-10.16_Maintenance Agreement2.pdf": {
+      "sha256": "f651b297eaeefeee64a7a23f991a6cf45a7be0cbbbcbd4cfcc3ab58abc2246cc",
+      "bytes": 148526,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_I/Maintenance/CardlyticsInc_20180112_S-1_EX-10.16_11002987_EX-10.16_Maintenance%20Agreement2.pdf?download=true"
+    },
+    "EdietsComInc_20001030_10QSB_EX-10.4_2606646_EX-10.4_Co-Branding Agreement.pdf": {
+      "sha256": "2982db831b823da1eeca18d68049da85bf4a8dc9d60b0dac30014b4ba814a53e",
+      "bytes": 141144,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_I/Co_Branding/EdietsComInc_20001030_10QSB_EX-10.4_2606646_EX-10.4_Co-Branding%20Agreement.pdf?download=true"
+    },
+    "VIRGINGALACTICHOLDINGS,INC_04_08_2020-EX-99.1-JOINT FILING STATEMENT.PDF": {
+      "sha256": "b7fa3791ee5448d03c477d5656bd0bf5f790260460beed9b02ffba6563e61f75",
+      "bytes": 73462,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_III/Joint%20Venture%20_%20Filing/VIRGINGALACTICHOLDINGS%2CINC_04_08_2020-EX-99.1-JOINT%20FILING%20STATEMENT.PDF?download=true"
+    },
+    "HYPERIONSOFTWARECORP_09_28_1994-EX-10.47-EXCLUSIVE DISTRIBUTOR AGREEMENT.PDF": {
+      "sha256": "5588f3c98f929d0e8399d33fe66cef2526cefd657aaa5c9dc2b4fd97a3a3e2c4",
+      "bytes": 74135,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_III/Distributor/HYPERIONSOFTWARECORP_09_28_1994-EX-10.47-EXCLUSIVE%20DISTRIBUTOR%20AGREEMENT.PDF?download=true"
+    },
+    "SmartRxSystemsInc_20180914_1-A_EX1A-6 MAT CTRCT_11351705_EX1A-6 MAT CTRCT_Distributor Agreement.pdf": {
+      "sha256": "2d8c9a3fe7f8b4c864ed88ddd3e7d642e9f0ae356d31c8d8e3059d306362fe40",
+      "bytes": 198323,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_I/Distributor/SmartRxSystemsInc_20180914_1-A_EX1A-6%20MAT%20CTRCT_11351705_EX1A-6%20MAT%20CTRCT_Distributor%20Agreement.pdf?download=true"
+    },
+    "CUROGROUPHOLDINGSCORP_05_04_2020-EX-10.3-SERVICING AGREEMENT.PDF": {
+      "sha256": "9cf36eb14c2e2949855135cecdbdeb302a6050dbc5a6021e5cf1cea5e6ca5673",
+      "bytes": 129822,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_II/Commercial%20Contracts%20%28Part%20II-A%29/Service/CUROGROUPHOLDINGSCORP_05_04_2020-EX-10.3-SERVICING%20AGREEMENT.PDF?download=true"
+    },
+    "FTENETWORKS,INC_02_18_2016-EX-99.4-STRATEGIC ALLIANCE AGREEMENT.PDF": {
+      "sha256": "d2fe1782e48ca203e5e9a287f8b81009ec4acd8db89c910304b03bd2d6b06909",
+      "bytes": 125249,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_III/Strategic%20Alliance/FTENETWORKS%2CINC_02_18_2016-EX-99.4-STRATEGIC%20ALLIANCE%20AGREEMENT.PDF?download=true"
+    },
+    "FuseMedicalInc_20190321_10-K_EX-10.43_11575454_EX-10.43_Distributor Agreement.pdf": {
+      "sha256": "692444f7ad492a7a15297115d7af9b44412d616570f4df9c72243895a8f7df93",
+      "bytes": 168013,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_I/Distributor/FuseMedicalInc_20190321_10-K_EX-10.43_11575454_EX-10.43_Distributor%20Agreement.pdf?download=true"
+    },
+    "INTERSECTENT,INC_05_11_2020-EX-10.1-SUPPLY AGREEMENT.PDF": {
+      "sha256": "b69198b1a68092ce20b6b1aa48d80f34c99caecafdd00fa121610dcae55e7f6d",
+      "bytes": 163456,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_III/Supply/INTERSECTENT%2CINC_05_11_2020-EX-10.1-SUPPLY%20AGREEMENT.PDF?download=true"
+    },
+    "InnerscopeHearingTechnologiesInc_20181109_8-K_EX-10.6_11419704_EX-10.6_Distributor Agreement.pdf": {
+      "sha256": "ac0b23b019fabd43ccaef6b8e721604535888a5f8f98b77794af9c783aee3dc7",
+      "bytes": 145957,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_I/Distributor/InnerscopeHearingTechnologiesInc_20181109_8-K_EX-10.6_11419704_EX-10.6_Distributor%20Agreement.pdf?download=true"
+    },
+    "WHITESMOKE,INC_11_08_2011-EX-10.26-PROMOTION AND DISTRIBUTION AGREEMENT.PDF": {
+      "sha256": "cb6fc82aad968eb4fa09205a2401fb2c50aa3af76135c6bf6f1cae8dcf3837b3",
+      "bytes": 2881262,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_II/Commercial%20Contracts%20%28Part%20II-A%29/Promotion/WHITESMOKE%2CINC_11_08_2011-EX-10.26-PROMOTION%20AND%20DISTRIBUTION%20AGREEMENT.PDF?download=true"
+    },
+    "LifewayFoodsInc_20160316_10-K_EX-10.24_9489766_EX-10.24_Endorsement Agreement.pdf": {
+      "sha256": "ae54c931d9e443d75557f2458b0db354026be9ed7a8a5ec8736d010af39a95d6",
+      "bytes": 159120,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_I/Endorsement/LifewayFoodsInc_20160316_10-K_EX-10.24_9489766_EX-10.24_Endorsement%20Agreement.pdf?download=true"
+    },
+    "KIROMICBIOPHARMA,INC_04_08_2020-EX-10.28-JOINT VENTURE AGREEMENT.PDF": {
+      "sha256": "7034a3296659047868461016374198e10c2c2b29d5a8c2eb0afbc71cf0be5c00",
+      "bytes": 139882,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_I/Joint%20Venture/KIROMICBIOPHARMA%2CINC_04_08_2020-EX-10.28-JOINT%20VENTURE%20AGREEMENT.PDF?download=true"
+    },
+    "MJBIOTECH,INC_12_06_2018-EX-99.01-JOINT VENTURE AGREEMENT.PDF": {
+      "sha256": "7c090cd300ccc9fb2435f85e1fae225460d5025573a096ef9e82e8c95eeb870b",
+      "bytes": 90600,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_III/Joint%20Venture%20_%20Filing/MJBIOTECH%2CINC_12_06_2018-EX-99.01-JOINT%20VENTURE%20AGREEMENT.PDF?download=true"
+    },
+    "WOMENSGOLFUNLIMITEDINC_03_29_2000-EX-10.13-ENDORSEMENT AGREEMENT - Intellectual Property Rights                 Confidentiality and Non-Use Obligations Agreement.pdf": {
+      "sha256": "ba24e5fa635df31e12f60398486926bcf688ce3113b9251990f6829da4585770",
+      "bytes": 42912,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_II/Commercial%20Contracts%20%28Part%20II-A%29/Endorsement/WOMENSGOLFUNLIMITEDINC_03_29_2000-EX-10.13-ENDORSEMENT%20AGREEMENT%20-%20Intellectual%20Property%20Rights%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20Confidentiality%20and%20Non-Use%20Obligations%20Agreement.pdf?download=true"
+    },
+    "DRAGONSYSTEMSINC_01_08_1999-EX-10.17-OUTSOURCING AGREEMENT.PDF": {
+      "sha256": "e6eaaa183efc4072b32cc96b8cb49538317d10a9853cf1230bf6654122305dcb",
+      "bytes": 46840,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_III/Outsourcing/DRAGONSYSTEMSINC_01_08_1999-EX-10.17-OUTSOURCING%20AGREEMENT.PDF?download=true"
+    },
+    "ELECTRAMECCANICA VEHICLES CORP. - Manufacturing Agreement .PDF": {
+      "sha256": "c2170f45b67f338eabfac2818fc49c4d5118795ee08aa109a13a55b1ff2d9dfa",
+      "bytes": 286262,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_III/Manufacturing/ELECTRAMECCANICA%20VEHICLES%20CORP.%20-%20Manufacturing%20Agreement%20.PDF?download=true"
+    },
+    "CANOPETROLEUM,INC_12_13_2007-EX-10.1-Sponsorship Agreement.PDF": {
+      "sha256": "ec7be398e5efd80f205a3b511a8b269bcc83d552f37822348b590eb09e4d861b",
+      "bytes": 44728,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_II/Commercial%20Contracts%20%28Part%20II-A%29/Sponsorship/CANOPETROLEUM%2CINC_12_13_2007-EX-10.1-Sponsorship%20Agreement.PDF?download=true"
+    },
+    "XENCORINC_10_25_2013-EX-10.24-COLLABORATION AGREEMENT (3).PDF": {
+      "sha256": "10172f8495c5b012a66ddb118df6db1877c3db55de9a62529e88f90fcdf644bc",
+      "bytes": 379187,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_II/Commercial%20Contracts%20%28Part%20II-A%29/Collaboration/XENCORINC_10_25_2013-EX-10.24-COLLABORATION%20AGREEMENT%20%283%29.PDF?download=true"
+    },
+    "PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2.pdf": {
+      "sha256": "1338a48b6fb2c762619462dc43c7d4435e85359d7fe46aae238dfe8f077243be",
+      "bytes": 182538,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_I/Development/PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development%20Agreement2.pdf?download=true"
+    },
+    "CHAPARRALRESOURCESINC_03_30_2000-EX-10.66-TRANSPORTATION CONTRACT.PDF": {
+      "sha256": "4fd01e7e2a00bf17c7be9f51ca2a70647f6970201db467d062823013f57f76ec",
+      "bytes": 62970,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_II/Commercial%20Contracts%20%28Part%20II-A%29/Transportation/CHAPARRALRESOURCESINC_03_30_2000-EX-10.66-TRANSPORTATION%20CONTRACT.PDF?download=true"
+    },
+    "CreditcardscomInc_20070810_S-1_EX-10.33_362297_EX-10.33_Affiliate Agreement.pdf": {
+      "sha256": "70e365473b45a7f2098ad2fd03cf87aeefd11137f22ce59d851cd4078b4d658a",
+      "bytes": 133922,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_I/Affiliate_Agreements/CreditcardscomInc_20070810_S-1_EX-10.33_362297_EX-10.33_Affiliate%20Agreement.pdf?download=true"
+    },
+    "SUNTRONCORP_05_17_2006-EX-10.22-MAINTENANCE AGREEMENT.PDF": {
+      "sha256": "ba84dd7c98832524e65c34212039a2324cd2e65a0ddd9d2bc6291f90cc653ca0",
+      "bytes": 65732,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_III/Maintenance/SUNTRONCORP_05_17_2006-EX-10.22-MAINTENANCE%20AGREEMENT.PDF?download=true"
+    },
+    "BellringBrandsInc_20190920_S-1_EX-10.12_11817081_EX-10.12_Manufacturing Agreement4.pdf": {
+      "sha256": "ee800c93c10a97c1d54a1c99793ffbba6f9fed62e128ed2fa8baf1d7ebff5d14",
+      "bytes": 116203,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_I/Manufacturing/BellringBrandsInc_20190920_S-1_EX-10.12_11817081_EX-10.12_Manufacturing%20Agreement4.pdf?download=true"
+    },
+    "NETZEEINC_11_14_2002-EX-10.3-MAINTENANCE AGREEMENT.PDF": {
+      "sha256": "eaf48d5a5ce3284e47cfe34351dd39a6ed874cc4ada28a859e9413440ea63a0f",
+      "bytes": 41044,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_II/Commercial%20Contracts%20%28Part%20II-A%29/Maintenance/NETZEEINC_11_14_2002-EX-10.3-MAINTENANCE%20AGREEMENT.PDF?download=true"
+    },
+    "NeuroboPharmaceuticalsInc_20190903_S-4_EX-10.36_11802165_EX-10.36_Manufacturing Agreement_ Supply Agreement.pdf": {
+      "sha256": "e2e4e4112c04c2ab1938845660e880c1335866edfc1dedd577e4171d4aec5398",
+      "bytes": 193616,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_I/Manufacturing/NeuroboPharmaceuticalsInc_20190903_S-4_EX-10.36_11802165_EX-10.36_Manufacturing%20Agreement_%20Supply%20Agreement.pdf?download=true"
+    },
+    "BICYCLETHERAPEUTICSPLC_03_10_2020-EX-10.11-SERVICE AGREEMENT.PDF": {
+      "sha256": "2f72ae347a488c464df630f0b45142e96e4ed31fc1ba00280b8a4db79e283354",
+      "bytes": 185324,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_III/Service/BICYCLETHERAPEUTICSPLC_03_10_2020-EX-10.11-SERVICE%20AGREEMENT.PDF?download=true"
+    },
+    "PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement1.pdf": {
+      "sha256": "9ef37bfb7539b60fc14dd9058a48013c28718e22afadcd438cb8a9002368c749",
+      "bytes": 212900,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_I/Development/PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development%20Agreement1.pdf?download=true"
+    },
+    "TRANSPHORM,INC_02_14_2020-EX-10.12(1)-JOINT VENTURE AGREEMENT.PDF": {
+      "sha256": "59ef96327c913aeb4ba8bfcae1bd5b83b6c25f2269935cadea32e2670155a969",
+      "bytes": 255544,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_I/Joint%20Venture/TRANSPHORM%2CINC_02_14_2020-EX-10.12%281%29-JOINT%20VENTURE%20AGREEMENT.PDF?download=true"
+    },
+    "NATIONALPROCESSINGINC_07_18_1996-EX-10.4-SPONSORSHIP AGREEMENT.PDF": {
+      "sha256": "59dd8c67733c0d9113c9beada57d3ad982b1d21bf29613e889923992020b9b61",
+      "bytes": 66891,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_III/Sponsorship/NATIONALPROCESSINGINC_07_18_1996-EX-10.4-SPONSORSHIP%20AGREEMENT.PDF?download=true"
+    },
+    "SEPARATEACCOUNTIIOFAGL_05_02_2011-EX-99.(J)(4)-UNCONDITIONAL CAPITAL MAINTENANCE AGREEMENT.PDF": {
+      "sha256": "a41340bd0ec53e511b84ad6794c9851f5affd4a5989014f37e6c7f53c2b5048b",
+      "bytes": 53865,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_III/Maintenance/SEPARATEACCOUNTIIOFAGL_05_02_2011-EX-99.%28J%29%284%29-UNCONDITIONAL%20CAPITAL%20MAINTENANCE%20AGREEMENT.PDF?download=true"
+    },
+    "XLITECHNOLOGIES,INC_12_11_2015-EX-10.1-Sponsorship Agreement.PDF": {
+      "sha256": "908c45eb34ff6c9e3c848bee3b7f82e2921931f508091a7afadf54bbffb0161d",
+      "bytes": 106641,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_III/Sponsorship/XLITECHNOLOGIES%2CINC_12_11_2015-EX-10.1-Sponsorship%20Agreement.PDF?download=true"
+    },
+    "IntegrityFunds_20200121_485BPOS_EX-99.E UNDR CONTR_11948727_EX-99.E UNDR CONTR_Service Agreement.pdf": {
+      "sha256": "594765b113dee282b0daccfdf0e3402cce747d7012fb4ab9915382232fd1363a",
+      "bytes": 105016,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_I/Service/IntegrityFunds_20200121_485BPOS_EX-99.E%20UNDR%20CONTR_11948727_EX-99.E%20UNDR%20CONTR_Service%20Agreement.pdf?download=true"
+    },
+    "IDREAMSKYTECHNOLOGYLTD_07_03_2014-EX-10.39-Cooperation Agreement on Mobile Game Business.PDF": {
+      "sha256": "c1336673650746e71e23482b54c47570062dad1f5b04c6f469ba9648197ffdab",
+      "bytes": 189924,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_II/Commercial%20Contracts%20%28Part%20II-A%29/Collaboration/IDREAMSKYTECHNOLOGYLTD_07_03_2014-EX-10.39-Cooperation%20Agreement%20on%20Mobile%20Game%20Business.PDF?download=true"
+    },
+    "WaterNowInc_20191120_10-Q_EX-10.12_11900227_EX-10.12_Distributor Agreement.pdf": {
+      "sha256": "0349e39572970797cbd841453b8c9e7963f8c902c87f192b5a81f038b8fca015",
+      "bytes": 240529,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_I/Distributor/WaterNowInc_20191120_10-Q_EX-10.12_11900227_EX-10.12_Distributor%20Agreement.pdf?download=true"
+    },
+    "RgcResourcesInc_20151216_8-K_EX-10.3_9372751_EX-10.3_Franchise Agreement.pdf": {
+      "sha256": "d238b2639eb25207d179381eee57a0b04af6e42fd416acc22d20aebebb462239",
+      "bytes": 103990,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_I/Franchise/RgcResourcesInc_20151216_8-K_EX-10.3_9372751_EX-10.3_Franchise%20Agreement.pdf?download=true"
+    },
+    "NEOMEDIATECHNOLOGIESINC_12_15_2005-EX-16.1-DISTRIBUTOR AGREEMENT.PDF": {
+      "sha256": "5a4306d303347099ca5d33542b6226604dac72ade0b224bdc647cc257fd5a2dc",
+      "bytes": 70232,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_III/Distributor/NEOMEDIATECHNOLOGIESINC_12_15_2005-EX-16.1-DISTRIBUTOR%20AGREEMENT.PDF?download=true"
+    },
+    "BravatekSolutionsInc_20170418_8-K_EX-10.1_10205739_EX-10.1_Reseller Agreement.pdf": {
+      "sha256": "fa0947b28a7ac9a78dcb1f47c6090a2a173cb66db62d92fa05f4d017918744af",
+      "bytes": 156568,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_I/Reseller/BravatekSolutionsInc_20170418_8-K_EX-10.1_10205739_EX-10.1_Reseller%20Agreement.pdf?download=true"
+    },
+    "CerenceInc_20191002_8-K_EX-10.4_11827494_EX-10.4_Intellectual Property Agreement.pdf": {
+      "sha256": "90f601b037396d105278da91ff3db5edc973a673fa87da986327016e5f9a63d6",
+      "bytes": 193486,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_I/IP/CerenceInc_20191002_8-K_EX-10.4_11827494_EX-10.4_Intellectual%20Property%20Agreement.pdf?download=true"
+    },
+    "JOINTCORP_09_19_2014-EX-10.15-FRANCHISE AGREEMENT.PDF": {
+      "sha256": "3b51bf5c09286fcf0de1420d302c6730bc79fb70b05309cc9f4c6f76d533d7ce",
+      "bytes": 395438,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_III/Franchise/JOINTCORP_09_19_2014-EX-10.15-FRANCHISE%20AGREEMENT.PDF?download=true"
+    },
+    "ScansourceInc_20190822_10-K_EX-10.38_11793958_EX-10.38_Distributor Agreement1.pdf": {
+      "sha256": "3c14bb1d8755445c696494d560a7d3af0b6c4be625282e38b6ba422a4c1bde1d",
+      "bytes": 292808,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_I/Distributor/ScansourceInc_20190822_10-K_EX-10.38_11793958_EX-10.38_Distributor%20Agreement1.pdf?download=true"
+    },
+    "DigitalCinemaDestinationsCorp_20111220_S-1_EX-10.10_7346719_EX-10.10_Affiliate Agreement.pdf": {
+      "sha256": "bdb7d1532a642920cd915516243718bfbcf6c436248902c58b97c4cc005b317d",
+      "bytes": 217908,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_I/Affiliate_Agreements/DigitalCinemaDestinationsCorp_20111220_S-1_EX-10.10_7346719_EX-10.10_Affiliate%20Agreement.pdf?download=true"
+    },
+    "VIOLINMEMORYINC_12_12_2012-EX-10.14-SPONSORSHIP AGREEMENT.PDF": {
+      "sha256": "ff93e4d14e7bbee8261621e0780584ce008500946e8a3a4a6ba2e26bb0302416",
+      "bytes": 322768,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_II/Commercial%20Contracts%20%28Part%20II-A%29/Sponsorship/VIOLINMEMORYINC_12_12_2012-EX-10.14-SPONSORSHIP%20AGREEMENT.PDF?download=true"
+    },
+    "DIVERSINETCORP_03_01_2012-EX-4-RESELLER AGREEMENT.PDF": {
+      "sha256": "675ed4dfbe020b185d8550fd48b653c3ff4067222d5d85fe1522d5928e7e9a5e",
+      "bytes": 152791,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_III/Reseller/DIVERSINETCORP_03_01_2012-EX-4-RESELLER%20AGREEMENT.PDF?download=true"
+    },
+    "ON4COMMUNICATIONSINC_07_02_2009-EX-10.1-PROMOTION AGREEMENT.PDF": {
+      "sha256": "a9b066d1f29d100987170a1249f4067126b8f3cffd016438e64007f63ae6fb65",
+      "bytes": 56702,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_II/Commercial%20Contracts%20%28Part%20II-A%29/Promotion/ON4COMMUNICATIONSINC_07_02_2009-EX-10.1-PROMOTION%20AGREEMENT.PDF?download=true"
+    },
+    "Magenta Therapeutics, Inc. - Master Development and Manufacturing Agreement.PDF": {
+      "sha256": "ed2310df56a88bab8c743ec2df99abac8acf1120c51a82f9127eb8fe79fdba8a",
+      "bytes": 191255,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_III/Manufacturing/Magenta%20Therapeutics%2C%20Inc.%20-%20Master%20Development%20and%20Manufacturing%20Agreement.PDF?download=true"
+    },
+    "AlliedEsportsEntertainmentInc_20190815_8-K_EX-10.19_11788293_EX-10.19_Content License Agreement.pdf": {
+      "sha256": "2c5fe2d4f89cd8f305e99eefac75177858c8fd57155b4347a3b010e270e3ae8a",
+      "bytes": 176502,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_I/License_Agreements/AlliedEsportsEntertainmentInc_20190815_8-K_EX-10.19_11788293_EX-10.19_Content%20License%20Agreement.pdf?download=true"
+    },
+    "SYKESHEALTHPLANSERVICESINC_04_24_1998-EX-10.14-OUTSOURCING AGREEMENT.PDF": {
+      "sha256": "b7968837b8cd9064bf319e31c13a66340c2f6c2d8a77c21ec243fbb3cfda0fd1",
+      "bytes": 49340,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_II/Commercial%20Contracts%20%28Part%20II-A%29/Outsourcing/SYKESHEALTHPLANSERVICESINC_04_24_1998-EX-10.14-OUTSOURCING%20AGREEMENT.PDF?download=true"
+    },
+    "GOCALLINC_03_30_2000-EX-10.7-Promotion Agreement.PDF": {
+      "sha256": "96b3cd38ce895b65ca700c4fed9f746c5479c984429c9997e34c932481abc514",
+      "bytes": 56171,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_II/Commercial%20Contracts%20%28Part%20II-A%29/Promotion/GOCALLINC_03_30_2000-EX-10.7-Promotion%20Agreement.PDF?download=true"
+    },
+    "DeltathreeInc_19991102_S-1A_EX-10.19_6227850_EX-10.19_Co-Branding Agreement_ Service Agreement.pdf": {
+      "sha256": "5f15f443209546416c92da26878043bd0b3a17098ed2425d16e228c10a8bfb17",
+      "bytes": 126438,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_I/Co_Branding/DeltathreeInc_19991102_S-1A_EX-10.19_6227850_EX-10.19_Co-Branding%20Agreement_%20Service%20Agreement.pdf?download=true"
+    },
+    "ALLISONTRANSMISSIONHOLDINGSINC_12_15_2014-EX-99.1-COOPERATION AGREEMENT.PDF": {
+      "sha256": "8448d77468a7ac3183ce5d9b6986ed563e273fbfbba1d74098de05c893887d2a",
+      "bytes": 139128,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_II/Commercial%20Contracts%20%28Part%20II-A%29/Collaboration/ALLISONTRANSMISSIONHOLDINGSINC_12_15_2014-EX-99.1-COOPERATION%20AGREEMENT.PDF?download=true"
+    },
+    "BLUEROCKRESIDENTIALGROWTHREIT,INC_06_01_2016-EX-1.1-AGENCY AGREEMENT.PDF": {
+      "sha256": "81dda8dcb5c3755098d6b7882c469ded1c77559c02fb94028a45f2374474d97e",
+      "bytes": 256555,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_III/Agency%20Agreements/BLUEROCKRESIDENTIALGROWTHREIT%2CINC_06_01_2016-EX-1.1-AGENCY%20AGREEMENT.PDF?download=true"
+    },
+    "SENMIAOTECHNOLOGYLTD_02_19_2019-EX-10.5-Collaboration Agreement.PDF": {
+      "sha256": "9446910ebaa957543f7face175b3453f3567ce5b1f07e224b13ee7c29b9fd2d9",
+      "bytes": 230841,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_II/Commercial%20Contracts%20%28Part%20II-A%29/Collaboration/SENMIAOTECHNOLOGYLTD_02_19_2019-EX-10.5-Collaboration%20Agreement.PDF?download=true"
+    },
+    "BloomEnergyCorp_20180321_DRSA (on S-1)_EX-10_11240356_EX-10_Maintenance Agreement.pdf": {
+      "sha256": "f8d3645cbe61a17aa12b674c7d976683280319c14b2d0bb05345fe7cc111652d",
+      "bytes": 366384,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_I/Maintenance/BloomEnergyCorp_20180321_DRSA%20%28on%20S-1%29_EX-10_11240356_EX-10_Maintenance%20Agreement.pdf?download=true"
+    },
+    "ENTRUSTINC_07_24_1998-EX-10.5-STRATEGIC ALLIANCE AGREEMENT.PDF": {
+      "sha256": "940e859d4be0000693b6c36772498467eb5267d634efc6b92112840455d00f25",
+      "bytes": 72980,
+      "url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/full_contract_pdf/Part_III/Strategic%20Alliance/ENTRUSTINC_07_24_1998-EX-10.5-STRATEGIC%20ALLIANCE%20AGREEMENT.PDF?download=true"
+    }
+  }
+}

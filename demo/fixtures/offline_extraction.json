@@ -1,0 +1,112 @@
+{
+  "label": "SIMULATED offline demonstration output. Not a live model result.",
+  "fields": [
+    {
+      "field_id": "Document Name",
+      "status": "present",
+      "values": ["Lumen Harbor Software Services Agreement"],
+      "evidence": [{"quote": "LUMEN HARBOR SOFTWARE SERVICES AGREEMENT", "page_number": 1}],
+      "confidence": null,
+      "support": "direct"
+    },
+    {
+      "field_id": "Parties",
+      "status": "present",
+      "values": ["Northline Analytics LLC", "Cedar and Quill Press Inc."],
+      "evidence": [
+        {"quote": "between Northline Analytics LLC, a fictional", "page_number": 1},
+        {"quote": "and Cedar and Quill Press Inc., a", "page_number": 1}
+      ],
+      "confidence": null,
+      "support": "direct"
+    },
+    {
+      "field_id": "Agreement Date",
+      "status": "present",
+      "values": ["03/03/2026"],
+      "evidence": [{"quote": "March 3, 2026 (the \"Agreement Date\")", "page_number": 1}],
+      "confidence": null,
+      "support": "direct"
+    },
+    {
+      "field_id": "Effective Date",
+      "status": "present",
+      "values": ["03/15/2026"],
+      "evidence": [{"quote": "March 15, 2026", "page_number": 1}],
+      "confidence": null,
+      "support": "direct"
+    },
+    {
+      "field_id": "Expiration Date",
+      "status": "present",
+      "values": ["03/14/2028"],
+      "evidence": [{"quote": "March 14, 2028", "page_number": 1}],
+      "confidence": null,
+      "support": "direct"
+    },
+    {
+      "field_id": "Renewal Term",
+      "status": "present",
+      "values": ["successive 12 month periods"],
+      "evidence": [{"quote": "renews automatically for successive twelve", "page_number": 1}],
+      "confidence": null,
+      "support": "direct"
+    },
+    {
+      "field_id": "Notice Period To Terminate Renewal",
+      "status": "present",
+      "values": ["60 days"],
+      "evidence": [{"quote": "sixty (60) days", "page_number": 1}],
+      "confidence": null,
+      "support": "direct"
+    },
+    {
+      "field_id": "Governing Law",
+      "status": "present",
+      "values": ["Delaware"],
+      "evidence": [{"quote": "State of Delaware", "page_number": 2}],
+      "confidence": null,
+      "support": "direct"
+    },
+    {
+      "field_id": "Termination For Convenience",
+      "status": "present",
+      "values": ["yes"],
+      "evidence": [{"quote": "terminate this Agreement for convenience", "page_number": 1}],
+      "confidence": null,
+      "support": "direct"
+    },
+    {
+      "field_id": "Anti-Assignment",
+      "status": "present",
+      "values": ["yes"],
+      "evidence": [{"quote": "Neither party may assign this Agreement without the prior written consent of the other", "page_number": 2}],
+      "confidence": null,
+      "support": "direct"
+    },
+    {
+      "field_id": "License Grant",
+      "status": "absent",
+      "values": [],
+      "evidence": [],
+      "confidence": null,
+      "support": "direct"
+    },
+    {
+      "field_id": "Audit Rights",
+      "status": "present",
+      "values": ["yes"],
+      "evidence": [{"quote": "Provider may audit Customer\u2019s", "page_number": 1}],
+      "confidence": null,
+      "support": "direct"
+    },
+    {
+      "field_id": "Cap On Liability",
+      "status": "present",
+      "values": ["yes"],
+      "evidence": [{"quote": "each party\u2019s aggregate liability arising out", "page_number": 2}],
+      "confidence": null,
+      "support": "direct"
+    }
+  ]
+}

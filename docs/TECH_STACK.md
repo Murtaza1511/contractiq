@@ -1,6 +1,6 @@
 # Technology choices
 
-Status: Phase 1 design note. Parser measurements are in `docs/PARSER_BENCHMARK.md`. The installed pins are `requirements.lock`. Production OCR is detection only. Tesseract was used in the benchmark, not in the extraction path. The current stack list is the repository README.
+Status: Phase 1 design note. Parser measurements are in `docs/PARSER_BENCHMARK.md`. The production parser decision after the glyph-recovery study is `docs/GLYPH_RECOVERY_RESEARCH_CONCLUSION.md`: `get_text_bounded` stays, and recovery was not adopted. The installed pins are `requirements.lock`. Production OCR is detection only. Tesseract was used in the benchmark, not in the extraction path. The current stack list is the repository README.
 
 Target machine: Apple Silicon Mac, 16 GB RAM, no NVIDIA GPU. Development should run offline except for explicit dataset downloads and explicit model API calls.
 
@@ -147,7 +147,7 @@ Docker is appropriate once the API and the Tesseract system package need a repro
 
 | Decision | Revisit when |
 | --- | --- |
-| pypdfium2 as default parser | Experiment 1 shows another parser recovers substantially more gold spans on the development set |
+| pypdfium2 as default parser | Experiment 1 shows another parser recovers substantially more gold spans on the development set. The 10-contract benchmark did not. Phase 15.1 also left this default in place. |
 | PyMuPDF left optional | You accept AGPL or a commercial license, and Experiment 1 shows a real gap |
 | Tesseract as the only OCR | The development sample of low-text pages is large and Tesseract's text fails the span-recovery check |
 | OpenAI-compatible adapter only | A chosen provider's schema mode cannot be represented by that API |

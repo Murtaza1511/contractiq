@@ -5,6 +5,12 @@ from typing import Any
 
 import structlog
 
+from contractiq.security.secrets import redact_mapping
+
+
+def _redact_processor(_logger: object, _method: str, event_dict: dict[str, Any]) -> dict[str, Any]:
+    return redact_mapping(event_dict)
+
 
 def configure_logging(level: str = "INFO") -> None:
     numeric = getattr(logging, level.upper(), logging.INFO)
@@ -13,6 +19,7 @@ def configure_logging(level: str = "INFO") -> None:
             structlog.contextvars.merge_contextvars,
             structlog.processors.add_log_level,
             structlog.processors.TimeStamper(fmt="iso", utc=True),
+            _redact_processor,
             structlog.processors.JSONRenderer(),
         ],
         wrapper_class=structlog.make_filtering_bound_logger(numeric),

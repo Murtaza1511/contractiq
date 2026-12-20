@@ -90,7 +90,10 @@ class BudgetController:
         input_tokens: int | None,
         output_tokens: int | None,
         rejected_before_work: bool,
+        cost_malformed: bool = False,
+        provider_cost_text: str | None = None,
     ) -> Reconciliation:
+        del provider_cost_text
         with self._lock:
             return self._commit_locked(
                 reservation,
@@ -98,6 +101,7 @@ class BudgetController:
                 input_tokens=input_tokens,
                 output_tokens=output_tokens,
                 rejected_before_work=rejected_before_work,
+                cost_malformed=cost_malformed,
             )
 
     def _commit_locked(
@@ -108,6 +112,7 @@ class BudgetController:
         input_tokens: int | None,
         output_tokens: int | None,
         rejected_before_work: bool,
+        cost_malformed: bool = False,
     ) -> Reconciliation:
         held = self._open.pop(reservation.token, None)
         if held is None:
@@ -120,6 +125,7 @@ class BudgetController:
             input_tokens=input_tokens,
             output_tokens=output_tokens,
             rejected_before_work=rejected_before_work,
+            cost_malformed=cost_malformed,
         )
         self.spent_usd += debited
         if self.spent_usd > self.cap_usd:
@@ -142,12 +148,17 @@ def settle_reservation(
     input_tokens: int | None,
     output_tokens: int | None,
     rejected_before_work: bool,
+    cost_malformed: bool = False,
 ) -> tuple[Decimal, str]:
-    """Choose the debit. A negative provider cost does not reduce the hold."""
+    """Choose the debit. A negative or malformed provider cost does not reduce the hold."""
+    if cost_malformed:
+        return reservation.reserved_usd, "provider cost was malformed; debited the reserve"
     usable_provider = provider_usd if provider_usd is not None and provider_usd >= 0 else None
     if provider_usd is not None and provider_usd < 0:
         return reservation.reserved_usd, "provider cost was negative; debited the reserve"
     if usable_provider is not None:
+        if usable_provider > reservation.reserved_usd:
+            return usable_provider, "provider cost exceeded the reserve; debited the provider usage cost"
         return usable_provider, "debited the provider usage cost"
     if rejected_before_work:
         return Decimal("0"), "provider rejected the request before work; debited 0"
@@ -155,6 +166,14 @@ def settle_reservation(
     # Token counts are not turned into a substitute provider cost.
     del input_tokens, output_tokens
     return reservation.reserved_usd, "provider omitted cost; debited the reserve"
+
+
+def diagnostic_provider_cost(raw: object) -> str | None:
+    """Keep a short cost token for the ledger. Drop anything that could be document text."""
+    text = str(raw).strip()
+    if not text or len(text) > 64 or any(character in text for character in "\r\n"):
+        return None
+    return text
 
 
 class BudgetPort(Protocol):
@@ -170,4 +189,6 @@ class BudgetPort(Protocol):
         input_tokens: int | None,
         output_tokens: int | None,
         rejected_before_work: bool,
+        cost_malformed: bool = False,
+        provider_cost_text: str | None = None,
     ) -> Reconciliation: ...

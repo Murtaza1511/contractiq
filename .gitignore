@@ -19,7 +19,10 @@ build/
 
 # Local data, runtime state, and unsanitized research records.
 # experiments/ stays out until generation ids are removed without changing metrics.
-data/
+# data/manifests/ holds the frozen split and checksums. Raw CUAD files stay ignored.
+data/*
+!data/manifests/
+!data/manifests/**
 experiments/
 *.sqlite
 *.sqlite3
@@ -27,8 +30,21 @@ experiments/
 *.sqlite-shm
 *.log
 *.pdf
+!demo/fixtures/lumen_harbor_services_agreement.pdf
 *.zip
 backups/
+data/showcase-demo/
+.historical-demo-dir-unset/
+
+# Terraform local state and working files. Do not commit secrets or plans.
+infrastructure/terraform/.terraform/
+infrastructure/terraform/*.tfstate
+infrastructure/terraform/*.tfstate.*
+infrastructure/terraform/*.tfvars
+!infrastructure/terraform/terraform.tfvars.example
+infrastructure/terraform/crash.log
+infrastructure/terraform/override.tf
+infrastructure/terraform/*_override.tf
 
 # Editor and OS
 .DS_Store

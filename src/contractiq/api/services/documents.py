@@ -8,9 +8,11 @@ from pathlib import Path
 from fastapi import UploadFile
 
 from contractiq.api.errors import ApiError
+from contractiq.api.services.lifecycle import store_uploaded_pdf
 from contractiq.api.store import OwnedDocument, ServingStore
 from contractiq.config import Settings
 from contractiq.ingestion.store import MAX_PDF_BYTES, DocumentRepository, safe_pdf_filename
+from contractiq.storage.base import ObjectStore, StorageError
 
 
 def accept_upload(
@@ -20,6 +22,7 @@ def accept_upload(
     settings: Settings,
     documents: DocumentRepository,
     store: ServingStore,
+    objects: ObjectStore | None = None,
 ) -> tuple[OwnedDocument, bool]:
     filename = _safe_name(upload.filename)
     limit = min(settings.upload_max_bytes, MAX_PDF_BYTES)
@@ -29,8 +32,22 @@ def accept_upload(
     descriptor, name = tempfile.mkstemp(prefix=".upload-", suffix=".pdf", dir=documents.blob_dir)
     os.close(descriptor)
     temporary = Path(name)
+    os.chmod(temporary, 0o600)
     try:
         _write_limited(upload, temporary, limit)
+        if objects is not None:
+            try:
+                return store_uploaded_pdf(
+                    temporary,
+                    tenant_id=tenant_id,
+                    filename=filename,
+                    store=store,
+                    objects=objects,
+                    max_documents=settings.tenant_max_documents,
+                    max_stored_bytes=settings.tenant_max_stored_bytes,
+                )
+            except StorageError as exc:
+                raise ApiError(503, "storage_unavailable", "Document storage is not available.") from exc
         try:
             stored = documents.add_pdf(temporary)
         except ValueError as exc:

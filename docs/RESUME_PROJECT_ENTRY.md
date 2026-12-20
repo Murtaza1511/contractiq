@@ -12,6 +12,7 @@ Built ContractIQ, a Python pipeline that extracts structured fields from contrac
 - Kept gold labels out of the extraction path and scored two rulers on purpose. On the 82-contract development set, v2.1 micro-F1 was 0.696875 and 0.6965572457966372 for the two research aliases. Strict v1 was lower. Neither alias was selected.
 - Rejected two prompt revisions after paired runs: a party prompt raised quote grounding and collapsed party-set F1; a date prompt removed inferred dates and failed its pre-registered retain rule.
 - Ran parser and evidence studies before spending model budget, including a 10-contract parser benchmark where pypdfium2 matched pdfplumber's span coverage and was much faster.
+- Measured an optional edge-glyph recovery path on the frozen 82-contract split, 1,665 pages, and left the parser unchanged after 0 eligible pages.
 
 ## Backend and AI infrastructure
 

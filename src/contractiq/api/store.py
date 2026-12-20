@@ -6,14 +6,15 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 from contractiq.api.errors import ApiError
 from contractiq.api.keys import generate_api_key, hash_api_key, hashes_match
+from contractiq.api.lease import require_lease
 from contractiq.api.lifecycle import assert_transition
 from contractiq.config import require_serving_budget
-from contractiq.extraction.budget import settle_reservation
+from contractiq.extraction.budget import diagnostic_provider_cost, settle_reservation
 from contractiq.extraction.errors import BudgetExhausted
 
 _SCHEMA = """
@@ -58,6 +59,7 @@ CREATE TABLE IF NOT EXISTS budget_reservations (
     debited_usd TEXT,
     state TEXT NOT NULL,
     note TEXT,
+    dispatched INTEGER NOT NULL DEFAULT 0,
     created_at TEXT NOT NULL,
     updated_at TEXT NOT NULL
 );
@@ -150,6 +152,11 @@ def _migrate(connection: sqlite3.Connection) -> None:
     if columns and "document_sha256" not in columns:
         connection.execute(
             "ALTER TABLE provider_responses ADD COLUMN document_sha256 TEXT NOT NULL DEFAULT ''"
+        )
+    reservation_columns = {str(row["name"]) for row in connection.execute("PRAGMA table_info(budget_reservations)")}
+    if reservation_columns and "dispatched" not in reservation_columns:
+        connection.execute(
+            "ALTER TABLE budget_reservations ADD COLUMN dispatched INTEGER NOT NULL DEFAULT 0"
         )
 
 
@@ -292,6 +299,59 @@ class ServingStore:
                 return None
             return _owned(row)
 
+    def list_documents(self, tenant_id: str) -> list[OwnedDocument]:
+        with self._read() as connection:
+            rows = connection.execute(
+                """
+                SELECT * FROM owned_documents
+                WHERE tenant_id = ?
+                ORDER BY created_at DESC, document_id DESC
+                """,
+                (tenant_id,),
+            ).fetchall()
+            return [_owned(row) for row in rows]
+
+    def latest_job_for_document(self, tenant_id: str, document_id: str) -> JobRecord | None:
+        with self._read() as connection:
+            row = connection.execute(
+                """
+                SELECT * FROM jobs
+                WHERE tenant_id = ? AND document_id = ?
+                ORDER BY created_at DESC, job_id DESC
+                LIMIT 1
+                """,
+                (tenant_id, document_id),
+            ).fetchone()
+            if row is None:
+                return None
+            return _job(row)
+
+    def object_key_for(self, tenant_id: str, document_id: str) -> str | None:
+        owned = self.document_for(tenant_id, document_id)
+        return None if owned is None else owned.sha256
+
+    def delete_document(self, tenant_id: str, document_id: str, *, actor_id: str, now: datetime | None = None) -> str | None:
+        del actor_id, now
+        with self._tx() as connection:
+            owned = _owned_row(connection, tenant_id, document_id)
+            if owned is None:
+                return None
+            active = connection.execute(
+                "SELECT 1 FROM jobs WHERE tenant_id = ? AND document_id = ? LIMIT 1",
+                (tenant_id, document_id),
+            ).fetchone()
+            if active is not None:
+                raise ApiError(409, "document_in_use", "The document is still referenced by a job.")
+            connection.execute(
+                "DELETE FROM owned_documents WHERE tenant_id = ? AND document_id = ?",
+                (tenant_id, document_id),
+            )
+            remaining = connection.execute(
+                "SELECT 1 FROM owned_documents WHERE document_id = ? LIMIT 1",
+                (document_id,),
+            ).fetchone()
+            return None if remaining is not None else str(owned["sha256"])
+
     def create_job(
         self,
         *,
@@ -385,12 +445,14 @@ class ServingStore:
         reserved_usd: Decimal,
         cap_usd: Decimal,
         now: datetime | None = None,
+        lease_owner: str | None = None,
     ) -> str:
         stamp = _iso(now)
         with self._tx() as connection:
             job = connection.execute("SELECT * FROM jobs WHERE job_id = ?", (job_id,)).fetchone()
             if job is None:
                 raise ApiError(404, "not_found", "Extraction was not found.")
+            _sqlite_lease(job, lease_owner, stamp)
             if str(job["status"]) == "queued":
                 assert_transition("queued", "reserved")
             elif str(job["status"]) not in {"reserved", "running"}:
@@ -427,7 +489,10 @@ class ServingStore:
         input_tokens: int | None,
         output_tokens: int | None,
         rejected_before_work: bool,
+        cost_malformed: bool = False,
+        provider_cost_text: str | None = None,
         now: datetime | None = None,
+        lease_owner: str | None = None,
     ) -> tuple[Decimal, Decimal, str]:
         """Return estimated, debited, and the note. Raises if the row is not open."""
         from contractiq.cost import CostEstimate
@@ -444,9 +509,11 @@ class ServingStore:
             reserved = Decimal(str(row["reserved_usd"]))
             estimated = Decimal(str(row["estimated_usd"]))
             job = connection.execute(
-                "SELECT requested_model FROM jobs WHERE job_id = ?",
+                "SELECT requested_model, lease_owner, lease_expires_at FROM jobs WHERE job_id = ?",
                 (row["job_id"],),
             ).fetchone()
+            if job is not None:
+                _sqlite_lease(job, lease_owner, stamp)
             model_id = str(job["requested_model"]) if job is not None else ""
             reservation = Reservation(
                 estimate=CostEstimate(
@@ -465,7 +532,12 @@ class ServingStore:
                 input_tokens=input_tokens,
                 output_tokens=output_tokens,
                 rejected_before_work=rejected_before_work,
+                cost_malformed=cost_malformed,
             )
+            if cost_malformed:
+                stored_provider = diagnostic_provider_cost(provider_cost_text) if provider_cost_text is not None else None
+            else:
+                stored_provider = None if provider_usd is None else str(provider_usd)
             connection.execute(
                 """
                 UPDATE budget_reservations
@@ -473,7 +545,7 @@ class ServingStore:
                 WHERE reservation_id = ? AND state = 'reserved'
                 """,
                 (
-                    None if provider_usd is None else str(provider_usd),
+                    stored_provider,
                     str(debited),
                     note,
                     stamp,
@@ -516,23 +588,49 @@ class ServingStore:
             stored = connection.execute("SELECT * FROM jobs WHERE job_id = ?", (job_id,)).fetchone()
             return _job(stored)
 
-    def mark_dispatched(self, job_id: str, *, now: datetime, lease_seconds: int) -> None:
+    def mark_dispatched(
+        self,
+        job_id: str,
+        *,
+        now: datetime,
+        lease_seconds: int,
+        lease_owner: str | None = None,
+    ) -> None:
         stamp = _iso(now)
         expires = _iso(now + timedelta(seconds=lease_seconds))
         with self._tx() as connection:
-            job = connection.execute("SELECT status FROM jobs WHERE job_id = ?", (job_id,)).fetchone()
+            job = connection.execute(
+                "SELECT status, lease_owner, lease_expires_at FROM jobs WHERE job_id = ?",
+                (job_id,),
+            ).fetchone()
             if job is None:
                 raise ApiError(404, "not_found", "Extraction was not found.")
+            current_owner = None if job["lease_owner"] is None else str(job["lease_owner"])
+            if not lease_owner or current_owner != lease_owner:
+                raise ApiError(409, "lease_lost", "The worker does not hold the current lease.")
+            expires_at = None if job["lease_expires_at"] is None else str(job["lease_expires_at"])
+            if expires_at is None or expires_at < stamp:
+                raise ApiError(409, "lease_lost", "The worker does not hold the current lease.")
             current = str(job["status"])
             if current != "running":
                 assert_transition(current, "running")
-            connection.execute(
+            updated = connection.execute(
                 """
                 UPDATE jobs
                 SET status = 'running', provider_dispatched = 1, lease_expires_at = ?, updated_at = ?
-                WHERE job_id = ?
+                WHERE job_id = ? AND lease_owner = ? AND lease_expires_at >= ?
                 """,
-                (expires, stamp, job_id),
+                (expires, stamp, job_id, lease_owner, stamp),
+            )
+            if updated.rowcount != 1:
+                raise ApiError(409, "lease_lost", "The worker does not hold the current lease.")
+            connection.execute(
+                """
+                UPDATE budget_reservations
+                SET dispatched = 1, updated_at = ?
+                WHERE job_id = ? AND state = 'reserved'
+                """,
+                (stamp, job_id),
             )
 
     def open_reservation_id(self, job_id: str) -> str | None:
@@ -561,15 +659,21 @@ class ServingStore:
         provider: str | None,
         input_tokens: int,
         output_tokens: int,
-        provider_usd: Decimal | None,
+        provider_usd: Decimal | str | None,
         content: str,
         document_sha256: str = "",
         now: datetime | None = None,
+        lease_owner: str | None = None,
     ) -> None:
+        stamp = _iso(now)
         with self._tx() as connection:
-            job = connection.execute("SELECT job_id, document_id FROM jobs WHERE job_id = ?", (job_id,)).fetchone()
+            job = connection.execute(
+                "SELECT job_id, document_id, lease_owner, lease_expires_at FROM jobs WHERE job_id = ?",
+                (job_id,),
+            ).fetchone()
             if job is None:
                 raise ApiError(404, "not_found", "Extraction was not found.")
+            _sqlite_lease(job, lease_owner, stamp)
             if document_sha256 and str(job["document_id"]) != document_sha256:
                 raise ApiError(409, "reconcile_rejected", "The response is not bound to this document.")
             if reservation_id is not None:
@@ -595,10 +699,10 @@ class ServingStore:
                     provider,
                     input_tokens,
                     output_tokens,
-                    None if provider_usd is None else str(provider_usd),
+                    _stored_provider_text(provider_usd),
                     content,
                     document_sha256,
-                    _iso(now),
+                    stamp,
                 ),
             )
 
@@ -620,54 +724,88 @@ class ServingStore:
     def has_provider_response(self, job_id: str) -> bool:
         return self.latest_response(job_id) is not None
 
-    def mark_outcome_unknown(self, job_id: str, error_code: str, *, now: datetime | None = None) -> None:
+    def interrupt_reason(self, job_id: str) -> str:
+        with self._read() as connection:
+            return _interrupt_reason(connection, job_id)
+
+    def mark_outcome_unknown(
+        self,
+        job_id: str,
+        error_code: str,
+        *,
+        now: datetime | None = None,
+        lease_owner: str | None = None,
+    ) -> None:
         stamp = _iso(now)
         with self._tx() as connection:
-            job = connection.execute("SELECT status FROM jobs WHERE job_id = ?", (job_id,)).fetchone()
+            job = connection.execute(
+                "SELECT status, lease_owner, lease_expires_at FROM jobs WHERE job_id = ?",
+                (job_id,),
+            ).fetchone()
             if job is None:
                 raise ApiError(404, "not_found", "Extraction was not found.")
+            _sqlite_lease(job, lease_owner, stamp)
             assert_transition(str(job["status"]), "outcome_unknown")
-            connection.execute(
+            updated = connection.execute(
                 """
                 UPDATE jobs
                 SET status = 'outcome_unknown', error_code = ?, lease_owner = NULL, lease_expires_at = NULL,
                     updated_at = ?, finished_at = ?
-                WHERE job_id = ?
+                WHERE job_id = ? AND (lease_owner IS ? OR lease_owner = ?)
                 """,
-                (error_code, stamp, stamp, job_id),
+                (error_code, stamp, stamp, job_id, lease_owner, lease_owner),
             )
-            connection.execute(
-                """
-                UPDATE budget_reservations
-                SET state = 'uncertain', updated_at = ?
-                WHERE job_id = ? AND state = 'reserved'
-                """,
-                (stamp, job_id),
-            )
+            if updated.rowcount != 1:
+                raise ApiError(409, "lease_lost", "The worker does not hold the current lease.")
+            _hold_or_release_open_reservations(connection, job_id, stamp)
 
-    def fail_job(self, job_id: str, error_code: str, *, now: datetime | None = None) -> None:
+    def fail_job(
+        self,
+        job_id: str,
+        error_code: str,
+        *,
+        now: datetime | None = None,
+        lease_owner: str | None = None,
+    ) -> None:
         stamp = _iso(now)
         with self._tx() as connection:
-            job = connection.execute("SELECT status FROM jobs WHERE job_id = ?", (job_id,)).fetchone()
+            job = connection.execute(
+                "SELECT status, lease_owner, lease_expires_at FROM jobs WHERE job_id = ?",
+                (job_id,),
+            ).fetchone()
             if job is None:
                 raise ApiError(404, "not_found", "Extraction was not found.")
+            _sqlite_lease(job, lease_owner, stamp)
             assert_transition(str(job["status"]), "failed")
-            connection.execute(
+            updated = connection.execute(
                 """
                 UPDATE jobs
                 SET status = 'failed', error_code = ?, lease_owner = NULL, lease_expires_at = NULL,
                     updated_at = ?, finished_at = ?
-                WHERE job_id = ?
+                WHERE job_id = ? AND (lease_owner IS ? OR lease_owner = ?)
                 """,
-                (error_code, stamp, stamp, job_id),
+                (error_code, stamp, stamp, job_id, lease_owner, lease_owner),
             )
+            if updated.rowcount != 1:
+                raise ApiError(409, "lease_lost", "The worker does not hold the current lease.")
 
-    def complete_job(self, job_id: str, result: dict, *, now: datetime | None = None) -> None:
+    def complete_job(
+        self,
+        job_id: str,
+        result: dict,
+        *,
+        now: datetime | None = None,
+        lease_owner: str | None = None,
+    ) -> None:
         stamp = _iso(now)
         with self._tx() as connection:
-            job = connection.execute("SELECT status FROM jobs WHERE job_id = ?", (job_id,)).fetchone()
+            job = connection.execute(
+                "SELECT status, lease_owner, lease_expires_at FROM jobs WHERE job_id = ?",
+                (job_id,),
+            ).fetchone()
             if job is None:
                 raise ApiError(404, "not_found", "Extraction was not found.")
+            _sqlite_lease(job, lease_owner, stamp)
             assert_transition(str(job["status"]), "completed")
             if str(result.get("job_id")) != job_id:
                 raise ApiError(409, "reconcile_rejected", "The result is not bound to this job.")
@@ -685,15 +823,39 @@ class ServingStore:
                 """,
                 result,
             )
-            connection.execute(
+            updated = connection.execute(
                 """
                 UPDATE jobs
                 SET status = 'completed', error_code = NULL, lease_owner = NULL, lease_expires_at = NULL,
                     updated_at = ?, finished_at = ?
-                WHERE job_id = ?
+                WHERE job_id = ? AND (lease_owner IS ? OR lease_owner = ?)
                 """,
-                (stamp, stamp, job_id),
+                (stamp, stamp, job_id, lease_owner, lease_owner),
             )
+            if updated.rowcount != 1:
+                raise ApiError(409, "lease_lost", "The worker does not hold the current lease.")
+
+    def renew_lease(self, job_id: str, *, lease_owner: str, now: datetime, lease_seconds: int) -> None:
+        stamp = _iso(now)
+        expires = _iso(now + timedelta(seconds=lease_seconds))
+        with self._tx() as connection:
+            job = connection.execute(
+                "SELECT lease_owner, lease_expires_at FROM jobs WHERE job_id = ?",
+                (job_id,),
+            ).fetchone()
+            if job is None:
+                raise ApiError(404, "not_found", "Extraction was not found.")
+            _sqlite_lease(job, lease_owner, stamp)
+            updated = connection.execute(
+                """
+                UPDATE jobs
+                SET lease_expires_at = ?, updated_at = ?
+                WHERE job_id = ? AND lease_owner = ? AND lease_expires_at >= ?
+                """,
+                (expires, stamp, job_id, lease_owner, stamp),
+            )
+            if updated.rowcount != 1:
+                raise ApiError(409, "lease_lost", "The worker does not hold the current lease.")
 
     def recover(self, *, now: datetime) -> list[str]:
         """Expire leases. Uncertain provider calls are not queued again."""
@@ -714,39 +876,34 @@ class ServingStore:
                 current = str(row["status"])
                 if int(row["provider_dispatched"]):
                     assert_transition(current, "outcome_unknown")
-                    reason = (
-                        "response_not_finalized"
-                        if _response_count(connection, job_id)
-                        else "provider_outcome_unconfirmed"
-                    )
-                    connection.execute(
+                    reason = _interrupt_reason(connection, job_id)
+                    updated = connection.execute(
                         """
                         UPDATE jobs
                         SET status = 'outcome_unknown', error_code = ?, lease_owner = NULL,
                             lease_expires_at = NULL, updated_at = ?, finished_at = ?
-                        WHERE job_id = ?
+                        WHERE job_id = ? AND lease_expires_at IS NOT NULL AND lease_expires_at < ?
+                          AND provider_dispatched = 1
                         """,
-                        (reason, stamp, stamp, job_id),
+                        (reason, stamp, stamp, job_id, stamp),
                     )
-                    connection.execute(
-                        """
-                        UPDATE budget_reservations
-                        SET state = 'uncertain', updated_at = ?
-                        WHERE job_id = ? AND state = 'reserved'
-                        """,
-                        (stamp, job_id),
-                    )
+                    if updated.rowcount != 1:
+                        continue
+                    _hold_or_release_open_reservations(connection, job_id, stamp)
                     actions.append(f"{job_id} outcome_unknown")
                     continue
                 if current == "queued":
-                    connection.execute(
+                    updated = connection.execute(
                         """
                         UPDATE jobs
                         SET lease_owner = NULL, lease_expires_at = NULL, updated_at = ?
-                        WHERE job_id = ?
+                        WHERE job_id = ? AND status = 'queued'
+                          AND lease_expires_at IS NOT NULL AND lease_expires_at < ?
                         """,
-                        (stamp, job_id),
+                        (stamp, job_id, stamp),
                     )
+                    if updated.rowcount != 1:
+                        continue
                     actions.append(f"{job_id} lease_cleared")
                     continue
                 assert_transition(current, "queued")
@@ -758,49 +915,59 @@ class ServingStore:
                     """,
                     (stamp, job_id),
                 )
-                connection.execute(
+                updated = connection.execute(
                     """
                     UPDATE jobs
                     SET status = 'queued', lease_owner = NULL, lease_expires_at = NULL,
                         provider_dispatched = 0, updated_at = ?
-                    WHERE job_id = ?
+                    WHERE job_id = ? AND lease_expires_at IS NOT NULL AND lease_expires_at < ?
+                      AND provider_dispatched = 0
                     """,
-                    (stamp, job_id),
+                    (stamp, job_id, stamp),
                 )
+                if updated.rowcount != 1:
+                    continue
                 actions.append(f"{job_id} requeued")
         return actions
 
     def settle_open_reservations(self, job_id: str, *, now: datetime | None = None) -> None:
-        """Commit reserved or uncertain rows from the stored provider response. No model call."""
+        """Commit each open reservation from the response bound to that reservation. No model call."""
         stamp = _iso(now)
         with self._tx() as connection:
-            response = connection.execute(
-                """
-                SELECT * FROM provider_responses
-                WHERE job_id = ?
-                ORDER BY created_at DESC
-                LIMIT 1
-                """,
-                (job_id,),
-            ).fetchone()
-            if response is None:
+            responses = list(
+                connection.execute(
+                    """
+                    SELECT * FROM provider_responses
+                    WHERE job_id = ?
+                    ORDER BY created_at, request_id
+                    """,
+                    (job_id,),
+                )
+            )
+            rows = list(
+                connection.execute(
+                    """
+                    SELECT * FROM budget_reservations
+                    WHERE job_id = ? AND state IN ('reserved', 'uncertain')
+                    ORDER BY created_at
+                    """,
+                    (job_id,),
+                )
+            )
+            if not responses:
                 raise ApiError(409, "outcome_unknown", "No stored provider response is available to reconcile.")
-            provider_usd = None if response["provider_usd"] is None else Decimal(str(response["provider_usd"]))
-            rows = connection.execute(
-                """
-                SELECT * FROM budget_reservations
-                WHERE job_id = ? AND state IN ('reserved', 'uncertain')
-                """,
-                (job_id,),
-            ).fetchall()
             job = connection.execute("SELECT requested_model FROM jobs WHERE job_id = ?", (job_id,)).fetchone()
             model_id = str(job["requested_model"]) if job is not None else ""
             from contractiq.cost import CostEstimate
             from contractiq.extraction.budget import Reservation
 
             for row in rows:
+                response = _response_for_reservation(row, rows, responses)
+                if response is None:
+                    continue
                 reserved = Decimal(str(row["reserved_usd"]))
                 estimated = Decimal(str(row["estimated_usd"]))
+                provider_usd, malformed, diagnostic = _parse_stored_cost(response["provider_usd"])
                 reservation = Reservation(
                     estimate=CostEstimate(
                         model_id=model_id,
@@ -818,21 +985,54 @@ class ServingStore:
                     input_tokens=int(response["input_tokens"]),
                     output_tokens=int(response["output_tokens"]),
                     rejected_before_work=False,
+                    cost_malformed=malformed,
                 )
                 connection.execute(
                     """
                     UPDATE budget_reservations
                     SET state = 'committed', provider_usd = ?, debited_usd = ?, note = ?, updated_at = ?
-                    WHERE reservation_id = ?
+                    WHERE reservation_id = ? AND state IN ('reserved', 'uncertain')
                     """,
                     (
-                        None if provider_usd is None else str(provider_usd),
+                        diagnostic if malformed else (None if provider_usd is None else str(provider_usd)),
                         str(debited),
                         note,
                         stamp,
                         row["reservation_id"],
                     ),
                 )
+
+    def open_reservations(self, job_id: str) -> list[dict]:
+        with self._read() as connection:
+            rows = connection.execute(
+                """
+                SELECT * FROM budget_reservations
+                WHERE job_id = ? AND state IN ('reserved', 'uncertain')
+                ORDER BY created_at
+                """,
+                (job_id,),
+            ).fetchall()
+            return [dict(row) for row in rows]
+
+    def provider_responses(self, job_id: str) -> list[dict]:
+        with self._read() as connection:
+            rows = connection.execute(
+                """
+                SELECT * FROM provider_responses
+                WHERE job_id = ?
+                ORDER BY created_at, request_id
+                """,
+                (job_id,),
+            ).fetchall()
+            return [dict(row) for row in rows]
+
+    def response_for_open_reservation(self, job_id: str, reservation_id: str) -> dict | None:
+        open_rows = self.open_reservations(job_id)
+        responses = self.provider_responses(job_id)
+        row = next((item for item in open_rows if str(item["reservation_id"]) == reservation_id), None)
+        if row is None:
+            return None
+        return _response_for_reservation(row, open_rows, responses)
 
     def debited_total(self, job_id: str) -> str | None:
         with self._read() as connection:
@@ -887,6 +1087,92 @@ def _response_count(connection: sqlite3.Connection, job_id: str) -> int:
         (job_id,),
     ).fetchone()
     return int(row["n"])
+
+
+def _sqlite_lease(job: sqlite3.Row, lease_owner: str | None, stamp: str) -> None:
+    require_lease(
+        current_owner=None if job["lease_owner"] is None else str(job["lease_owner"]),
+        expires_at=None if job["lease_expires_at"] is None else str(job["lease_expires_at"]),
+        presented_owner=lease_owner,
+        now=stamp,
+    )
+
+
+def _hold_or_release_open_reservations(connection: sqlite3.Connection, job_id: str, stamp: str) -> None:
+    """A dispatched request stays held. A request that never left this process is released."""
+    connection.execute(
+        """
+        UPDATE budget_reservations
+        SET state = 'uncertain', updated_at = ?
+        WHERE job_id = ? AND state = 'reserved' AND dispatched = 1
+        """,
+        (stamp, job_id),
+    )
+    connection.execute(
+        """
+        UPDATE budget_reservations
+        SET state = 'released', debited_usd = '0', note = 'released before dispatch', updated_at = ?
+        WHERE job_id = ? AND state = 'reserved' AND dispatched = 0
+        """,
+        (stamp, job_id),
+    )
+
+
+def _interrupt_reason(connection: sqlite3.Connection, job_id: str) -> str:
+    reservations = list(
+        connection.execute(
+            """
+            SELECT reservation_id, state FROM budget_reservations
+            WHERE job_id = ?
+            ORDER BY created_at
+            """,
+            (job_id,),
+        )
+    )
+    open_rows = [row for row in reservations if str(row["state"]) == "reserved"]
+    committed = [row for row in reservations if str(row["state"]) == "committed"]
+    if committed and open_rows:
+        bound = connection.execute(
+            "SELECT 1 FROM provider_responses WHERE reservation_id = ?",
+            (str(open_rows[-1]["reservation_id"]),),
+        ).fetchone()
+        if bound is None:
+            return "repair_outcome_unconfirmed"
+        return "repair_response_not_finalized"
+    if _response_count(connection, job_id):
+        return "response_not_finalized"
+    return "provider_outcome_unconfirmed"
+
+
+def _stored_provider_text(provider_usd: Decimal | str | None) -> str | None:
+    if provider_usd is None:
+        return None
+    if isinstance(provider_usd, str):
+        return diagnostic_provider_cost(provider_usd)
+    return str(provider_usd)
+
+
+def _parse_stored_cost(raw: object) -> tuple[Decimal | None, bool, str | None]:
+    if raw is None:
+        return None, False, None
+    text = str(raw)
+    try:
+        return Decimal(text), False, text
+    except InvalidOperation:
+        return None, True, diagnostic_provider_cost(text)
+
+
+def _response_for_reservation(row: object, open_rows: list, responses: list) -> dict | None:
+    reservation_id = str(row["reservation_id"])
+    bound = [dict(item) for item in responses if str(item["reservation_id"] or "") == reservation_id]
+    if bound:
+        return bound[-1]
+    if len(open_rows) != 1 or len(responses) != 1:
+        return None
+    only = dict(responses[0])
+    if str(only["reservation_id"] or "") not in {"", reservation_id}:
+        return None
+    return only
 
 
 def _owned_row(connection: sqlite3.Connection, tenant_id: str, document_id: str) -> sqlite3.Row | None:

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ContractIQ</title>
+    <link rel="stylesheet" href="/showcase/assets/app.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="shell">
+      <aside class="rail" aria-label="Product">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">CQ</span>
+          <div>
+            <p class="brand-name">ContractIQ</p>
+            <p class="brand-sub">Contract workspace</p>
+          </div>
+        </div>
+        <nav class="nav" aria-label="Primary">
+          <a href="#/" data-nav="dashboard">Workspace</a>
+          <a href="#/upload" data-nav="upload">Add contract</a>
+        </nav>
+      </aside>
+      <div class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="page-kicker">Workspace</p>
+            <h1 id="page-title">Your contracts</h1>
+          </div>
+          <p id="session-status" class="session-status" role="status">Opening workspace…</p>
+        </header>
+        <main id="main" tabindex="-1"></main>
+      </div>
+    </div>
+    <div id="live-region" class="sr-only" aria-live="polite"></div>
+    <script src="/showcase/assets/app.js"></script>
+  </body>
+</html>

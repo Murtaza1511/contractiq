@@ -1,6 +1,29 @@
 # Evaluation methodology
 
-ContractIQ keeps two value scores. Version 1 is the strict score from the first model comparison. Version 2 reads the same stored predictions and applies the comparisons in `contractiq.evaluation.normalization`. It does not call a model, and it does not rewrite a stored answer.
+ContractIQ keeps two value scores. Version 1 is the strict score from the first model comparison. Version 2 reads the same stored predictions and applies the comparisons in `contractiq.evaluation.normalization`. Version 2.1 is the current published scorer. It uses the same normalized-value idea as v2, with a narrower party-parenthetical rule. Scoring does not call a model, and it does not rewrite a stored answer.
+
+## Published development results
+
+The frozen quality figures are v2.1 micro-F1 on the 82-contract development split, experiment `20261212T153129Z-63e81c63`, prompt v001, schema 1.0.0, parser pypdfium2 5.15.2.
+
+| Model route | Micro-F1 |
+| --- | ---: |
+| Luna (`~openai/gpt-luna-latest`) | 0.696875 |
+| Terra (`~openai/gpt-terra-latest`) | 0.6965572457966372 |
+
+v2.1 micro-F1 is the harmonic mean of micro-precision and micro-recall over the 13 active fields. It scores whether the normalized extracted value matches gold. It does not require a unique quote. Evidence rates are reported beside F1.
+
+These two results are a near tie. The gap printed in [RESEARCH_FINAL_REPORT.md](RESEARCH_FINAL_REPORT.md) is `0.0003177542033628`. That gap is descriptive. It is not a significance test. Precision favors Terra. Recall favors Luna. Strict v1 leans the other way by a small margin. The figures do not name a model winner.
+
+The official CUAD test split of 102 contracts remains sealed and unscored. It was not used for tuning or model selection. These development numbers are not test-set performance.
+
+Do not combine v1, v2.1, the 10-contract pilot, Experiment 6A, or Experiment 6B into one ranking. The pilot v2.1 micro-F1 values, Luna `0.8654970760233919` and Terra `0.8771929824561404`, come from a different sample.
+
+Field-level scores are in [82_CONTRACT_EXPERIMENT.md](82_CONTRACT_EXPERIMENT.md). Parties are weak for both aliases. Date fields can match after normalization and still fail strict v1. Evidence failures were classified in [EVIDENCE_FAILURE_ANALYSIS.md](EVIDENCE_FAILURE_ANALYSIS.md) and [DETERMINISTIC_EVIDENCE_DIAGNOSTICS.md](DETERMINISTIC_EVIDENCE_DIAGNOSTICS.md). Unique grounding is not semantic support.
+
+The published reports restate stored artifacts. `experiments/` is gitignored on a public clone because those files can contain generation ids. Do not rescore the sealed test set to refresh this page.
+
+## Scorer versions
 
 Evidence location is not an input to either value comparison. A quote can occur, occur once, or be ambiguous whether or not the value matches.
 
@@ -67,4 +90,4 @@ Precision is true positives over true positives plus false positives. Recall is 
 
 ## Audit
 
-[EVALUATION_AUDIT.md](EVALUATION_AUDIT.md) reviews this scorer before a larger run. The published v1 and v2 numbers were left as stored. One implemented party rule in v2 is wider than the party section above: a trailing parenthetical is removed when it contains "together" or "collectively", including prose such as `(together with its subsidiaries)`. That is finding B1. Evaluation v2.1, in `contractiq.evaluation.normalization_v21`, removes a parenthetical only when the whole parenthetical equals a documented collective-label form. The v2 function and the v2 result files were not changed. The later 82-contract run is recorded in [82_CONTRACT_EXPERIMENT.md](82_CONTRACT_EXPERIMENT.md) and does not replace the numbers in this file.
+[EVALUATION_AUDIT.md](EVALUATION_AUDIT.md) reviews this scorer before a larger run. The published v1 and v2 numbers were left as stored. One implemented party rule in v2 is wider than the party section above: a trailing parenthetical is removed when it contains "together" or "collectively", including prose such as `(together with its subsidiaries)`. That is finding B1. Evaluation v2.1, in `contractiq.evaluation.normalization_v21`, removes a parenthetical only when the whole parenthetical equals a documented collective-label form. The v2 function and the v2 result files were not changed. The 82-contract v2.1 figures are recorded at the top of this page and in [82_CONTRACT_EXPERIMENT.md](82_CONTRACT_EXPERIMENT.md). They do not replace the earlier v1 and v2 methodology notes below.

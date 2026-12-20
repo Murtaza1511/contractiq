@@ -117,6 +117,8 @@ No span was labeled missing text layer, encoding problem, hyphenation, line-brea
 
 Keep pypdfium2 as the production parser. It matches pdfplumber on whitespace coverage and on punctuation coverage, it extracts more characters (674,221 against 666,699), and it parsed these 10 files in 0.345 seconds against 10.573.
 
+A later shadow study on the frozen 82-contract split inspected 1,665 pages and accepted 0 glyphs. That study did not replace this table and did not change the parser. See [GLYPH_RECOVERY_RESEARCH_CONCLUSION.md](GLYPH_RECOVERY_RESEARCH_CONCLUSION.md).
+
 Leave the hybrid out of the extraction path. On this sample it never found a page where pdfplumber could fill a hole in pypdfium2, so it spent pdfplumber's time and returned pypdfium2's text.
 
 Leave Tesseract out of the default path. Use it only when both text layers on a page are under the alphanumeric floor. On this sample that rule selected three pages, and OCR did not recover a gold span.

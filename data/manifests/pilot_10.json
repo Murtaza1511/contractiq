@@ -1,0 +1,57 @@
+{
+  "source_manifest": "data/manifests/dev_split.json",
+  "source_manifest_sha256": "069d176f2a6e66e426eb3c725a9025218131ab3a7f35fa0b5e79b19a631c4ab6",
+  "rule": "First 10 contract ids in the frozen dev list. That list is already in SHA-256 rank order. This file does not re-roll the split.",
+  "contracts": [
+    {
+      "contract_id": "transmontaignepartnersllc 03 13 2020 ex 10 9 services agreement",
+      "train_title": "TRANSMONTAIGNEPARTNERSLLC_03_13_2020-EX-10.9-SERVICES AGREEMENT",
+      "csv_filename": "TRANSMONTAIGNEPARTNERSLLC_03_13_2020-EX-10.9-SERVICES AGREEMENT.PDF"
+    },
+    {
+      "contract_id": "rangeresourceslouisianainc 20150417 8 k ex 10 5 9045501 ex 10 5 transportation agreement",
+      "train_title": "RangeResourcesLouisianaInc_20150417_8-K_EX-10.5_9045501_EX-10.5_Transportation Agreement",
+      "csv_filename": "RangeResourcesLouisianaInc_20150417_8-K_EX-10.5_9045501_EX-10.5_Transportation Agreement.pdf"
+    },
+    {
+      "contract_id": "biofronteraag 04 29 2019 ex 4 17 supply agreement",
+      "train_title": "BIOFRONTERAAG_04_29_2019-EX-4.17-SUPPLY AGREEMENT",
+      "csv_filename": "BIOFRONTERAAG_04_29_2019-EX-4.17-SUPPLY AGREEMENT.PDF"
+    },
+    {
+      "contract_id": "remarkholdingsinc 20081114 10 q ex 10 24 2895649 ex 10 24 content license agreement",
+      "train_title": "RemarkHoldingsInc_20081114_10-Q_EX-10.24_2895649_EX-10.24_Content License Agreement",
+      "csv_filename": "RemarkHoldingsInc_20081114_10-Q_EX-10.24_2895649_EX-10.24_Content License Agreement.pdf"
+    },
+    {
+      "contract_id": "verizonabsllc 20200123 8 k ex 10 4 11952335 ex 10 4 service agreement",
+      "train_title": "VerizonAbsLlc_20200123_8-K_EX-10.4_11952335_EX-10.4_Service Agreement",
+      "csv_filename": "VerizonAbsLlc_20200123_8-K_EX-10.4_11952335_EX-10.4_Service Agreement.pdf"
+    },
+    {
+      "contract_id": "federatedgovernmentincomesecuritiesinc 04 28 2020 ex 99 serv agree services agreement amendment",
+      "train_title": "FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT_AMENDMENT",
+      "csv_filename": "FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT_AMENDMENT.pdf"
+    },
+    {
+      "contract_id": "lucidinc 04 15 2011 ex 10 9 distributor agreement",
+      "train_title": "LUCIDINC_04_15_2011-EX-10.9-DISTRIBUTOR AGREEMENT",
+      "csv_filename": "LUCIDINC_04_15_2011-EX-10.9-DISTRIBUTOR AGREEMENT.PDF"
+    },
+    {
+      "contract_id": "xpresspagroupinc 20190401 10 k ex 10 28 11599457 ex 10 28 marketing agreement",
+      "train_title": "XpresspaGroupInc_20190401_10-K_EX-10.28_11599457_EX-10.28_Marketing Agreement",
+      "csv_filename": "XpresspaGroupInc_20190401_10-K_EX-10.28_11599457_EX-10.28_Marketing Agreement.pdf"
+    },
+    {
+      "contract_id": "aurasystemsinc 06 16 2010 ex 10 25 strategic alliance agreement",
+      "train_title": "AURASYSTEMSINC_06_16_2010-EX-10.25-STRATEGIC ALLIANCE AGREEMENT",
+      "csv_filename": "AURASYSTEMSINC_06_16_2010-EX-10.25-STRATEGIC ALLIANCE AGREEMENT.PDF"
+    },
+    {
+      "contract_id": "stampscominc 06 24 1999 ex 10 18 sponsorship agreement",
+      "train_title": "STAMPSCOMINC_06_24_1999-EX-10.18-SPONSORSHIP AGREEMENT",
+      "csv_filename": "STAMPSCOMINC_06_24_1999-EX-10.18-SPONSORSHIP AGREEMENT.PDF"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+# Copy to terraform.tfvars only after an approved apply window.
+# Do not put secret values in this file.
+aws_region           = "us-east-1"
+environment          = "staging"
+name_prefix          = "contractiq-staging"
+acm_certificate_arn  = "arn:aws:acm:us-east-1:123456789012:certificate/00000000-0000-0000-0000-000000000000"
+container_image      = "123456789012.dkr.ecr.us-east-1.amazonaws.com/contractiq-staging:staging"
+db_multi_az          = false
+api_desired_count    = 1
+worker_desired_count = 1
+serving_budget_usd   = "1"
+s3_sse               = "aws:kms"

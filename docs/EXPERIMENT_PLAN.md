@@ -1,6 +1,8 @@
 # Experiment plan
 
-Status: the 10-contract pilot was started and did not produce model scores. The OpenRouter account returned HTTP 402, "Insufficient credits," on the first Luna request. Terra was not called. No actual model id was returned. Spend was $0. The always-no baseline was scored on the same 10 contracts: precision and F1 are undefined because it extracts nothing, and micro recall is 0 (88 false negatives). Full-document context recall against the training-span text was 0.739 across those 10 parses. That number is parser coverage, not model accuracy. The 82-contract run has not been started. Published CUAD paper numbers remain prior results about a different method.
+Status: historical Phase 1 plan. The opening paragraph records the state before the later 10-contract and 82-contract runs. Current scores and the frozen method are in [EVALUATION_METHODOLOGY.md](EVALUATION_METHODOLOGY.md) and [RESEARCH_FINAL_REPORT.md](RESEARCH_FINAL_REPORT.md).
+
+The 10-contract pilot was started and did not produce model scores. The OpenRouter account returned HTTP 402, "Insufficient credits," on the first Luna request. Terra was not called. No actual model id was returned. Spend was $0. The always-no baseline was scored on the same 10 contracts: precision and F1 are undefined because it extracts nothing, and micro recall is 0 (88 false negatives). Full-document context recall against the training-span text was 0.739 across those 10 parses. That number is parser coverage, not model accuracy. The 82-contract run has not been started. Published CUAD paper numbers remain prior results about a different method.
 
 ## 1. What a result must be able to support
 

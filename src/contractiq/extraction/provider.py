@@ -19,6 +19,8 @@ class Completion:
     provider_cost_usd: Decimal | None
     finish_reason: str | None = None
     transport_retries: int = 0
+    provider_cost_state: str = ""
+    provider_cost_raw: str | None = None
 
 
 class LanguageModel(Protocol):

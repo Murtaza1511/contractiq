@@ -62,7 +62,7 @@ Run `python -m contractiq.ops.permissions prepare` as the service account before
 
 `python -m contractiq.ops.schedule` writes one timestamped directory under `serving/backups/` and `latest.json`. Exit status is 0 only after the directory is renamed into place. A failure leaves the previous completed directory and sets `latest.json` to `failed`. Retention never deletes the newest completed copy. Install the schedule from `docs/SCHEDULED_BACKUPS.md`. Watch `latest.json`, not only the scheduler's last start time.
 
-`python -m contractiq.ops.health` prints database, permission, disk, backup age, budget, and worker pid fields. Do not put that JSON on an unauthenticated URL. `/health` and `/ready` stay `{"status": "..."}`.
+`python -m contractiq.ops.health` prints database, permission, disk, backup age, budget, worker pid, and heartbeat fields. `--check` records alert openings and recoveries in `serving/health-alerts.jsonl`. Do not put that JSON on an unauthenticated URL. `/health` and `/ready` stay `{"status": "..."}`. Alert meanings are in `docs/MONITORING_AND_ALERTING.md`.
 
 ## Tenant quotas
 

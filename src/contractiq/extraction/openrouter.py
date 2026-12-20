@@ -17,13 +17,14 @@ import urllib.error
 import urllib.request
 from collections.abc import Callable
 from dataclasses import dataclass
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 
 from contractiq.extraction.errors import ProviderError
 from contractiq.extraction.provider import Completion
+from contractiq.security.secrets import redact_secrets as redact_configured_secrets
 
 _RETRYABLE_STATUS = {408, 429, 500, 502, 503, 504}
-_SECRET = re.compile(r"sk-or-[A-Za-z0-9_\-]+")
+_SECRET = re.compile(r"sk-or-[A-Za-z0-9_\-\.]+")
 _BEARER = re.compile(r"(?i)\bBearer\s+[A-Za-z0-9._\-+/=]+")
 
 
@@ -178,6 +179,8 @@ class OpenRouterModel:
             provider_cost_usd=completion.provider_cost_usd,
             finish_reason=completion.finish_reason,
             transport_retries=self.last_transport_retries,
+            provider_cost_state=completion.provider_cost_state,
+            provider_cost_raw=completion.provider_cost_raw,
         )
 
     def reported_cost(self, generation_id: str, *, timeout_s: float) -> Decimal | None:
@@ -253,6 +256,7 @@ def _completion(requested_model: str, response: TransportResponse) -> Completion
     message = (choices[0] or {}).get("message") or {}
     content = _message_text(message.get("content"))
     usage = payload.get("usage") or {}
+    provider_cost, cost_state, cost_raw = _cost(usage)
     return Completion(
         requested_model=requested_model,
         actual_model=_optional_str(payload.get("model")),
@@ -261,8 +265,10 @@ def _completion(requested_model: str, response: TransportResponse) -> Completion
         content=content,
         input_tokens=int(usage.get("prompt_tokens") or usage.get("input_tokens") or 0),
         output_tokens=int(usage.get("completion_tokens") or usage.get("output_tokens") or 0),
-        provider_cost_usd=_cost(usage),
+        provider_cost_usd=provider_cost,
         finish_reason=_optional_str((choices[0] or {}).get("finish_reason")),
+        provider_cost_state=cost_state,
+        provider_cost_raw=cost_raw,
     )
 
 
@@ -278,14 +284,19 @@ def _message_text(content: object) -> str:
     raise ProviderError("empty_content", "completion content was not text", retryable=False)
 
 
-def _cost(usage: dict) -> Decimal | None:
+def _cost(usage: dict) -> tuple[Decimal | None, str, str | None]:
     raw = usage.get("cost")
     if raw is None:
         details = usage.get("cost_details") or {}
         raw = details.get("upstream_inference_cost")
     if raw is None:
-        return None
-    return Decimal(str(raw))
+        return None, "", None
+    try:
+        return Decimal(str(raw)), "", None
+    except InvalidOperation:
+        from contractiq.extraction.budget import diagnostic_provider_cost
+
+        return None, "malformed", diagnostic_provider_cost(raw)
 
 
 def _http_error(response: TransportResponse) -> ProviderError:
@@ -329,7 +340,7 @@ def _backoff(attempt: int, retry_after: str | None) -> float:
 
 def redact_secrets(text: str) -> str:
     """Remove provider key material from an error string. The contract text is not scanned here."""
-    return _BEARER.sub("Bearer [redacted]", _SECRET.sub("[redacted]", text))
+    return redact_configured_secrets(_BEARER.sub("Bearer [redacted]", _SECRET.sub("[redacted]", text)))
 
 
 def _optional_str(value: object) -> str | None:

@@ -78,6 +78,7 @@ An operator still has to do these on any machine that runs the stack:
 - A parser sandbox.
 - An external pager. `--check` is a local exit code.
 - OCR execution and `semantic_support` evaluation.
+- `CONTRACTIQ_GLYPH_RECOVERY=on`. The default is `off`. `shadow` is a diagnostic and does not change extracted text. See `docs/GLYPH_RECOVERY_RESEARCH_CONCLUSION.md`.
 
 ## Not verified
 
@@ -109,5 +110,7 @@ Do not release. Staging on this host can run a controlled loopback trial inside 
 ## Suite
 
 `.venv/bin/pytest -o addopts= --tb=line -q` on 13 December 2026: `223 passed, 1 warning` in 5.35s. The warning is Starlette's deprecation notice about `httpx` and `TestClient`. Historical integrity: 41 of 41 hashes match `historical_sha1_after`. Sealed `test.json` and `CUADv1.json` SHA-256 values match the manifest. Prompt SHA-1 is unchanged. Evaluation is `v2.1`.
+
+That 223 count is this Phase 11 run. Later tests were added for glyph-recovery shadow mode. This paragraph is not a claim that the tree still contains 223 tests. The shadow implementation note records the suite after those tests. This phase did not re-run pytest.
 
 The validation containers and the volume `contractiq_contractiq-data` were removed with `docker compose down -v` after the job metadata, backup id, and restore checks were recorded. Loopback ports 8080 and 8443 are not left published.

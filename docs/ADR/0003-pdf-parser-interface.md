@@ -39,3 +39,7 @@ The machine has no NVIDIA GPU. Parser code must run locally on Apple Silicon.
 ## Revisit when
 
 Experiment 1 shows a material gap in gold-span recovery on the development split. The winner becomes the default, and this ADR is superseded with the measured table attached. If the winner is PyMuPDF, the superseding ADR records the license choice explicitly.
+
+## Later record
+
+13 December 2026. The 10-contract benchmark did not show that gap: both text parsers located 172/174 spans after punctuation. Phase 15.1 inspected 1,665 pages of the frozen 82-contract split in shadow mode and accepted 0 glyphs. This ADR is not superseded. The default remains pypdfium2 `get_text_bounded`. `CONTRACTIQ_GLYPH_RECOVERY` defaults to `off`, and `on` is unsupported. See `docs/GLYPH_RECOVERY_RESEARCH_CONCLUSION.md`.

@@ -23,6 +23,14 @@ Whitespace-only coverage is 126/174. That is not the punctuation result and not 
 
 Source: [PARSER_BENCHMARK.md](PARSER_BENCHMARK.md).
 
+## Glyph recovery
+
+Shadow mode asked whether characters dropped outside the page box could be restored when the alignment is unique and pdfplumber confirms the same characters. On the frozen 82-contract development split, 82 of 82 checksums matched and 1,665 pages were inspected. Eligible pages: 0. Accepted glyphs: 0. Alignment failures: 100. Interior-drop pages: 7, with 56 glyphs in 31 runs on the replay, all inside the page box. pdfplumber was not opened. No model was called. Extraction text and stored results did not change. The production call remains `get_text_bounded`. `CONTRACTIQ_GLYPH_RECOVERY` defaults to `off`. `on` fails startup.
+
+This is not a claim that parsing is complete, and it is not a change to the F1 tables below.
+
+Source: [GLYPH_RECOVERY_RESEARCH_CONCLUSION.md](GLYPH_RECOVERY_RESEARCH_CONCLUSION.md), [PHASE_15_1_GLYPH_RECOVERY_SHADOW_STUDY.md](PHASE_15_1_GLYPH_RECOVERY_SHADOW_STUDY.md).
+
 ## Evidence grounding
 
 `verify_quote` asks whether a quote occurs once in the parsed text. More than one hit is ambiguous and stores no character offset. On the same 174 spans, unique coverage after the punctuation profile is 127/174. Forty-five spans are ambiguous. Two stay unresolved.
@@ -74,6 +82,7 @@ Sources: [ENGINEERING_CASE_STUDY.md](ENGINEERING_CASE_STUDY.md), [PRODUCTION_REA
 - v2.1 is not official CUAD evaluation.
 - A unique quote is not a correct value.
 - OCR is not implemented.
+- Edge-glyph recovery was measured on 1,665 development pages and was not adopted.
 - No production model is selected.
 - The system is not production-ready.
 - Passing the test suite does not close those gaps.

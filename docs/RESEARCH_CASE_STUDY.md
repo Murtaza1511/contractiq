@@ -160,6 +160,14 @@ The development set is 82 contracts drawn from the training split. There is no o
 
 A matching quotation does not prove the value. Unique grounding, ambiguous grounding, and unsupported values answer different questions from F1.
 
-No gap in this study is claimed to be statistically significant. Routed model ids can change under the same alias. OCR is not implemented. A combined party-and-date prompt was not run, because each draft already failed its own retain rule.
+No gap in this study is claimed to be statistically significant. Routed model ids can change under the same alias. OCR is not implemented. A combined party-and-date prompt was not run, because each draft already failed its own retain rule. Edge-glyph recovery was measured later and was not adopted. Section 14 records that result. It does not change the F1 tables above.
 
 Keeping the rejected prompts in `experiments/` is the point. A future edit can be compared with a result that already lost, instead of with a memory of a promising demo.
+
+## 14. Glyph recovery was not adopted
+
+The question was whether glyphs that `get_text_bounded` drops outside the page box could be restored when one index set and pdfplumber agree. The rules are in `docs/PHASE_14_9_GLYPH_RECOVERY_SEMANTICS.md`. The run is `docs/PHASE_15_1_GLYPH_RECOVERY_SHADOW_STUDY.md`.
+
+On the frozen 82-contract development split, 82 of 82 PDF checksums matched. 1,665 pages were inspected. 0 pages were eligible. 0 glyphs were accepted. 100 pages failed alignment. 7 pages were interior drops. A replay of those 7 pages found 56 glyphs in 31 runs, and all 56 were inside the page box. pdfplumber was not opened. No model was called. Bounded text and stored results were unchanged.
+
+That is a reason to keep pypdfium2 and the default `CONTRACTIQ_GLYPH_RECOVERY=off`. It is not a reason to call the parser complete. The 10-contract benchmark's two unresolved spans are still unresolved. The conclusion is `docs/GLYPH_RECOVERY_RESEARCH_CONCLUSION.md`.

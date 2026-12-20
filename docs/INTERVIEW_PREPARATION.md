@@ -10,6 +10,8 @@ The task is a known field list on one document, not nearest-neighbor search over
 
 On the 10-contract parser benchmark, 174 gold spans, pypdfium2 5.15.2 and pdfplumber 0.11.11 both reached 172/174 after the punctuation profile. pypdfium2 took 0.345 seconds. pdfplumber took 10.573 seconds. The hybrid never swapped in a pdfplumber page. That sample is not the 82-contract F1. It is why the production parser is pypdfium2. PyMuPDF stayed out because of AGPL.
 
+A later shadow study did not change that choice. On the frozen 82-contract PDFs, 1,665 pages were inspected under a unique-alignment rule and 0 pages had an eligible edge glyph. `CONTRACTIQ_GLYPH_RECOVERY` defaults to `off`. `on` is unsupported. Details: `docs/GLYPH_RECOVERY_RESEARCH_CONCLUSION.md`.
+
 ## Why page-aware context?
 
 Quotes need a page number, and a match can cross a page boundary. The parser keeps per-page text and original offsets. Normalization maps a match back to those offsets instead of searching a flattened string and guessing the page afterward.
@@ -42,7 +44,7 @@ Date v003 zeroed inferred dates. Micro-F1 ticked up because false positives fell
 
 ## Why is the system not production-ready?
 
-223 tests describe the code paths that were written. They do not encrypt the disk, select a model, or put the API on the internet. Staging TLS is a local CA on loopback. FileVault was off. The proxy runs as root with no capabilities because of the upstream binary. OCR stops at `needs_ocr`. Semantic support is unevaluated. Host root can read the volume while the machine is unlocked. `docs/PRODUCTION_READINESS.md` is the list to walk through if the question continues.
+The Phase 11 suite was 223 tests. They describe the paths that existed then: auth, tenant isolation, quotas, the budget gate, symlink refusal, backup sealing, worker shutdown, and the import boundary. They do not encrypt the disk, select a model, or put the API on the internet. Later tests were added, including the glyph-shadow cases, and 223 is not the current total. Staging TLS is a local CA on loopback. FileVault was off. The proxy runs as root with no capabilities because of the upstream binary. OCR stops at `needs_ocr`. Semantic support is unevaluated. Edge-glyph recovery was measured on 1,665 development pages and not adopted. Host root can read the volume while the machine is unlocked. `docs/PRODUCTION_READINESS.md` is the list to walk through if the question continues.
 
 ## Numbers worth memorizing
 

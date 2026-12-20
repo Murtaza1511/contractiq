@@ -21,7 +21,7 @@ def request_extraction(
     allowed = {settings.primary_model, settings.comparison_model}
     if requested not in allowed:
         raise ApiError(400, "model_not_allowed", "The model is not one of the configured research aliases.")
-    _require_budget_room(store, settings, requested)
+    _require_budget_room(store, settings, requested, tenant_id)
     return store.create_job(
         tenant_id=tenant_id,
         document_id=document_id,
@@ -31,7 +31,7 @@ def request_extraction(
     )
 
 
-def _require_budget_room(store: ServingStore, settings: Settings, model_id: str) -> None:
+def _require_budget_room(store: ServingStore, settings: Settings, model_id: str, tenant_id: str) -> None:
     estimate = estimate_cost(model_id, 1, OUTPUT_TOKEN_RESERVE)
     if estimate.estimated_usd is None:
         raise ApiError(400, "price_unavailable", "This request has no usable price snapshot.")
@@ -42,6 +42,11 @@ def _require_budget_room(store: ServingStore, settings: Settings, model_id: str)
         raise ApiError(503, "budget_not_configured", "The serving budget is not configured.") from exc
     if store.holds() + minimum > cap:
         raise ApiError(409, "budget_exhausted", "The configured budget cannot cover another extraction.")
+    organization_holds = getattr(store, "organization_holds", None)
+    organization_cap = getattr(store, "organization_cap", None)
+    if callable(organization_holds) and callable(organization_cap):
+        if organization_holds(tenant_id) + minimum > organization_cap(tenant_id):
+            raise ApiError(409, "budget_exhausted", "The configured budget cannot cover another extraction.")
 
 
 # The submission default is the primary research alias. It is not a production winner.

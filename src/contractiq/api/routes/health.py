@@ -21,6 +21,13 @@ def ready(request: Request) -> HealthResponse:
         store.ping()
     except Exception as exc:
         raise ApiError(503, "not_ready", "The serving database is not available.") from exc
+    objects = getattr(request.app.state, "objects", None)
+    if objects is not None:
+        try:
+            objects.ping()
+        except Exception as exc:
+            raise ApiError(503, "not_ready", "Document storage is not available.") from exc
+        return HealthResponse(status="ready")
     blob_dir = documents.blob_dir
     if blob_dir.is_symlink() or not blob_dir.is_dir():
         raise ApiError(503, "not_ready", "Document storage is not available.")

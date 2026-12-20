@@ -1,0 +1,18 @@
+title = "ContractIQ"
+
+[extend]
+useDefault = true
+
+# Dummy fixture strings only. Do not add a live key, and do not exclude
+# source, test, or documentation directories.
+[allowlist]
+description = "Exact offline test fixtures. Not a directory exclusion."
+regexTarget = "match"
+regexes = [
+  '''sk-or-phase16-dummy''',
+  '''sk-or-secret''',
+  '''sk-or-v1-phase165-do-not-log''',
+  '''sk-or-v1-phase166-do-not-log''',
+  '''sk-or-v1-phase167-do-not-log''',
+  '''sk-or-v1-abc\.def''',
+]

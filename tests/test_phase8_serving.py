@@ -360,6 +360,7 @@ def test_lease_recovery_requeues_only_when_the_provider_was_not_contacted(tmp_pa
         reserved_usd=Decimal("0.02"),
         cap_usd=Decimal("1"),
         now=start,
+        lease_owner="worker",
     )
     store.recover(now=start + timedelta(seconds=11))
     restored = store.job(quiet.job_id)
@@ -370,6 +371,9 @@ def test_lease_recovery_requeues_only_when_the_provider_was_not_contacted(tmp_pa
     assert store.holds() == 0
 
     noisy = store.create_job(tenant_id="tenant-a", document_id="b" * 64, requested_model=PRIMARY_MODEL_ID)
+    claimed_quiet = store.claim_next("worker", now=start, lease_seconds=10)
+    assert claimed_quiet is not None and claimed_quiet.job_id == quiet.job_id
+    store.fail_job(quiet.job_id, "invalid_pdf", now=start, lease_owner="worker")
     assert store.claim_next("worker", now=start, lease_seconds=10) is not None
     store.try_reserve(
         job_id=noisy.job_id,
@@ -377,8 +381,9 @@ def test_lease_recovery_requeues_only_when_the_provider_was_not_contacted(tmp_pa
         reserved_usd=Decimal("0.02"),
         cap_usd=Decimal("1"),
         now=start,
+        lease_owner="worker",
     )
-    store.mark_dispatched(noisy.job_id, now=start, lease_seconds=10)
+    store.mark_dispatched(noisy.job_id, now=start, lease_seconds=10, lease_owner="worker")
     store.recover(now=start + timedelta(seconds=11))
     uncertain = store.job(noisy.job_id)
     assert uncertain is not None

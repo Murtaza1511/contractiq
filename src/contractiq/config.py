@@ -82,6 +82,37 @@ class Settings(BaseSettings):
     blob_grace_seconds: int = Field(default=3600, alias="CONTRACTIQ_BLOB_GRACE_SECONDS")
     backup_max_age_seconds: int = Field(default=172800, alias="CONTRACTIQ_BACKUP_MAX_AGE_SECONDS")
     queue_max_age_seconds: int = Field(default=900, alias="CONTRACTIQ_QUEUE_MAX_AGE_SECONDS")
+    glyph_recovery: str = Field(default="off", alias="CONTRACTIQ_GLYPH_RECOVERY")
+    database_backend: str = Field(default="sqlite", alias="CONTRACTIQ_DATABASE_BACKEND")
+    database_url: str = Field(default="", alias="CONTRACTIQ_DATABASE_URL")
+    object_storage_backend: str = Field(default="local", alias="CONTRACTIQ_OBJECT_STORAGE_BACKEND")
+    s3_endpoint: str = Field(default="", alias="CONTRACTIQ_S3_ENDPOINT")
+    s3_bucket: str = Field(default="", alias="CONTRACTIQ_S3_BUCKET")
+    s3_access_key: str = Field(default="", alias="CONTRACTIQ_S3_ACCESS_KEY")
+    s3_secret_key: str = Field(default="", alias="CONTRACTIQ_S3_SECRET_KEY")
+    s3_region: str = Field(default="us-east-1", alias="CONTRACTIQ_S3_REGION")
+    s3_sse: str = Field(default="", alias="CONTRACTIQ_S3_SSE")
+    s3_kms_key_id: str = Field(default="", alias="CONTRACTIQ_S3_KMS_KEY_ID")
+    require_tls: bool = Field(default=False, alias="CONTRACTIQ_REQUIRE_TLS")
+    backup_encrypt: bool = Field(default=False, alias="CONTRACTIQ_BACKUP_ENCRYPT")
+    extraction_provider: str = Field(default="openrouter", alias="CONTRACTIQ_EXTRACTION_PROVIDER")
+    showcase_ui: bool = Field(default=False, alias="CONTRACTIQ_SHOWCASE_UI")
+
+    @field_validator("glyph_recovery", mode="before")
+    @classmethod
+    def _glyph_recovery_mode(cls, value: object) -> str:
+        if value is None:
+            return "off"
+        if not isinstance(value, str):
+            raise ValueError("CONTRACTIQ_GLYPH_RECOVERY must be off or shadow")
+        token = value.strip().lower()
+        if token == "":
+            return "off"
+        if token == "on":
+            raise ValueError("CONTRACTIQ_GLYPH_RECOVERY=on is not supported")
+        if token not in {"off", "shadow"}:
+            raise ValueError("CONTRACTIQ_GLYPH_RECOVERY must be off or shadow")
+        return token
 
     @field_validator("serving_budget_usd", mode="before")
     @classmethod
@@ -122,6 +153,30 @@ class Settings(BaseSettings):
             raise ValueError("quota and disk thresholds must be greater than zero")
         return value
 
+    @field_validator("database_backend", mode="before")
+    @classmethod
+    def _database_backend(cls, value: object) -> str:
+        if value is None or value == "":
+            return "sqlite"
+        if not isinstance(value, str):
+            raise ValueError("CONTRACTIQ_DATABASE_BACKEND must be sqlite or postgres")
+        token = value.strip().lower()
+        if token not in {"sqlite", "postgres"}:
+            raise ValueError("CONTRACTIQ_DATABASE_BACKEND must be sqlite or postgres")
+        return token
+
+    @field_validator("object_storage_backend", mode="before")
+    @classmethod
+    def _object_storage_backend(cls, value: object) -> str:
+        if value is None or value == "":
+            return "local"
+        if not isinstance(value, str):
+            raise ValueError("CONTRACTIQ_OBJECT_STORAGE_BACKEND must be local or s3")
+        token = value.strip().lower()
+        if token not in {"local", "s3"}:
+            raise ValueError("CONTRACTIQ_OBJECT_STORAGE_BACKEND must be local or s3")
+        return token
+
     @field_validator("blob_grace_seconds")
     @classmethod
     def _grace_is_not_negative(cls, value: int) -> int:
@@ -135,6 +190,40 @@ class Settings(BaseSettings):
         if value is None or value == "":
             return None
         return value
+
+    @field_validator("extraction_provider", mode="before")
+    @classmethod
+    def _extraction_provider(cls, value: object) -> str:
+        if value is None or value == "":
+            return "openrouter"
+        if not isinstance(value, str):
+            raise ValueError("CONTRACTIQ_EXTRACTION_PROVIDER must be openrouter or offline")
+        token = value.strip().lower()
+        if token not in {"openrouter", "offline"}:
+            raise ValueError("CONTRACTIQ_EXTRACTION_PROVIDER must be openrouter or offline")
+        return token
+
+    @field_validator("s3_sse", mode="before")
+    @classmethod
+    def _s3_sse(cls, value: object) -> str:
+        if value is None or value == "":
+            return ""
+        if not isinstance(value, str):
+            raise ValueError("CONTRACTIQ_S3_SSE must be AES256 or aws:kms")
+        token = value.strip()
+        if token not in {"AES256", "aws:kms"}:
+            raise ValueError("CONTRACTIQ_S3_SSE must be AES256 or aws:kms")
+        return token
+
+    def __repr__(self) -> str:
+        return (
+            "Settings("
+            f"database_backend={self.database_backend!r}, "
+            f"object_storage_backend={self.object_storage_backend!r}, "
+            f"require_tls={self.require_tls!r}, "
+            f"backup_encrypt={self.backup_encrypt!r}, "
+            "secrets=[redacted])"
+        )
 
 
 def get_settings() -> Settings:
