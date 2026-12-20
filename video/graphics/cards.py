@@ -55,7 +55,10 @@ def draw_mark(draw: ImageDraw.ImageDraw, x: int, y: int) -> None:
 def render_opening(path: Path) -> Path:
     image = dark_canvas()
     draw = ImageDraw.Draw(image)
-    draw.rectangle((160, 470, 208, 474), fill=ACCENT)
+    # Brand mark sits well above the wordmark. A previous 4 px accent bar at
+    # y=470 shared x=160 with "ContractIQ" and cut through the C (text bbox
+    # top is y=454 at this size). Do not draw any horizontal rule through type.
+    draw_mark(draw, 160, 392)
     draw.text((160, 520), "ContractIQ", font=title_font(92), fill=CREAM, anchor="ls")
     draw.text(
         (160, 600),
@@ -66,7 +69,7 @@ def render_opening(path: Path) -> Path:
     )
     draw.text(
         (160, 668),
-        "Local workspace  ·  Fictional sample  ·  Offline demonstration",
+        "Fictional sample  ·  Offline demonstration",
         font=sans(18),
         fill=MUTED,
         anchor="ls",
@@ -78,7 +81,7 @@ def render_opening(path: Path) -> Path:
 def render_closing(path: Path) -> Path:
     image = dark_canvas()
     draw = ImageDraw.Draw(image)
-    draw.rectangle((160, 486, 208, 490), fill=ACCENT)
+    draw_mark(draw, 160, 408)
     draw.text((160, 536), "ContractIQ", font=title_font(92), fill=CREAM, anchor="ls")
     draw.text(
         (160, 616),
@@ -89,8 +92,32 @@ def render_closing(path: Path) -> Path:
     )
     draw.text(
         (160, 684),
-        "Local demonstration  ·  Not legal advice",
+        "Offline demonstration  ·  Not legal advice",
         font=sans(18),
+        fill=MUTED,
+        anchor="ls",
+    )
+    image.convert("RGB").save(path, "PNG")
+    return path
+
+
+def render_problem(path: Path) -> Path:
+    image = dark_canvas()
+    draw = ImageDraw.Draw(image)
+    draw.text((160, 368), "THE HARD PART", font=sans(16, medium=True), fill=ACCENT, anchor="ls")
+    draw.text((160, 440), "Extraction is easy.", font=title_font(52), fill=CREAM, anchor="ls")
+    draw.text((160, 512), "Trust is the hard part.", font=title_font(52), fill=CREAM, anchor="ls")
+    draw.text(
+        (160, 610),
+        "A model-generated answer is not automatically trustworthy.",
+        font=sans(22),
+        fill=PAPER,
+        anchor="ls",
+    )
+    draw.text(
+        (160, 662),
+        "Offline demonstration. Semantic support is not evaluated.",
+        font=sans(16),
         fill=MUTED,
         anchor="ls",
     )
@@ -140,29 +167,15 @@ def render_architecture_frame(path: Path, revealed: int) -> Path:
     if revealed >= len(ARCHITECTURE_STEPS):
         draw.rectangle((160, 790, 1760, 791), fill=(48, 64, 61, 255))
         draw.text(
-            (160, 824),
-            "Not on this path: OCR extraction, semantic entailment, sealed test-set scoring.",
+            (160, 832),
+            "OCR and semantic entailment are not on this path. The official CUAD test split stays sealed.",
             font=sans(17),
             fill=MUTED,
             anchor="ls",
         )
         draw.text(
-            (160, 862),
-            "Published scores come from the frozen 82-contract development experiment.",
-            font=sans(17),
-            fill=MUTED,
-            anchor="ls",
-        )
-        draw.text(
-            (160, 900),
-            "They are not a production benchmark. The official CUAD test split remains sealed and unscored.",
-            font=sans(17),
-            fill=MUTED,
-            anchor="ls",
-        )
-        draw.text(
-            (160, 980),
-            "Evaluation is a separate program. Semantic support is not evaluated.",
+            (160, 874),
+            "Published scores are from the frozen 82-contract development experiment, not a production benchmark.",
             font=sans(16),
             fill=(120, 132, 128, 255),
             anchor="ls",

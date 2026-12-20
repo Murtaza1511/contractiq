@@ -327,7 +327,13 @@ def encode_image_video(image: Path, dest: Path, duration: float, *, fade_in: boo
     return dest
 
 
-def architecture_clip(dest: Path, duration: float) -> Path:
+def architecture_clip(
+    dest: Path,
+    duration: float,
+    *,
+    step_hold: float = 1.15,
+    title_hold: float = 0.8,
+) -> Path:
     frames_dir = GRAPHICS_DIR / "architecture"
     frames_dir.mkdir(parents=True, exist_ok=True)
     files = []
@@ -337,12 +343,9 @@ def architecture_clip(dest: Path, duration: float) -> Path:
         files.append(frame)
     listing = frames_dir / "concat.txt"
     lines = []
-    # Title card, then one step every 8 frames (0.2667s), then hold the complete card.
-    # Shot list uses an 8-frame stagger. For a 17-second card, hold each
-    # revealed step longer so the sequence is readable rather than a flash.
-    step_hold = 1.15
+    # Title card, then one revealed step at a time, then hold the complete card.
     lines.append(f"file '{files[0].resolve()}'\n")
-    lines.append("duration 0.800\n")
+    lines.append(f"duration {title_hold:.4f}\n")
     for frame in files[1:]:
         lines.append(f"file '{frame.resolve()}'\n")
         lines.append(f"duration {step_hold:.4f}\n")

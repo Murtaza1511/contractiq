@@ -86,9 +86,9 @@ def capture_empty_workspace(page: Page, state: CaptureState) -> SceneResult:
         raise CaptureError("empty workspace still lists the sample document")
     _assert_no_secrets(page)
     cursor.park(page)
-    _hold(page, 1800)
+    _hold(page, 1400)
     cursor.move_to(page, page.locator(sel.ADD_CONTRACT))
-    _hold(page, 700)
+    _hold(page, 900)
     return SceneResult(
         scene_id="01_empty_workspace",
         order=1,
@@ -110,16 +110,17 @@ def capture_upload_page(page: Page, state: CaptureState) -> SceneResult:
     page.goto(f"{state.base_url}/#/", wait_until="domcontentloaded")
     _wait_app(page)
     expect(page.locator(sel.PAGE_TITLE)).to_have_text(sel.EMPTY_TITLE)
-    cursor.move_to(page, page.locator(sel.ADD_CONTRACT))
-    page.locator(sel.ADD_CONTRACT).click()
+    cursor.park(page)
+    _hold(page, 400)
+    cursor.click(page, page.locator(sel.ADD_CONTRACT))
     expect(page.locator(sel.PAGE_TITLE)).to_have_text(sel.UPLOAD_TITLE)
     expect(page.locator(sel.DROPZONE)).to_be_visible()
     expect(page.locator(sel.UPLOAD_SAMPLE)).to_be_visible()
     expect(page.get_by_role("heading", name="Drop a PDF here")).to_be_visible()
     _assert_no_secrets(page)
-    _hold(page, 1600)
+    _hold(page, 900)
     cursor.move_to(page, page.locator(sel.UPLOAD_SAMPLE))
-    _hold(page, 800)
+    _hold(page, 700)
     return SceneResult(
         scene_id="02_upload_page",
         order=2,
@@ -141,9 +142,9 @@ def capture_sample_interaction(page: Page, state: CaptureState) -> SceneResult:
     expect(page.locator(sel.PAGE_TITLE)).to_have_text(sel.UPLOAD_TITLE)
     sample = page.locator(sel.UPLOAD_SAMPLE)
     expect(sample).to_be_visible()
-    cursor.move_to(page, sample)
-    _hold(page, 600)
-    sample.click()
+    cursor.park(page)
+    _hold(page, 300)
+    cursor.click(page, sample)
     page.wait_for_function(
         """() => {
             const hash = location.hash || "";
@@ -315,7 +316,7 @@ def capture_notice_period(page: Page, state: CaptureState) -> SceneResult:
     expect(card).to_be_visible()
     card.scroll_into_view_if_needed()
     if card.get_attribute("open") is None:
-        card.locator("summary").click()
+        cursor.click(page, card.locator("summary"))
     expect(card).to_contain_text(sel.NOTICE_VALUE)
     expect(card).to_contain_text(sel.NOTICE_QUOTE)
     expect(card).to_contain_text(sel.NOTICE_QUOTE_FOUND)
@@ -361,8 +362,7 @@ def capture_license_grant(page: Page, state: CaptureState) -> SceneResult:
     expect(summary).to_contain_text(sel.LICENSE_NOT_FOUND)
     expect(summary).to_contain_text(sel.LICENSE_NO_CLAUSE)
     if card.get_attribute("open") is None:
-        cursor.move_to(page, summary)
-        summary.click()
+        cursor.click(page, summary)
     expect(card.get_by_text("No evidence quote was returned for this term.")).to_be_visible()
     _assert_no_secrets(page)
     _hold(page, 1800)
@@ -394,8 +394,7 @@ def capture_run_details(page: Page, state: CaptureState) -> SceneResult:
     details.scroll_into_view_if_needed()
     expect(summary).to_have_text("Run details")
     if details.get_attribute("open") is None:
-        cursor.move_to(page, summary)
-        summary.click()
+        cursor.click(page, summary)
     page.evaluate(
         """() => {
             const panel = document.querySelector("details.run-details");

@@ -17,8 +17,9 @@ No glow, particles, gradients, or stock AI imagery.
 
 ## Cards
 
-- Opening, 12s: `ContractIQ` / `Evidence-Grounded Contract Intelligence`
-- Architecture, 17s: seven serving-path steps with implemented labels, then the production limits
-- Closing, 6s: same identity, `Local demonstration · Not legal advice`
+- Opening: `ContractIQ` / `Evidence-Grounded Contract Intelligence`. The S13 cards drop the 4 px accent bar that previously cut the C. A CQ mark sits above the wordmark, not through it.
+- Problem (S13): `A model-generated answer is not automatically trustworthy.`
+- Architecture: seven serving-path steps with implemented labels, then the production limits
+- Closing: same identity, `Local demonstration · Not legal advice`
 
 Architecture steps follow `docs/ARCHITECTURE_OVERVIEW.md` and `docs/MASTER_VIDEO_SCRIPT.md`. Semantic entailment is listed as not evaluated. OCR is listed as not implemented. The 82-contract line is a development experiment, not a production benchmark.

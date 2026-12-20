@@ -75,3 +75,43 @@ This composes the original instrumental *Evidence Line*, loudness-normalizes it,
 - `video/output/contractiq-final-master.mp4`
 
 The silent master is not modified. Licensing is recorded in `video/audio/LICENSE.md`.
+
+## Recruiter cut (S13)
+
+```bash
+.venv/bin/python video/recruiter.py
+```
+
+This builds a tighter 110-second picture (`video/assemble_recruiter.py`) and muxes a new original bed, *Independent Check* (`video/audio/compose_recruiter.py`, `video/mix_recruiter.py`):
+
+- `video/output/contractiq-recruiter-silent.mp4`
+- `video/output/contractiq-recruiter-master.mp4`
+- `video/output/recruiter_assembly_report.md`
+- `video/output/recruiter_qa_report.md`
+- `video/output/recruiter_contact_sheet.png`
+
+S10.5 and S13 v1 outputs were removed in workstation cleanup. Scene WebMs under `video/output/scenes/` are reused; they are not recaptured by this command. Generated media stays gitignored.
+
+The recruiter edit cuts empty holds, keeps the Notice Period as the longest product beat, and states the differentiator on a card: a model-generated answer is not automatically trustworthy. Opening and closing wordmarks no longer have a green bar through the C.
+
+## Recruiter cut v2 (S13.2) — approved film
+
+```bash
+.venv/bin/python video/recapture_v2.py   # only if scene webms must be recaptured
+.venv/bin/python video/recruiter_v2.py
+```
+
+This builds a 102-second picture (`video/assemble_recruiter_v2.py`) with a realistic desktop pointer overlay and muxes a new original bed, *Burden of Proof* (`video/audio/compose_recruiter_v2.py`, `video/mix_recruiter_v2.py`).
+
+Inputs: the eight scene pairs in `video/output/scenes/`, plus original music from `compose_recruiter_v2.py`. Older 160s and recruiter v1 masters are not required.
+
+Outputs:
+
+- `video/output/contractiq-recruiter-silent-v2.mp4`
+- `video/output/contractiq-recruiter-master-v2.mp4` on a fresh tree
+- `video/output/contractiq-recruiter-master-v2-rebuild.mp4` when the approved v2 master is already on disk with md5 `52284e7d2527f59291ae8412ed76af7a`
+- `video/output/recruiter_v2_editing_report.md`
+- `video/output/recruiter_v2_qa_report.md`
+- `video/output/recruiter_v2_contact_sheet.png`
+
+Do not overwrite the approved master. Generated media stays gitignored. Recapture needs Playwright’s ffmpeg helper (`playwright install ffmpeg`) after a cache cleanup.
