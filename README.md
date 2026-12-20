@@ -16,11 +16,11 @@ Architecture: [docs/ARCHITECTURE_OVERVIEW.md](docs/ARCHITECTURE_OVERVIEW.md). Do
 
 ## Product walkthrough
 
-<img src="docs/assets/contractiq-video-poster.png" alt="ContractIQ product walkthrough poster, 2 minutes 40 seconds, offline demonstration" width="100%">
+<img src="docs/assets/contractiq-video-poster.png" alt="ContractIQ product walkthrough poster, 1 minute 42 seconds, offline demonstration" width="100%">
 
-A 2:40 walkthrough has been rendered. **It will be hosted soon.** There is no public video URL yet, so this poster is a still, not a link.
+A 1:42 recruiter walkthrough has been rendered. **It will be hosted soon.** There is no public video URL yet, so this poster is a still, not a link.
 
-The local master is `video/output/contractiq-final-master.mp4` (about 8 MB, 1920×1080, original music bed, no narration). It stays gitignored so clones stay small. After it is published to an unlisted YouTube video or a GitHub Release, this section will link to that URL. Do not commit the binary, the silent master, or the scene recordings.
+The local master is `video/output/contractiq-recruiter-master-v2.mp4` (about 6 MB, 1920×1080, original music bed, no narration). It stays gitignored so clones stay small. After it is published to an unlisted YouTube video or a GitHub Release, this section will link to that URL. Do not commit the binary, the silent master, or the scene recordings.
 
 The take is the **offline** showcase and the fictional Lumen Harbor sample. It is simulated demonstration output, not live model inference.
 

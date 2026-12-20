@@ -2,7 +2,7 @@
 
 This index points to the documents that describe the implemented system. Phase diaries remain in the tree as history. Where a Phase 1 design note disagrees with a later report or the README, the later document wins.
 
-Start with the repository [README](../README.md), then [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md).
+Start with the repository [README](../README.md), then [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md). To restore this machine after time away, use [PROJECT_REPRODUCTION_GUIDE.md](PROJECT_REPRODUCTION_GUIDE.md).
 
 ## Architecture
 
@@ -62,6 +62,7 @@ Authoritative score artifacts live under `experiments/` on a research machine. T
 
 | Document | Role |
 | --- | --- |
+| [PROJECT_REPRODUCTION_GUIDE.md](PROJECT_REPRODUCTION_GUIDE.md) | Restore the venv, showcase, tests, Docker, research, and video pipeline |
 | [SHOWCASE_LOCAL_SETUP.md](SHOWCASE_LOCAL_SETUP.md) | Start, stop, and reset the local workspace |
 | [SHOWCASE_DEMO_WALKTHROUGH.md](SHOWCASE_DEMO_WALKTHROUGH.md) | Browser and command-line demo path |
 | [DEMO_GUIDE.md](DEMO_GUIDE.md) | Current local demonstration |
