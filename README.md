@@ -285,7 +285,7 @@ Not implemented:
 
 The offline provider is deterministic demonstration behaviour. It does not measure Luna or Terra quality.
 
-Hosted CI on `main` (workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml), run [50590497252](https://github.com/Murtaza1511/contractiq/actions/runs/50590497252)) reported **485 passed, 9 skipped, 7 deselected, 1 warning**. That is the default hosted suite from a clean checkout: no provider key, no raw CUAD files, no `experiments/` directory.
+Hosted CI on `main` (workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml), run [50596561867](https://github.com/Murtaza1511/contractiq/actions/runs/50596561867)) reported **485 passed, 9 skipped, 7 deselected, 1 warning**. That is the default hosted suite from a clean checkout: no provider key, no raw CUAD files, no `experiments/` directory.
 
 - The **7 deselected** tests need the local CUAD corpus. Hosted CI does not download CUAD, and the official test split stays sealed.
 - The **9 skipped** tests include Docker-dependent PostgreSQL or S3-compatible checks and historical research checks that read gitignored `experiments/` artefacts. Those artefacts can contain generation ids and are intentionally unpublished.
