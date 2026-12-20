@@ -36,6 +36,12 @@ backups/
 data/showcase-demo/
 .historical-demo-dir-unset/
 
+# Video studio generated media and temporary capture files
+video/output/**
+!video/output/.gitkeep
+video/tmp/**
+!video/tmp/.gitkeep
+
 # Terraform local state and working files. Do not commit secrets or plans.
 infrastructure/terraform/.terraform/
 infrastructure/terraform/*.tfstate

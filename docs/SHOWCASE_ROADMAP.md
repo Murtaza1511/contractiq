@@ -140,16 +140,36 @@ Status: audit complete. The repository is not ready for public release.
 
 ### S8. Private GitHub release candidate
 
-Status: staged for commit review. Nothing was committed or pushed. The repository remains private.
+Status: complete. The private repository is on `main`. Hosted GitHub Actions passed after the CI remediation commit.
 
-- Exact allowlist, staging, scans, and validation: `docs/PRIVATE_RELEASE_CANDIDATE.md`
-- Commit only when asked
-- Recording and portfolio video remain later work
+- Release commit: `f5e6bd809996fe885e0886b6292116b150e837b1`
+- CI remediation commit: `a5f4e97556491bb31a25988f8a5988a7c1a52a5d`
+- Hosted result: 485 passed, 9 skipped, 7 deselected, 0 failed
+- The repository remains private
+- Historical S8 preparation notes: `docs/PRIVATE_RELEASE_CANDIDATE.md`
+
+### S9. Professional product recording preparation
+
+Status: preparation complete. No portfolio video has been recorded.
+
+- Video plan: `docs/PORTFOLIO_VIDEO_PLAN.md`
+- Recording checklist: `docs/RECORDING_CHECKLIST.md`
+- Offline preparation script: `scripts/prepare_recording.py`
+- Preferred recorder on the current Mac: OBS Studio 33.0.3
+- The sample path remains the fictional Lumen Harbor agreement in the local workspace
+
+### S10.1. Master video production script
+
+Status: script complete. No portfolio video has been recorded.
+
+- Production script: `docs/MASTER_VIDEO_SCRIPT.md`
+- Shot list: `docs/MASTER_VIDEO_SHOT_LIST.md`
+- Target runtime: 2:40
+- The sample path remains the offline Lumen Harbor demonstration
 
 ### Later. Recording and portfolio material
 
-- Automated or carefully scripted screen recording of the local demo
-- 3–5 minute product video
+- Record the planned 2:40 walkthrough
 - LinkedIn and resume text that keeps the measured limits
 - No fabricated metrics
 

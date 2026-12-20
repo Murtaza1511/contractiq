@@ -68,6 +68,12 @@ Authoritative score artifacts live under `experiments/` on a research machine. T
 | [SHOWCASE_UI.md](SHOWCASE_UI.md) | Workspace architecture and auth boundary |
 | [SHOWCASE_SAMPLE_CONTRACT.md](SHOWCASE_SAMPLE_CONTRACT.md) | Fictional sample agreement |
 | [SHOWCASE_ROADMAP.md](SHOWCASE_ROADMAP.md) | Showcase phases |
+| [PORTFOLIO_VIDEO_PLAN.md](PORTFOLIO_VIDEO_PLAN.md) | 2–3 minute product recording sequence |
+| [MASTER_VIDEO_SCRIPT.md](MASTER_VIDEO_SCRIPT.md) | 2:40 production script, narration, and edit direction |
+| [MASTER_VIDEO_SHOT_LIST.md](MASTER_VIDEO_SHOT_LIST.md) | Scene-by-scene capture list |
+| [RECORDING_CHECKLIST.md](RECORDING_CHECKLIST.md) | macOS recording setup and take checklist |
+| [GITHUB_PORTFOLIO_READINESS.md](GITHUB_PORTFOLIO_READINESS.md) | GitHub first-screen audit and S11.2 implementation status |
+| [assets/](assets/) | README banner, video poster, and workspace screenshots |
 | [DOCKER_SETUP.md](DOCKER_SETUP.md) | Loopback container stack |
 | [CI.md](CI.md) | Hosted CI install, default tests, and optional local artefacts |
 | [REPOSITORY_CLEANUP_AUDIT.md](REPOSITORY_CLEANUP_AUDIT.md) | S6 inventory, retained research, and remaining public-release blockers |
@@ -86,4 +92,4 @@ Authoritative score artifacts live under `experiments/` on a research machine. T
 | [BACKUP_AND_RESTORE.md](BACKUP_AND_RESTORE.md) | Local backup procedure |
 | [OPERATIONS_RUNBOOK.md](OPERATIONS_RUNBOOK.md) | Operational checks |
 
-AWS design notes from Phase 17 are historical engineering records. They are not a deployment claim. Phase diaries stay in `docs/` and are indexed from [archive/README.md](archive/README.md). Current public-release findings are in [PUBLIC_RELEASE_SECURITY_AUDIT.md](PUBLIC_RELEASE_SECURITY_AUDIT.md). The staged private release candidate is in [PRIVATE_RELEASE_CANDIDATE.md](PRIVATE_RELEASE_CANDIDATE.md). The earlier S1 readiness note remains [SHOWCASE_PUBLIC_GITHUB_READINESS.md](SHOWCASE_PUBLIC_GITHUB_READINESS.md).
+AWS design notes from Phase 17 are historical engineering records. They are not a deployment claim. Phase diaries stay in `docs/` and are indexed from [archive/README.md](archive/README.md). Current public-release findings are in [PUBLIC_RELEASE_SECURITY_AUDIT.md](PUBLIC_RELEASE_SECURITY_AUDIT.md). The staged private release candidate is in [PRIVATE_RELEASE_CANDIDATE.md](PRIVATE_RELEASE_CANDIDATE.md). Recording preparation is in [PORTFOLIO_VIDEO_PLAN.md](PORTFOLIO_VIDEO_PLAN.md) and [RECORDING_CHECKLIST.md](RECORDING_CHECKLIST.md). The production script is [MASTER_VIDEO_SCRIPT.md](MASTER_VIDEO_SCRIPT.md). The earlier S1 readiness note remains [SHOWCASE_PUBLIC_GITHUB_READINESS.md](SHOWCASE_PUBLIC_GITHUB_READINESS.md).

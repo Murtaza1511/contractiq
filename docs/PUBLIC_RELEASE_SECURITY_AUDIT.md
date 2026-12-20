@@ -1,237 +1,274 @@
-# Public release security audit
+# Public release security and licensing audit
 
-Phase S7. 20 December 2026. This audit assesses whether the current working tree can become a public GitHub repository. It does not commit, push, stage, rewrite history, rotate credentials, or change visibility.
+Phase S12.1. 20 December 2026. Read-only except for this report. Secret values are not recorded.
 
-Secret values are not recorded here.
+The previous S7 audit in git history described HEAD `b707f6a` (one commit, hosted CI not yet run). This report supersedes it for the **current** working tree and the three-commit `main` history.
 
-## Verdict
+**Verdict: READY WITH CONDITIONS.**
 
-**NOT READY** for public release.
+No live credential, raw CUAD payload, or unexpected binary is in Git history or in the public-release candidate. The repository is still private. The intended first public snapshot is **not** the current `origin/main` tip: S11 portfolio assets and video-studio source remain uncommitted. Do not change visibility until that candidate is committed and hosted CI is green on the new commit.
 
-The working tree can be prepared for a later public commit, but the repository that GitHub would currently publish is still the first private commit. The current application, showcase, tests, CI workflow, and most documentation exist only as uncommitted work. Hosted CI has not run on this tree.
+This phase did not stage, commit, push, rotate credentials, delete files, or change GitHub settings.
+
+---
 
 ## 1. Repository state
 
-| Item | Value |
-| --- | --- |
-| Branch | `main` |
-| HEAD | `b707f6ae00eb6b3ff48134d22c1aef422af45126` |
-| Commits | 1 |
-| Remote | `https://github.com/Murtaza1511/contractiq.git` |
-| Visibility | Private. Not changed in this phase |
-| Tracked files | 224 |
-| Untracked, not ignored | 201 at the start of the later inventory; S7 then added audit documents |
-| Staged files | 0 |
-| `git status --short` at start | 179 lines |
+| Item | Value | Classification |
+| --- | --- | --- |
+| Branch | `main` tracking `origin/main` | No issue found |
+| HEAD | `a5f4e97556491bb31a25988f8a5988a7c1a52a5d` | No issue found |
+| Latest commit | `fix: make hosted CI reproducible without local research artifacts` | No issue found |
+| History | 3 commits (`b707f6a` → `f5e6bd8` → `a5f4e97`) | No issue found |
+| Remote | `https://github.com/Murtaza1511/contractiq.git` | No issue found |
+| Visibility | **Private** (`gh repo view`). Not changed | No issue found |
+| Tracked files | 429 | No issue found |
+| Staged files | **0**. This audit did not stage | No issue found |
+| Modified tracked | 4: `.gitignore`, `README.md`, `docs/README.md`, `docs/SHOWCASE_ROADMAP.md` | Acceptable documented limitation until committed |
+| Untracked, not ignored | 34 (S9–S11 docs, `docs/assets/`, video source, two scripts) | Acceptable documented limitation until committed |
+| Ignored generated media | `video/output/**`, `video/tmp/**` except `.gitkeep` | No issue found |
+| Hosted CI on HEAD | Run `50590497252` success. 485 passed, 9 skipped, 7 deselected, 1 warning | No issue found |
 
-`.gitignore` ignores live env files, `data/*` except `data/manifests/`, `experiments/`, SQLite files, logs, backups, and PDFs other than the fictional sample.
+`git status -sb`: `## main...origin/main` plus the four modifications and 34 untracked paths listed in section 9.
 
-Nothing was staged, committed, or pushed.
+Making the GitHub repository public **now** would publish HEAD without the README banner, screenshots, poster, or video-studio source. That is a **process condition**, not a secret leak.
 
-## 2. Secret security
+---
 
-Permissions after the S7 correction, values not printed:
+## 2. Secret scan results
 
-| File | Tracked | Ignored | Mode | Live provider key |
-| --- | --- | --- | --- | --- |
-| `.env` | No | Yes | `0600` | Present |
-| `docker/staging.env` | No | Yes | `0600` | Absent |
-| `docker/staging.worker.env` | No | Yes | `0600` | Placeholder only |
+Scanner: Gitleaks **8.30.1** (`/tmp/gitleaks`). Darwin arm64 SHA-256 `ba52fb1bfabbcde42f032afad3d6e0b19dff8ed105229a16e7caa338bbc0e84f`. Config `.gitleaks.toml` (extend default; dummy OpenRouter fixture strings allowlisted). `--redact` on every run. Allowlist was not expanded.
 
-S7 applied:
+| Scan | Scope | Result | Classification |
+| --- | --- | --- | --- |
+| Git history | 3 commits, ~3.28 MB | No leaks found | No issue found |
+| Tracked files | 429 | Covered by candidate copy | No issue found |
+| Public-release candidate | 463 files copied (tracked + untracked not ignored), ~3.41 MB scanned / 4.68 MB on disk | No leaks found | No issue found |
+| S11 subset | 35 files (README, portfolio docs, `docs/assets/`, video **source** only, capture scripts) | No leaks found | No issue found |
+| `scripts/ci/secret_scan.sh` | History + candidate, plus tracked-path guards | Passed | No issue found |
+| Ignored `.env` | Local only, mode `0600` | 1 finding, rule `generic-api-key`, redacted. Live provider key present on the workstation | Acceptable documented limitation |
+| Ignored `docker/staging.env` | Mode `0600` | No leaks found | No issue found |
+| Ignored `docker/staging.worker.env` | Mode `0600` | No leaks found | No issue found |
 
-```bash
-chmod 600 .env
-chmod 600 docker/staging.env
+Dummy test strings such as `sk-or-v1-phase165-do-not-log` remain allowlisted as exact fixtures. They are not live credentials.
+
+Templates (`.env.example`, `docker/*.example`, `demo/showcase.env.example`, `deploy/cloud-staging.env.example`, `infrastructure/terraform/terraform.tfvars.example`) hold empty keys or `replace-me`. **No issue found.**
+
+No `.pem`, `.key`, or PKCS files in the candidate. **No issue found.**
+
+`rg` hits for `/Users/` in `docs/PHASE_12_7_STAGED_DIFF_REVIEW.md` and `docs/PRIVATE_RELEASE_CANDIDATE.md` are **search-pattern notes** (`\| `/Users/` or `/home/` absolute path \| 0 \|`), not workstation paths. **No issue found.**
+
+**Do not print, commit, or screenshot `.env`.** The live key is a workstation risk if this machine is recorded or cloned locally. It is not a Git leak.
+
+---
+
+## 3. Dataset and licensing results
+
+| Check | Result | Classification |
+| --- | --- | --- |
+| Tracked PDFs | Only `demo/fixtures/lumen_harbor_services_agreement.pdf` (fictional sample, 5032 bytes) | No issue found |
+| PDFs in history | Same single path | No issue found |
+| Raw CUAD JSON/CSV/PDFs | Present on disk under gitignored `data/raw/`; `git check-ignore` matches `data/*` including `test.json`, `CUADv1.json`, `master_clauses.csv` | No issue found |
+| Official sealed test split | `test.json` ignored; not tracked; README and ADRs state it stays hashed and unscored | No issue found |
+| `experiments/` | Gitignored; local directories exist (`model_comparison`, `prompt_improvement`, …); not in candidate | No issue found |
+| SQLite / backups | `*.sqlite` ignored; none tracked | No issue found |
+| `data/manifests/` | Tracked: split ids, titles, CSV filenames, SHA-256 checksums, public download URLs. No contract body text | Acceptable documented limitation (CUAD attribution metadata, not redistribution) |
+| MIT vs CUAD | `LICENSE` is MIT for ContractIQ source. README: “CUAD is CC BY 4.0. That license covers the dataset, not this code.” | No issue found |
+| S11 docs/scripts | No CUAD file copies; capture script uses the fictional sample only | No issue found |
+| `scripts/download_cuad.py` | Downloader, not a payload | No issue found |
+
+`data/manifests/dataset_checksums.json` records hashes and upstream Hugging Face / GitHub URLs for CUAD files, including `test.json`. That is checksum and provenance, not the sealed JSON. Keep the CUAD CC BY 4.0 notice when those manifests stay public.
+
+---
+
+## 4. Generated-media results
+
+| Asset | Intent | Result | Classification |
+| --- | --- | --- | --- |
+| `docs/assets/contractiq-banner.svg` / `.png` | Publish | 1600×500 brand banner. No secrets in `strings` | No issue found |
+| `docs/assets/contractiq-video-poster.png` | Publish | 1920×1080, cursor-free results overview on `#1b2826`. `strings` clean | No issue found |
+| `docs/assets/screenshots/01`–`07` | Publish | 1440×900, cursor-free, fictional sample. `strings` clean of keys, `.env`, `/Users/`, `generation_id` | No issue found |
+| `video/output/contractiq-final-master.mp4` | Local only | Gitignored (`video/output/**`) | No issue found |
+| Scene WebMs | Local only | Gitignored | No issue found |
+| `video/tmp/` | Local only | Gitignored | No issue found |
+| `video/output/.gitkeep`, `video/tmp/.gitkeep` | Track | Un-ignored keepers | No issue found |
+| `video/` source | Publish | Pipeline, cards, mix, `requirements-video.txt`, original-music LICENSE | No issue found |
+| `scripts/capture_portfolio_assets.py` | Publish | Rebuilds banner/poster/screenshots; does not reset showcase-demo | No issue found |
+| Tracked PNG/MP4/WebM/ZIP | None on `main` today | No issue found | No issue found |
+| Candidate binary size | Screenshots + poster + banner ≈ 1.3 MB | Fine for Git | No issue found |
+
+Visual review (S11.2 / S11.2.1): screenshots show the fictional `lumen_harbor_services_agreement.pdf`, Demo run / `contractiq-offline-demo`, and lexical-support warnings. No address bar, no API key, no CUAD filenames.
+
+The README poster is a still. It is not a hosted video. README states the walkthrough will be hosted soon. **No issue found.**
+
+---
+
+## 5. Documentation accuracy
+
+S11 README and `docs/GITHUB_PORTFOLIO_READINESS.md`, plus existing architecture/evaluation pages:
+
+| Claim | README / docs | Classification |
+| --- | --- | --- |
+| 13 extraction fields | Present | No issue found |
+| Frozen 82-contract development experiment | Present; Luna/Terra near-tie; not a winner | No issue found |
+| Official CUAD test split sealed and unscored | Present | No issue found |
+| Semantic support not evaluated | `not_evaluated` in production copy | No issue found |
+| OCR not implemented in production | `needs_ocr` stop; “does not run an OCR engine” | No issue found |
+| Offline showcase is simulated, not live inference | Explicit on video section and run-details caption | No issue found |
+| Hosted CI 485 / 9 skipped / 7 deselected / 1 warning | README matches the S12 brief and run `50590497252` | No issue found |
+| Production accuracy | Not claimed. “Passing hosted CI does not make the system production-ready.” | No issue found |
+| Semantic entailment as a product feature | Not claimed | No issue found |
+| README relative links | 47 markdown links, 9 images; none missing | No issue found |
+| CI badge URL | `https://github.com/Murtaza1511/contractiq/actions/workflows/ci.yml/badge.svg` matches workflow filename `ci.yml` | No issue found |
+
+`docs/SHOWCASE_ROADMAP.md` still says hosted CI “0 failed” and does not mention the 1 warning. README is the public statement. **Acceptable documented limitation** (minor internal drift; not a false accuracy claim).
+
+CI badge will not render for anonymous viewers while the repository is private. **Acceptable documented limitation.**
+
+---
+
+## 6. Git history findings
+
+| Check | Result | Classification |
+| --- | --- | --- |
+| Gitleaks on 3 commits | No leaks | No issue found |
+| Live `.env` / staging env files in history | Not present as paths | No issue found |
+| Raw CUAD in history | Not present | No issue found |
+| Unexpected PDFs | None | No issue found |
+| Blobs > 500 KB in history | None | No issue found |
+| Credential committed then deleted | No evidence in 3-commit history | No issue found |
+| Author identity | GitHub account email on commits; MIT copyright “Murtaza Tinwala” | Acceptable documented limitation (public identity, not a secret) |
+
+Ignored files (`.env`, `data/raw/`, `experiments/`, `video/output/**`) are excluded from the candidate copy. **No issue found.**
+
+---
+
+## 7. Dependency and CI findings
+
+| Item | Result | Classification |
+| --- | --- | --- |
+| `requirements.lock` | Hash-pinned (`--hash=sha256`, 47 hashes). Docker and CI install `--require-hashes --no-deps` | No issue found |
+| `requirements-ci.lock` | Hash-pinned (9 hashes) | No issue found |
+| `scripts/ci/dependency_audit.py` | `pip-audit` on the production lock; HIGH/CRITICAL/UNKNOWN fail the job | No issue found |
+| pip-audit 2.10.1 on current lock | “No known vulnerabilities found.” Not proof of complete supply-chain security | No issue found |
+| GitHub Actions | `contents: read`. `actions/checkout` and `actions/setup-python` pinned by commit SHA. Gitleaks tarball SHA-256 checked in workflow | No issue found |
+| Hosted CI | Green on HEAD | No issue found |
+| Docker | `python:3.12.16-slim-bookworm` digest-pinned; lock installed with hashes; non-root `uid 10001` | No issue found |
+| Video extras | `video/requirements-video.txt`: `playwright==1.66.1`, `numpy==2.2.6`. Version-pinned, **not** hash-pinned, **not** in the production image or hosted test job | Acceptable documented limitation |
+| pip-audit CI install | Job runs `pip install pip-audit==2.10.1` without hashes | Acceptable documented limitation (auditor tool, not runtime) |
+
+Do not treat a clean pip-audit as a forever guarantee. Re-run before a later public tag if time has passed.
+
+---
+
+## 8. Outstanding risks
+
+| Risk | Severity | Classification | Action |
+| --- | --- | --- | --- |
+| Public visibility flipped before S11/S12 files are committed | Process | **Current release blocker** (for the *act of going public*, not for file eligibility) | Commit the candidate; wait for CI; then change visibility |
+| Live OpenRouter key in ignored `.env` | Workstation | Acceptable documented limitation | Keep ignored, mode `0600`. Do not screenshot. Rotation is out of scope here |
+| `experiments/` generation ids on disk | Local | Acceptable documented limitation | Stay gitignored |
+| Raw CUAD including `test.json` on disk | Local | Acceptable documented limitation | Stay gitignored. Do not `git add -A` |
+| `video/output/` ~8 MB master plus WebMs | Local | Acceptable documented limitation | Stay gitignored. Host later; do not commit |
+| Video Python extras without hashes | Supply chain (studio only) | Acceptable documented limitation | Optional later lock; not required for API image |
+| `SHOWCASE_ROADMAP.md` “0 failed” vs README “1 warning” | Docs drift | Acceptable documented limitation | Optional one-line fix in a later docs commit |
+| Private-repo CI badge | Cosmetic | Acceptable documented limitation | Resolves if the repo becomes public |
+| 77 historical `PHASE_*.md` diaries | Noise, not a secret | Acceptable documented limitation | Archive move is a later cleanup |
+
+No remediation was applied. Approval is required before any of the optional doc or visibility steps.
+
+---
+
+## 9. Files eligible for public release
+
+**Include:** every currently **tracked** path on `main` (429 files), plus the **untracked, not ignored** working-tree paths below, plus this audit file after it is saved.
+
+Untracked, not ignored (34), all eligible:
+
+```text
+docs/GITHUB_PORTFOLIO_READINESS.md
+docs/MASTER_VIDEO_SCRIPT.md
+docs/MASTER_VIDEO_SHOT_LIST.md
+docs/PORTFOLIO_VIDEO_PLAN.md
+docs/RECORDING_CHECKLIST.md
+docs/assets/README.md
+docs/assets/contractiq-banner.png
+docs/assets/contractiq-banner.svg
+docs/assets/contractiq-video-poster.png
+docs/assets/screenshots/01-empty-workspace.png
+docs/assets/screenshots/02-workspace-dashboard.png
+docs/assets/screenshots/03-upload.png
+docs/assets/screenshots/04-results-overview.png
+docs/assets/screenshots/05-notice-period.png
+docs/assets/screenshots/06-license-grant.png
+docs/assets/screenshots/07-run-details.png
+scripts/capture_portfolio_assets.py
+scripts/prepare_recording.py
+video/README.md
+video/assemble.py
+video/audio/LICENSE.md
+video/audio/compose.py
+video/capture/__init__.py
+video/capture/cursor.py
+video/capture/scenes.py
+video/capture/selectors.py
+video/graphics/README.md
+video/graphics/__init__.py
+video/graphics/cards.py
+video/mix.py
+video/output/.gitkeep
+video/pipeline.py
+video/requirements-video.txt
+video/tmp/.gitkeep
 ```
 
-Credentials were not modified or rotated.
+Modified tracked files eligible with their current working-tree content:
 
-Templates contain placeholders or non-secret configuration only:
+```text
+.gitignore
+README.md
+docs/README.md
+docs/SHOWCASE_ROADMAP.md
+```
 
-- `.env.example`: empty `OPENROUTER_API_KEY`
-- `docker/staging.env.example`: budget and retention settings
-- `docker/staging.worker.env.example`: `replace-me`
-- `demo/showcase.env.example`: empty `OPENROUTER_API_KEY`
-- `deploy/cloud-staging.env.example`: placeholder cloud names
-- `infrastructure/terraform/terraform.tfvars.example`: placeholder account and certificate values
+Already-tracked categories (unchanged eligibility from S8): `src/contractiq/`, `tests/`, `prompts/`, `demo/fixtures/` (fictional sample), `docs/` (architecture, evaluation, ADRs, phase diaries), `.github/workflows/ci.yml`, lockfiles, Docker/Compose examples, `db/postgres/`, `infrastructure/terraform/` source without state, `data/manifests/*.json`, `LICENSE`.
 
-No `.pem`, `.key`, or PKCS credential files were found in the working tree.
+**Exclude (present on disk, must not enter the public commit):**
 
-Local SQLite databases, showcase runtime state, CUAD files, and experiment artifacts remain on disk and gitignored. They were not deleted.
+```text
+.env
+docker/staging.env
+docker/staging.worker.env
+data/raw/                  # includes sealed test.json
+data/processed/
+data/showcase-demo/
+data/video-studio/
+data/readme-empty/
+experiments/
+*.sqlite
+backups/
+.venv/
+video/output/**            # except .gitkeep
+video/tmp/**               # except .gitkeep
+infrastructure/terraform/*.tfstate
+infrastructure/terraform/*.tfvars
+```
 
-## 3. Secret scanner
+Do not `git add -A`.
 
-Gitleaks was not on `PATH`. S7 downloaded Gitleaks `8.30.1` for Darwin arm64 from the official GitHub release and verified SHA-256 `b40ab0ae55c505963e365f271a8d3846efbc170aa17f2607f13df610a9aeb6a5`. The binary reported version `8.30.1`.
+---
 
-Scans used `--redact` and the existing `.gitleaks.toml`. The allowlist was not expanded.
+## 10. Final recommendation
 
-| Scan | Result |
+**READY WITH CONDITIONS.**
+
+| Question | Answer |
 | --- | --- |
-| Git history, 1 commit | No leaks found |
-| Tracked files, 224 files | No leaks found |
-| Untracked, not ignored files | No leaks found |
-| Working-tree public candidate, tracked plus untracked not ignored | No leaks found |
-| `scripts/ci/secret_scan.sh` | Passed |
-| Local `.env` | 1 finding, rule `generic-api-key`, redacted. This is the local live key. The file is ignored and untracked |
-| Local `docker/staging.env` | No leaks found |
-| Local `docker/staging.worker.env` | No leaks found |
+| Can these files be published without leaking secrets or CUAD payloads? | Yes, if ignored paths stay ignored |
+| Can visibility be switched on the current `origin/main` tip? | **No.** That tip lacks the S11 README media the project now presents |
+| Secret/CUAD/history blockers in Git? | None found |
+| Required before public GitHub | 1. Review and commit the eligible working-tree set (no ignored files). 2. Confirm hosted CI on that commit. 3. Then change visibility, if still desired |
 
-Dummy fixtures such as `sk-or-v1-phase165-do-not-log` remain allowlisted as exact test strings. They are not live credentials.
+This audit does not authorize a commit, a push, a visibility change, a credential rotation, or a video upload.
 
-No actual credential was found in Git history.
-
-## 4. Git history
-
-The repository has one commit. Live env files are not in that commit. History scan found no leaks. History was not rewritten.
-
-The first commit does not contain the current showcase or later engineering work. Publishing `main` today would publish an incomplete snapshot.
-
-## 5. Personal information and local paths
-
-S7 searched for `/Users/`, personal usernames, home-directory paths, and machine-specific LaunchAgent paths.
-
-Active application code and tests no longer contain personal home-directory paths. S6 had already removed the personal path from `backup.py`.
-
-S7 replacements:
-
-| Area | Previous issue | Remediation |
-| --- | --- | --- |
-| `scripts/study_evidence_verification_14_5.py` | Hardcoded personal demo path | `CONTRACTIQ_HISTORICAL_DEMO_DIR`, otherwise a non-existent local placeholder path |
-| `scripts/study_parser_recovery_14_6.py` | Hardcoded personal demo path | Same env var |
-| `scripts/study_glyph_shadow_15_1.py` | Hardcoded personal demo database path | Same env var |
-| `deploy/macos/com.contractiq.health.plist` | Personal interpreter and data paths | `REPLACE_WITH_ABSOLUTE_REPO_ROOT` placeholders |
-| Historical demo and monitoring notes | Personal checkout, demo, username, and uid paths | Generic placeholders |
-| S1 and S6 audit notes | Quoted the personal paths as findings | Rewritten to describe the finding without repeating the home directory |
-
-The authoritative demo directory was not opened.
-
-GitHub owner name and the copyright name in `LICENSE` are public project identity, not local machine paths. The private email address in the existing commit metadata was not copied into documentation.
-
-After remediation, the only remaining `/Users/` match in publishable project files is the historical search-pattern note in `docs/PHASE_12_7_STAGED_DIFF_REVIEW.md`.
-
-Local gitignored SQLite databases under `data/phase85_*`, `data/processed/`, and `data/showcase-demo/` still contain historical absolute paths. Those databases stay excluded from the public tree.
-
-## 6. CUAD licensing and redistribution
-
-CUAD v1 is documented as CC BY 4.0 by The Atticus Project. ContractIQ source is MIT. Those licenses are distinct.
-
-Local storage currently holds raw CUAD material under gitignored `data/raw/`, including PDFs, `CUADv1.json`, `train_separate_questions.json`, and the sealed `test.json`. Those files must not be published. The official 102-contract test split stays sealed and unpublished.
-
-Safe to include, with attribution and without claiming that ContractIQ owns the dataset:
-
-- Download instructions that point to the official Hugging Face and GitHub sources
-- Checksums and the frozen development-split manifest
-- Aggregate metrics and methodology already published in the research reports
-- CUAD contract ids, filenames, and titles in `data/manifests/`
-
-`data/manifests/dev_split.json` contains `contract_id`, `csv_filename`, and `train_title`. It does not contain contract text, gold spans, or secrets. Publishing those identifiers is a metadata disclosure, not a copy of the raw contracts. CC BY 4.0 attribution is still required if those identifiers are treated as dataset material.
-
-This audit does not claim a broader redistribution right than the documented CC BY 4.0 grant. Users should download CUAD from the official source.
-
-## 7. Public documentation review
-
-Current public-facing docs do not contain live keys or personal home-directory paths. They retain architecture, security, evaluation, and limits documentation.
-
-Historical phase diaries remain in `docs/` and are indexed from `docs/archive/README.md`. They are engineering records, not the current setup path.
-
-The current demo path is the showcase on port 8765 and `demo/fixtures/lumen_harbor_services_agreement.pdf`.
-
-## 8. CI readiness
-
-`.github/workflows/ci.yml` exists in the working tree and is untracked. It defines:
-
-- Gitleaks secret scan of history and the working tree
-- Static checks: compile, import, lock consistency, YAML, Compose
-- Pytest with `OPENROUTER_API_KEY` empty
-- `pip-audit` of the production lock, failing on HIGH or CRITICAL
-- Container build validation
-
-The workflow does not require repository secrets. Hosted CI cannot load gitignored CUAD files. `scripts/ci/run_tests.sh` deselects the corpus tests when the dataset is absent.
-
-Normal CI:
-
-- Secret scan
-- Static checks
-- Tests that do not need CUAD files
-- Dependency audit
-- Container build, on a runner with Docker
-
-Optional or local-only:
-
-- Full suite with the downloaded CUAD corpus
-- Docker PostgreSQL and S3-compatible tests, skipped when Docker is unavailable
-- Historical study scripts that need `CONTRACTIQ_HISTORICAL_DEMO_DIR`
-
-A clean public checkout also needs the untracked showcase, tests, CI workflow, sample PDF, and manifests. Those files are not on `main` yet.
-
-Python 3.12 is the declared requirement. CI pins 3.12.
-
-## 9. Remaining blockers
-
-1. The working tree is uncommitted. Public `main` is the first commit only.
-2. The CI workflow, sample PDF, manifests, showcase, and most current docs are untracked.
-3. A deliberate commit of the proposed public tree has not been reviewed or made.
-4. Hosted GitHub Actions have not run on the current tree.
-5. `experiments/` remains local until generation ids are sanitized. Eight experiment files matched a generation-id pattern.
-6. Raw CUAD files and the sealed test set must stay unpublished.
-7. Local `.env` still holds a live provider key. It is ignored and mode `0600`, but it must never be committed or screenshotted.
-8. Docker was unavailable locally, so PostgreSQL, S3, and container CI jobs were not re-run here.
-9. Production remains not ready. AWS deployment remains paused.
-
-## 10. Recommended release procedure
-
-Do not make the repository public in this phase.
-
-When a later release is explicitly requested:
-
-1. Review the proposed public manifest in `docs/PUBLIC_REPOSITORY_MANIFEST.md`.
-2. Confirm `.env`, Docker env files, `data/raw/`, `experiments/`, SQLite files, and showcase runtime remain ignored.
-3. Commit only the public-tree files. Do not commit secrets or raw CUAD data.
-4. Run hosted CI on the private repository.
-5. Re-run Gitleaks on the new commit history.
-6. Change visibility only after those checks pass and after an explicit request.
-
-## 11. Validation in this phase
-
-- Disk checked before tests: about 4.7 GiB free.
-- Environment files confirmed mode `0600` and untracked.
-- Final public-candidate Gitleaks scan: no leaks found.
-- Personal home-directory paths removed from publishable files, except the historical search-pattern note.
-- Static checks: compile, import, lock, YAML, and Compose passed.
-- Focused tests: `56 passed, 1 skipped`. The skip is the historical demo-PDF study, which now requires `CONTRACTIQ_HISTORICAL_DEMO_DIR`.
-- Full suite: `454 passed, 44 skipped, 0 failed`. The extra skip compared with the S6 suite is that historical demo-PDF test. The other 43 skips are Docker-dependent PostgreSQL or S3-compatible tests.
-- Documentation links from the README, docs index, and the two S7 audit pages: 88 checked, 0 missing.
-- Showcase restarted in offline mode. `/health` returned `ok` and the workspace returned HTTP 200. No provider call was made.
-- HEAD remained `b707f6ae00eb6b3ff48134d22c1aef422af45126`. Nothing was staged, committed, or pushed.
-
-## 12. Phase S8 private release-candidate update
-
-S8 prepared a staged private release candidate. The repository remains private. Nothing was committed or pushed.
-
-| Item | S8 result |
-| --- | --- |
-| Proposed file count | 428 |
-| Staged change count versus HEAD | 250 |
-| Index file count | 428 |
-| Gitleaks history | No leaks found |
-| Gitleaks staged snapshot | No leaks found |
-| `scripts/ci/secret_scan.sh` after staging | Passed |
-| Local `.env` | 1 redacted `generic-api-key` finding. Ignored and unstaged |
-| Full suite | `455 passed, 44 skipped, 0 failed` |
-| Hosted-CI equivalent without CUAD | `448 passed, 44 skipped, 7 deselected` |
-| Static checks | Passed |
-| `pip-audit` of `requirements.lock` | No known vulnerabilities found |
-| Documentation links | 92 checked, 0 missing |
-| Showcase | Offline demo completed. No provider call |
-| Hosted CI | Not run. Requires an approved push |
-| Verdict for commit review | READY FOR COMMIT REVIEW |
-| Verdict for public release | Still not ready |
-
-S8 corrected `scripts/ci/secret_scan.sh` so the intended sample PDF and `data/manifests/` can be tracked. The script still rejects live env files, other `data/` paths, other PDFs, SQLite files, `experiments/`, and backups.
-
-`git diff --cached --check` reported trailing whitespace in the fictional sample PDF xref table. Text files passed the same check. The PDF bytes were not rewritten.
-
-Remaining public-release blockers are unchanged in kind: no commit yet, hosted CI unverified, Docker jobs skipped locally, `experiments/` unpublished, raw CUAD unpublished, live local `.env`, and production not ready.
-
-Details: [PRIVATE_RELEASE_CANDIDATE.md](PRIVATE_RELEASE_CANDIDATE.md).
+Stop here.

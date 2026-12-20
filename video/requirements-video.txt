@@ -1,0 +1,4 @@
+# Video capture harness only. Do not install browsers from this file.
+# Use the already-installed Google Chrome via Playwright channel="chrome".
+playwright==1.66.1
+numpy==2.2.6

@@ -1,14 +1,92 @@
+<p align="center">
+  <img src="docs/assets/contractiq-banner.png" alt="ContractIQ — Evidence-Grounded Contract Intelligence" width="100%">
+</p>
+
 # ContractIQ — Evidence-Grounded Contract Intelligence
 
-*A document intelligence pipeline that extracts structured contractual information, validates evidence, and evaluates extraction quality.*
+[![CI](https://github.com/Murtaza1511/contractiq/actions/workflows/ci.yml/badge.svg)](https://github.com/Murtaza1511/contractiq/actions/workflows/ci.yml)
 
-ContractIQ reads a commercial-contract PDF, extracts a frozen set of 13 fields, and checks every quoted passage against the parsed document. The model proposes values and quotes. Deterministic code validates the schema, normalizes values, and decides whether each quote actually occurs in the text.
+A local document-intelligence pipeline that extracts a frozen set of **13 contract fields** from a PDF and checks every quoted passage against the parsed document.
 
-A fluent JSON answer is not evidence. The wording of a contract is spread across pages, the PDF text layer does not match an annotation character for character, and a citation can name a sentence the file does not contain. ContractIQ is the engineering around that problem: page-aware parsing, a versioned prompt and schema, quote verification that stays separate from model fluency, a sealed evaluation protocol, and a serving path that can survive a crash without spending the same budget twice.
+The model proposes values and quotes. Deterministic code validates schema 1.0.0, normalizes values, and decides whether each quote actually occurs in the text. A fluent JSON answer is not evidence.
 
 This repository is a production-oriented portfolio system. It is a local application with a measured research record. It is not a hosted product, and it is not legal advice.
 
 Architecture: [docs/ARCHITECTURE_OVERVIEW.md](docs/ARCHITECTURE_OVERVIEW.md). Documentation index: [docs/README.md](docs/README.md).
+
+## Product walkthrough
+
+<img src="docs/assets/contractiq-video-poster.png" alt="ContractIQ product walkthrough poster, 2 minutes 40 seconds, offline demonstration" width="100%">
+
+A 2:40 walkthrough has been rendered. **It will be hosted soon.** There is no public video URL yet, so this poster is a still, not a link.
+
+The local master is `video/output/contractiq-final-master.mp4` (about 8 MB, 1920×1080, original music bed, no narration). It stays gitignored so clones stay small. After it is published to an unlisted YouTube video or a GitHub Release, this section will link to that URL. Do not commit the binary, the silent master, or the scene recordings.
+
+The take is the **offline** showcase and the fictional Lumen Harbor sample. It is simulated demonstration output, not live model inference.
+
+## Workspace
+
+Captured from the real offline workspace at 1440×900. No address bar, no capture cursor, no live keys.
+
+| Empty workspace | Sample listed |
+| --- | --- |
+| <img src="docs/assets/screenshots/01-empty-workspace.png" alt="Empty ContractIQ workspace"> | <img src="docs/assets/screenshots/02-workspace-dashboard.png" alt="Workspace listing lumen_harbor_services_agreement.pdf"> |
+
+| Add contract | Results |
+| --- | --- |
+| <img src="docs/assets/screenshots/03-upload.png" alt="Add contract page with Use sample agreement"> | <img src="docs/assets/screenshots/04-results-overview.png" alt="Review page with extracted fields and Needs a closer look"> |
+
+| Notice Period — quote found, value not in quote | License Grant — not found |
+| --- | --- |
+| <img src="docs/assets/screenshots/05-notice-period.png" alt="Notice Period sixty (60) days with lexical warning and semantic support not evaluated"> | <img src="docs/assets/screenshots/06-license-grant.png" alt="License Grant not found, no supporting clause returned"> |
+
+<img src="docs/assets/screenshots/07-run-details.png" alt="Run details showing Demo run, offline-demo, contractiq-offline-demo, pypdfium2 5.15.2, schema 1.0.0">
+
+Run details on the sample: **Demo run**, provider `offline-demo`, actual model `contractiq-offline-demo`. The requested-model field can still show `~openai/gpt-luna-latest`. That is fixture metadata, not a live OpenRouter call.
+
+## What ContractIQ does
+
+ContractIQ reads a commercial-contract PDF, extracts thirteen CUAD categories, and records four separate facts for each field: the normalized value, whether the quote exists in the parsed text, whether the value is lexically supported by that quote, and semantic support. Production leaves `semantic_support` as `not_evaluated`.
+
+The wording of a contract is spread across pages. The PDF text layer does not match an annotation character for character. A citation can name a sentence the file does not contain. ContractIQ is the engineering around that problem: page-aware parsing, a versioned prompt and schema, quote verification that stays separate from model fluency, a sealed evaluation protocol, and a serving path that can survive a crash without spending the same budget twice.
+
+On the fictional sample:
+
+- **Renewal Term** is stored as `successive 12 month periods`. The quote `renews automatically for successive twelve` is in the PDF. The extracted value is not written in that passage.
+- **Notice Period To Terminate Renewal** is stored as `60 days`. The quote is `sixty (60) days`. Same split: quote found, value not in quote.
+- **License Grant** is **Not found**. The system reports the absence instead of inventing a grant.
+
+A located quote is not treated as proof that the stored value is correct.
+
+## Quick start
+
+Python 3.12 and the project virtualenv are enough. Docker is not required.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+.venv/bin/python -m contractiq.showcase start --detach
+```
+
+Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/). Choose **Try a sample agreement**, wait for the job, and review the extracted terms with their evidence quotes.
+
+```bash
+.venv/bin/python -m contractiq.showcase stop
+```
+
+The default showcase uses the offline demonstration provider. It needs no API key. The browser never receives the local API key.
+
+Optional live extraction:
+
+```bash
+export OPENROUTER_API_KEY
+.venv/bin/python -m contractiq.showcase start --live --detach
+```
+
+The key stays in the environment. It is not written into the repository. Live mode spends provider budget.
+
+Setup: [docs/SHOWCASE_LOCAL_SETUP.md](docs/SHOWCASE_LOCAL_SETUP.md). Walkthrough: [docs/SHOWCASE_DEMO_WALKTHROUGH.md](docs/SHOWCASE_DEMO_WALKTHROUGH.md). Sample PDF: [docs/SHOWCASE_SAMPLE_CONTRACT.md](docs/SHOWCASE_SAMPLE_CONTRACT.md).
 
 ## Stack
 
@@ -22,66 +100,6 @@ Used by the running system:
 - structlog, httpx, pytest
 
 Pins for the container image are in `requirements.lock`. pdfplumber 0.11.11 is used for the parser benchmark and for an optional shadow diagnostic. It is not the production parser.
-
-## Local demo
-
-Python 3.12 and the project virtualenv are enough. Docker is not required for this path.
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -e ".[dev]"
-.venv/bin/python -m contractiq.showcase start --detach
-```
-
-Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/). Choose **Try a sample agreement**, wait for the job, and review the extracted terms with their evidence quotes.
-
-Stop with:
-
-```bash
-.venv/bin/python -m contractiq.showcase stop
-```
-
-The default showcase mode uses the offline demonstration provider. It needs no API key. Run details on the review page distinguish a demo run from a live model run. The browser never receives the local API key.
-
-Optional live extraction:
-
-```bash
-export OPENROUTER_API_KEY
-.venv/bin/python -m contractiq.showcase start --live --detach
-```
-
-The key stays in the environment. It is not written into the repository. Live mode spends provider budget.
-
-Setup notes: [docs/SHOWCASE_LOCAL_SETUP.md](docs/SHOWCASE_LOCAL_SETUP.md). Walkthrough: [docs/SHOWCASE_DEMO_WALKTHROUGH.md](docs/SHOWCASE_DEMO_WALKTHROUGH.md). Demo guide: [docs/DEMO_GUIDE.md](docs/DEMO_GUIDE.md). Sample PDF: [docs/SHOWCASE_SAMPLE_CONTRACT.md](docs/SHOWCASE_SAMPLE_CONTRACT.md).
-
-## Product walkthrough
-
-The local workspace follows the same serving path as the API:
-
-1. **Upload a contract.** The API stores the PDF bytes. A second upload of the same bytes by the same tenant returns the existing document with `duplicate: true`.
-2. **Ingest and identify the document.** The blob name is the SHA-256 of the file. The original filename is metadata, not the storage key.
-3. **Parse PDF pages.** The worker, not the API, runs pypdfium2 and keeps page boundaries.
-4. **Build extraction context.** Full-document text is assembled within the configured token budget. Gold labels are not an input.
-5. **Call a configured model provider.** The default serving adapter is OpenRouter. The showcase can substitute a deterministic offline provider.
-6. **Validate structured output.** The completion must match schema 1.0.0. One repair call is allowed. A second schema failure is stored as a failed extraction.
-7. **Normalize values.** Dates, parties, titles, and durations are normalized in code after the model returns.
-8. **Verify evidence.** Each quote is searched in the parsed text. Existence, lexical support, and semantic support are recorded as separate facts.
-9. **Store and review results.** The workspace shows the 13 fields, the quotes, and any issues. A located quote is not treated as proof that the value is correct.
-
-```mermaid
-flowchart LR
-  upload[Upload PDF] --> api[FastAPI]
-  api --> blobs[Content-addressed blobs]
-  api --> jobs[Job queue]
-  jobs --> worker[Worker]
-  worker --> parse[pypdfium2 pages]
-  parse --> context[Extraction context]
-  context --> provider[Model provider]
-  provider --> schema[Pydantic schema]
-  schema --> evidence[Quote verification]
-  evidence --> review[Stored result]
-```
 
 ## Key engineering capabilities
 
@@ -104,6 +122,32 @@ flowchart LR
 **Repeatable evaluation experiments.** Research scoring is a separate program. Extraction, the API, and `ops` are tested so they do not import `contractiq.gold` or `contractiq.evaluation`. Published development scores are stored artifacts. They are not recomputed by opening the README.
 
 ## Architecture
+
+The local workspace follows the same serving path as the API:
+
+1. **Upload a contract.** The API stores the PDF bytes. A second upload of the same bytes by the same tenant returns the existing document with `duplicate: true`.
+2. **Ingest and identify the document.** The blob name is the SHA-256 of the file. The original filename is metadata, not the storage key.
+3. **Parse PDF pages.** The worker, not the API, runs pypdfium2 and keeps page boundaries.
+4. **Build extraction context.** Full-document text is assembled within the configured token budget. Gold labels are not an input.
+5. **Call a configured model provider.** The default serving adapter is OpenRouter. The showcase can substitute a deterministic offline provider.
+6. **Validate structured output.** The completion must match schema 1.0.0. One repair call is allowed. A second schema failure is stored as a failed extraction.
+7. **Normalize values.** Dates, parties, titles, and durations are normalized in code after the model returns.
+8. **Verify evidence.** Each quote is searched in the parsed text. Existence, lexical support, and semantic support are recorded as separate facts.
+9. **Store and review results.** The workspace shows the 13 fields, the quotes, and any issues.
+
+```mermaid
+flowchart LR
+  upload[Upload PDF] --> api[FastAPI]
+  api --> blobs[Content-addressed blobs]
+  api --> jobs[Job queue]
+  jobs --> worker[Worker]
+  worker --> parse[pypdfium2 pages]
+  parse --> context[Extraction context]
+  context --> provider[Model provider]
+  provider --> schema[Pydantic schema]
+  schema --> evidence[Quote verification]
+  evidence --> review[Stored result]
+```
 
 ```mermaid
 flowchart TB
@@ -150,20 +194,6 @@ flowchart TB
 
 PostgreSQL, S3-compatible object storage, tenant export, and loopback Docker/TLS exist as implemented or tested serving options. They are not the default local demo, and they are not a claimed cloud deployment. AWS infrastructure was designed and left undeployed. Details: [docs/ARCHITECTURE_OVERVIEW.md](docs/ARCHITECTURE_OVERVIEW.md).
 
-## Screenshots
-
-The repository currently has no screenshot image files. After capturing the local workspace, place them at:
-
-| Recommended file | What it should show |
-| --- | --- |
-| `docs/assets/screenshots/workspace-dashboard.png` | Workspace with the sample agreement listed |
-| `docs/assets/screenshots/upload-contract.png` | Add contract screen and sample action |
-| `docs/assets/screenshots/review-fields.png` | Thirteen extracted fields on the sample agreement |
-| `docs/assets/screenshots/review-evidence.png` | Renewal Term or Notice Period quote with the lexical warning |
-| `docs/assets/screenshots/run-details.png` | Run details showing a demo run or a live model run |
-
-Do not capture API keys, `.env`, or provider generation ids. The sample PDF is fictional demonstration data.
-
 ## Evaluation
 
 Ground truth is CUAD v1. The official split is 408 training contracts and 102 test contracts. ContractIQ ranks the training ids with seed `20261211` and freezes the first 82 as the development set in `data/manifests/dev_split.json`. The official test files are hashed and not scored. They were not used for tuning or model selection.
@@ -183,10 +213,10 @@ Evaluator v2.1. Experiment `20261212T153129Z-63e81c63`. Prompt v001. These figur
 
 | Model route | Micro-F1 |
 | --- | ---: |
-| Luna (`~openai/gpt-luna-latest`) | 0.696875 |
-| Terra (`~openai/gpt-terra-latest`) | 0.6965572457966372 |
+| Luna (`~openai/gpt-luna-latest`) | 0.6969 |
+| Terra (`~openai/gpt-terra-latest`) | 0.6966 |
 
-The gap is `0.0003177542033628` in [docs/RESEARCH_FINAL_REPORT.md](docs/RESEARCH_FINAL_REPORT.md). That gap is descriptive. It is not a significance test, and it does not choose a model. Macro-F1, precision, and recall also trade places: Terra has higher precision, Luna has higher recall. Strict v1 leans the other way by a small margin. On this run Terra cost `$2.04856225` and Luna cost `$0.215911725`. A cost difference is not a quality win.
+The stored values are `0.696875` and `0.6965572457966372`. Full precision lives in [docs/EVALUATION_METHODOLOGY.md](docs/EVALUATION_METHODOLOGY.md). The gap is `0.0003177542033628` in [docs/RESEARCH_FINAL_REPORT.md](docs/RESEARCH_FINAL_REPORT.md). That gap is descriptive. It is not a significance test, and it does not choose a model. Macro-F1, precision, and recall also trade places: Terra has higher precision, Luna has higher recall. Strict v1 leans the other way by a small margin. On this run Terra cost `$2.04856225` and Luna cost `$0.215911725`. A cost difference is not a quality win.
 
 The 10-contract pilot is a different sample. Its v2.1 micro-F1 was higher (Luna `0.8654970760233919`, Terra `0.8771929824561404`). That result does not transfer to the 82-contract set. Do not mix v1, v2.1, pilot, and 82-contract figures into one ranking.
 
@@ -206,13 +236,6 @@ ContractIQ records four different facts:
 | Semantic support | Does the quote entail the value? |
 
 Production currently verifies existence and lexical support. `semantic_support` stays `not_evaluated`.
-
-On the fictional sample agreement, the offline fixture returns:
-
-- **Renewal Term.** Value `successive 12 month periods`. Quote `renews automatically for successive twelve`. The quote is found. The extracted value is not written in that passage.
-- **Notice Period To Terminate Renewal.** Value `60 days`. Quote `sixty (60) days`. The quote is found. The extracted value is not written in that passage.
-
-The clause is in the PDF. The citation exists. The normalized value is still not lexically supported by the quoted span. A quote existing in a PDF does not establish that the stored value is supported by that quote. The review page keeps those warnings visible.
 
 Details: [docs/EVIDENCE_VERIFICATION.md](docs/EVIDENCE_VERIFICATION.md).
 
@@ -262,9 +285,13 @@ Not implemented:
 
 The offline provider is deterministic demonstration behaviour. It does not measure Luna or Terra quality.
 
-On 20 December 2026 the full test suite reported `455 passed, 44 skipped, 0 failed`. The 44 skips were 43 Docker-dependent PostgreSQL or S3-compatible tests and 1 historical demo-PDF study that needs `CONTRACTIQ_HISTORICAL_DEMO_DIR`. Docker was unavailable for that run. Passing tests do not make the system production-ready.
+Hosted CI on `main` (workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml), run [50590497252](https://github.com/Murtaza1511/contractiq/actions/runs/50590497252)) reported **485 passed, 9 skipped, 7 deselected, 1 warning**. That is the default hosted suite from a clean checkout: no provider key, no raw CUAD files, no `experiments/` directory.
 
-Current showcase status: [docs/SHOWCASE_ROADMAP.md](docs/SHOWCASE_ROADMAP.md). Readiness limits: [docs/PRODUCTION_READINESS.md](docs/PRODUCTION_READINESS.md).
+- The **7 deselected** tests need the local CUAD corpus. Hosted CI does not download CUAD, and the official test split stays sealed.
+- The **9 skipped** tests include Docker-dependent PostgreSQL or S3-compatible checks and historical research checks that read gitignored `experiments/` artefacts. Those artefacts can contain generation ids and are intentionally unpublished.
+- **485 is not the entire historical research suite.** Local machines that hold CUAD and stored experiment files run additional tests. Passing hosted CI does not make the system production-ready.
+
+Current showcase status: [docs/SHOWCASE_ROADMAP.md](docs/SHOWCASE_ROADMAP.md). Readiness limits: [docs/PRODUCTION_READINESS.md](docs/PRODUCTION_READINESS.md). CI install notes: [docs/CI.md](docs/CI.md).
 
 ## Other ways to run
 
@@ -274,7 +301,7 @@ Research tests do not call a model:
 .venv/bin/pytest -o addopts= --tb=line -q
 ```
 
-Hosted CI installs the hashed locks and the local project, then runs `scripts/ci/run_tests.sh`. Details: [docs/CI.md](docs/CI.md).
+Hosted CI installs the hashed locks and the local project, then runs `scripts/ci/run_tests.sh`.
 
 Local API and worker, without the showcase UI:
 
@@ -306,7 +333,9 @@ src/contractiq/
 prompts/extraction/v001.md
 demo/fixtures/   fictional sample agreement
 docs/            architecture, evaluation, research, operations
+docs/assets/     README banner, video poster, workspace screenshots
 docs/archive/    index of historical phase diaries
+video/           capture and assembly source; generated masters are gitignored
 tests/
 ```
 
@@ -324,6 +353,7 @@ Start at [docs/README.md](docs/README.md).
 | [docs/DEMO_GUIDE.md](docs/DEMO_GUIDE.md) | Current local demonstration |
 | [docs/ENGINEERING_CASE_STUDY.md](docs/ENGINEERING_CASE_STUDY.md) | Serving, budget, recovery |
 | [docs/RESEARCH_CASE_STUDY.md](docs/RESEARCH_CASE_STUDY.md) | Measurements, including rejected prompts |
+| [docs/GITHUB_PORTFOLIO_READINESS.md](docs/GITHUB_PORTFOLIO_READINESS.md) | GitHub first-screen audit and S11.2 notes |
 | [docs/archive/README.md](docs/archive/README.md) | Historical phase diaries and older demo notes |
 
 Phase 1 files (`docs/PRD.md`, `docs/SYSTEM_ARCHITECTURE.md`, `docs/TECH_STACK.md`, `docs/EXPERIMENT_PLAN.md`) are the original design. Where they disagree with the research report or this README, the later document wins. Repository inventory: [docs/REPOSITORY_CLEANUP_AUDIT.md](docs/REPOSITORY_CLEANUP_AUDIT.md).
@@ -333,6 +363,8 @@ Phase 1 files (`docs/PRD.md`, `docs/SYSTEM_ARCHITECTURE.md`, `docs/TECH_STACK.md
 ContractIQ source code is licensed under the MIT License. The license text is in [LICENSE](LICENSE).
 
 CUAD is CC BY 4.0. That license covers the dataset, not this code. ContractIQ output is not legal advice.
+
+The walkthrough music bed *Evidence Line* is original synthesis. The record is [video/audio/LICENSE.md](video/audio/LICENSE.md).
 
 ## Frozen configuration
 
