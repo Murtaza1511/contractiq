@@ -1,10 +1,90 @@
 # ContractIQ project reproduction guide
 
-Single restore-and-run reference for this workstation. Commands below were checked against the cleaned tree on 20 Dec 2026 (public `main` at `00d085b` plus local uncommitted video-studio and showcase files). S14 removed old video masters, silent cuts, wavs, Playwright’s ffmpeg helper cache, and Python caches. It kept `.venv`, the approved recruiter v2 master, scene webm/png pairs, video source, research data, and the protected showcase on port 8765.
+Single restore-and-run reference for this workstation. Public `main` after the S14.1 commits is `9e1ae71`. Recruiter v2 video source, PHASE 8 UI, and this guide are in GitHub.
 
-This document does not replace [SHOWCASE_LOCAL_SETUP.md](SHOWCASE_LOCAL_SETUP.md), [CI.md](CI.md), [DOCKER_SETUP.md](DOCKER_SETUP.md), or [video/README.md](../video/README.md). It tells you which of those to use, in order, after time away from the repo.
+On 20 Dec 2026 a space reclaim removed local packages and regenerable data so the Mac could breathe. Follow **§0** to put the project back, then the numbered sections for details.
 
-Do not treat a public GitHub clone as a full research machine. CUAD PDFs, `experiments/`, local SQLite workspaces, and rendered video masters are gitignored and are not reconstructed by cloning. Recruiter v2 Python sources are still untracked on this machine; until they are committed, a fresh clone cannot rebuild the approved film.
+This document does not replace [SHOWCASE_LOCAL_SETUP.md](SHOWCASE_LOCAL_SETUP.md), [CI.md](CI.md), [DOCKER_SETUP.md](DOCKER_SETUP.md), [CUAD_DATASET.md](CUAD_DATASET.md), or [video/README.md](../video/README.md).
+
+Do not treat a public GitHub clone as a full research machine. CUAD PDFs, `experiments/`, local SQLite workspaces, and rendered video masters are gitignored and are not reconstructed by cloning.
+
+---
+
+## 0. Restore after the 20 Dec 2026 space reclaim
+
+### What was removed (regenerable)
+
+| Removed | Approx. size | Why it was safe |
+| --- | --- | --- |
+| `.venv/` | ~359 MiB | Recreated with Python 3.12 and `pip install -e ".[dev]"` |
+| `data/raw/cuad/` | ~120 MiB | Official CUAD download via `scripts/download_cuad.py` and `scripts/download_dev_pdfs.py` |
+| `data/processed/` | ~27 MiB | Derived copies; rebuild from CUAD when needed |
+| Showcase runtimes `data/showcase-demo`, `data/video-studio`, `data/readme-empty`, `data/phase85_*` | small | Recreated by `python -m contractiq.showcase start` |
+| Python caches (`__pycache__`, `.pytest_cache`, `build/`) | small | Regenerated on import / test |
+| Local `docker/staging.env` copies | tiny | Recopied from `docker/*.env.example` |
+| Docker Desktop Linux VM (`Docker.raw` under `~/Library/Containers/com.docker.docker`, ~29 GiB on disk) | ~29 GiB | Optional. `Docker.app` stayed installed. macOS may leave a tiny container stub; first `open -a Docker` recreates the VM. Then `docker compose build` from [DOCKER_SETUP.md](DOCKER_SETUP.md) |
+
+### What was kept on this disk
+
+- Git clone at `/Users/murtazatinwala/Developer/code/python/contractiq` (`main` @ `9e1ae71`)
+- Python **3.12.14** at `~/.local/bin/python3.12` (do not use Homebrew `python3` 3.14)
+- Approved film `video/output/contractiq-recruiter-master-v2.mp4` (md5 `52284e7d2527f59291ae8412ed76af7a`, 6,055,430 bytes)
+- Scene captures `video/output/scenes/` (needed to rebuild the film without recapture)
+- `experiments/` (historical research artefacts; tests skip if this directory is absent)
+- `data/manifests/` (tracked frozen split and checksums)
+- `.env` if present (gitignored secrets)
+- `/Applications/Docker.app` and `/Applications/Google Chrome.app`
+- System FFmpeg at `/opt/homebrew/bin/ffmpeg`
+
+Do **not** delete the approved v2 master or `experiments/` as part of a later tidy-up unless you accept losing the bit-exact film and the stored research files.
+
+### Put the showcase back (usual path)
+
+```bash
+cd /Users/murtazatinwala/Developer/code/python/contractiq
+~/.local/bin/python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -U pip
+pip install -e ".[dev]"
+.venv/bin/python -m contractiq.showcase start --detach
+open http://127.0.0.1:8765/
+```
+
+Offline demo, no API key. Recreate the sample with `.venv/bin/python -m contractiq.showcase demo`.
+
+### Put CUAD research files back (optional)
+
+Needs network. Does not unseal the official test split for scoring.
+
+```bash
+.venv/bin/python scripts/download_cuad.py
+.venv/bin/python scripts/download_dev_pdfs.py
+```
+
+Checksums in `data/manifests/` must match. Do not score the sealed 102-contract test split.
+
+### Put Docker loopback back (optional)
+
+```bash
+open -a Docker
+# wait until `docker info` works
+cp docker/staging.env.example docker/staging.env
+cp docker/staging.worker.env.example docker/staging.worker.env
+docker compose build
+docker compose up -d
+```
+
+Details: [DOCKER_SETUP.md](DOCKER_SETUP.md). Not required to run the local showcase.
+
+### Put video extras back (optional)
+
+```bash
+.venv/bin/python -m pip install -r video/requirements-video.txt
+.venv/bin/python -m playwright install ffmpeg
+.venv/bin/python video/recruiter_v2.py
+```
+
+If the approved v2 master is still on disk with the published hash, mix writes `contractiq-recruiter-master-v2-rebuild.mp4` instead of overwriting it.
 
 ---
 
@@ -29,12 +109,12 @@ On this workstation, Homebrew `python3` is **3.14.4**. Do not create the project
 
 | Tool | This machine | When you need it |
 | --- | --- | --- |
-| Docker Engine + Compose | Docker Desktop installed; **daemon was stopped** on 20 Dec 2026 | Loopback HTTPS stack in `compose.yaml`. Not required for the showcase. |
+| Docker Engine + Compose | `/Applications/Docker.app` remains; the **local Linux VM was deleted** in the space reclaim | Loopback HTTPS stack in `compose.yaml`. Recreate the VM with `open -a Docker`, then §5. Not required for the showcase. |
 | Google Chrome | `/Applications/Google Chrome.app` | Video capture via Playwright `channel="chrome"`. |
 | System FFmpeg | `/opt/homebrew/bin/ffmpeg` 9.0.2 | Video assembly and mix. Separate from Playwright’s tiny recording helper. |
 | OpenRouter account | not required | Live extraction only. Incurs provider charges. |
-| CUAD v1 corpus | `data/raw/cuad/` on this machine (~120 MiB) | Seven corpus tests and local research. Not in the public clone. |
-| `experiments/` | ~4.3 MiB on this machine | Historical research-artifact tests. Gitignored. |
+| CUAD v1 corpus | **not on disk** after the space reclaim | Restore with `scripts/download_cuad.py` and `scripts/download_dev_pdfs.py`. Seven corpus tests deselect until then. |
+| `experiments/` | kept locally (~4.3 MiB) | Historical research-artifact tests. Gitignored. |
 
 ### Environment variables
 
@@ -65,7 +145,7 @@ A clone from GitHub is the published tree. It does **not** include:
 - `experiments/`
 - `data/showcase-demo/`
 - `video/output/` masters (gitignored)
-- local uncommitted video pipeline files listed in §7
+- local `.venv`, CUAD, and Docker images (restore with §0)
 
 This workstation already has the clone at `/Users/murtazatinwala/Developer/code/python/contractiq`.
 
@@ -210,7 +290,14 @@ The worker exits if the serving budget is missing.
 
 ## 5. Docker workflow
 
-Docker is **optional**. The showcase does not start it. Commands below are the verified loopback stack from [DOCKER_SETUP.md](DOCKER_SETUP.md) (run 13 Dec 2026, image `contractiq:local`). The Docker daemon was **not running** when this guide was written, so these were not re-executed that day.
+Docker is **optional**. The showcase does not start it. Commands below are the verified loopback stack from [DOCKER_SETUP.md](DOCKER_SETUP.md) (run 13 Dec 2026, image `contractiq:local`).
+
+The 20 Dec 2026 space reclaim **quit Docker Desktop and deleted its Linux VM** (`~/Library/Containers/com.docker.docker`, about 29 GiB). `/Applications/Docker.app` was left in place. The first launch after that creates a new empty VM. Then rebuild:
+
+```bash
+open -a Docker
+# wait until docker info succeeds
+```
 
 ### Build and start
 
@@ -257,7 +344,7 @@ docker image rm contractiq:local
 docker volume rm contractiq_contractiq-data contractiq_caddy-data contractiq_caddy-config
 ```
 
-Do **not** run `docker system prune -a` or `docker volume prune`. Those can delete resources from other projects. Docker Desktop’s data directory on this Mac is tens of gigabytes and is shared.
+Do **not** run `docker system prune -a` or `docker volume prune` while other projects’ images still matter. The space reclaim already removed the shared Docker Desktop VM. To reclaim that VM again later, quit Docker Desktop first, then delete `~/Library/Containers/com.docker.docker` only. Do not uninstall `Docker.app` unless you also want to reinstall the application from Docker’s site.
 
 ---
 
@@ -275,8 +362,8 @@ Do **not** run `docker system prune -a` or `docker volume prune`. Those can dele
 
 | Path | Why it is not in GitHub |
 | --- | --- |
-| `data/raw/cuad/` | Raw CUAD files. Gitignored. Official test split must stay sealed. |
-| `data/processed/` | Local processed PDF copies for experiments. Gitignored. |
+| `data/raw/cuad/` | Raw CUAD files. Gitignored. Official test split must stay sealed. Removed in the space reclaim; restore with §0. |
+| `data/processed/` | Local processed PDF copies for experiments. Gitignored. Removed in the space reclaim. |
 | `experiments/` | Stored predictions and reports. Can contain generation ids. Gitignored. |
 
 A public clone **cannot** reconstruct those artefacts. Do not imply otherwise. Do not score the official 102-contract CUAD test split.
@@ -476,10 +563,9 @@ docker compose down
 
 ## 10. What a public clone will not restore
 
-- Frozen 82-contract prediction files under `experiments/`
-- CUAD PDFs and CSV under `data/raw/cuad/`
-- Rendered `video/output/*.mp4` and `video/output/scenes/`
-- `data/showcase-demo` runtime
-- Local runtime under `data/showcase-demo`, `data/video-studio`, and `data/readme-empty`
+- Frozen 82-contract prediction files under `experiments/` (kept on this machine; not in GitHub)
+- CUAD PDFs and CSV under `data/raw/cuad/` (restore with §0)
+- Rendered `video/output/*.mp4` and `video/output/scenes/` (v2 master and scenes kept on this machine)
+- Showcase runtimes under `data/showcase-demo`, `data/video-studio`, and `data/readme-empty`
 
 Study the source in `src/`, `prompts/`, `tests/`, and `docs/` from GitHub. Study measurements from the committed reports. Study the approved film from `video/output/contractiq-recruiter-master-v2.mp4` on this disk.
