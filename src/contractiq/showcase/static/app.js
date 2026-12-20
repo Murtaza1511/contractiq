@@ -206,7 +206,7 @@ function renderDashboard() {
     <section class="panel">
       <div class="field-head">
         <h2>Recent contracts</h2>
-        <a href="#/upload">Add another</a>
+        ${state.documents.length ? `<a href="#/upload">Add another</a>` : ""}
       </div>
       ${state.documents.length === 0
         ? `<p class="empty">Your workspace is empty. Add a contract to get started.</p>`
@@ -354,7 +354,15 @@ function renderProgress(extraction, documentRecord) {
       </div>
       <p class="muted">Status updates as the contract is processed.</p>
       <ol class="progress-list">
-        ${steps.map((step, index) => `<li><span>${escapeHtml(statusLabel(step))}</span><span>${status === "failed" || status === "outcome_unknown" ? "—" : index <= currentIndex || status === "completed" ? "Done" : "Waiting"}</span></li>`).join("")}
+        ${steps.map((step, index) => {
+          const current = step === status || (status === "completed" && index === steps.length - 1);
+          const done = status === "failed" || status === "outcome_unknown"
+            ? "—"
+            : index <= currentIndex || status === "completed"
+              ? "Done"
+              : "Waiting";
+          return `<li class="${current ? "current" : ""}"><span>${escapeHtml(statusLabel(step))}</span><span>${done}</span></li>`;
+        }).join("")}
       </ol>
       ${status === "failed" ? `<div class="banner error">This extraction could not be finished${extraction.error_code ? ` (${escapeHtml(extraction.error_code)})` : ""}.</div>` : ""}
       ${status === "outcome_unknown" ? `<div class="banner warn">The outcome of this run is uncertain, so ContractIQ will not try it again.</div>` : ""}
@@ -417,13 +425,14 @@ function semanticLabel(value) {
 
 function evidenceBlock(evidence) {
   const lexicalClass = evidence.lexical_support === "not_supported" ? "warn" : evidence.lexical_support === "supported" ? "ok" : "";
+  const semanticClass = evidence.semantic_support === "not_evaluated" ? "unevaluated" : "";
   return `
     <blockquote class="quote">${escapeHtml(evidence.quote)}</blockquote>
     <div class="meta-row">
-      <span class="pill">Page ${evidence.page_number ?? "—"}</span>
-      <span class="pill">${escapeHtml(existenceLabel(evidence.existence))}</span>
+      <span class="pill">${escapeHtml(`Page ${evidence.page_number ?? "—"}`)}</span>
+      <span class="pill ${evidence.existence === "missing" ? "warn" : evidence.existence === "ambiguous" ? "" : "ok"}">${escapeHtml(existenceLabel(evidence.existence))}</span>
       <span class="pill ${lexicalClass}">${escapeHtml(lexicalLabel(evidence.lexical_support))}</span>
-      <span class="pill">${escapeHtml(semanticLabel(evidence.semantic_support))}</span>
+      <span class="pill ${semanticClass}">${escapeHtml(semanticLabel(evidence.semantic_support))}</span>
     </div>
     ${evidence.lexical_support === "not_supported"
       ? `<p class="muted">The quote was found in the document, but the extracted value is not written in that passage.</p>`
@@ -437,6 +446,17 @@ function fieldSummary(field) {
   if (evidence && evidence.lexical_support === "not_supported") return "Quote found, value not in quote";
   if (evidence) return existenceLabel(evidence.existence);
   return fieldStateLabel(field.state);
+}
+
+function fieldChipClass(field) {
+  if (field.state === "absent") return "absent";
+  if (field.state === "evidence_unsupported" || field.state === "extraction_failed") {
+    return field.state;
+  }
+  const evidence = (field.evidence && field.evidence[0]) || null;
+  if (evidence && evidence.lexical_support === "not_supported") return "warn";
+  if (field.state === "present") return "present";
+  return field.state || "";
 }
 
 function highlightValue(fields, fieldId) {
@@ -475,12 +495,15 @@ function renderResults(result, documentRecord) {
     <section class="stack" style="margin-top:20px">
       <h2>Extracted terms</h2>
       <div class="field-list">
-        ${fields.map((field) => `
-          <details class="field-card" ${field.evidence && field.evidence.some((item) => item.lexical_support === "not_supported") ? "open" : ""}>
+        ${fields.map((field) => {
+          const chip = fieldChipClass(field);
+          const open = field.evidence && field.evidence.some((item) => item.lexical_support === "not_supported");
+          return `
+          <details class="field-card ${escapeHtml(chip)}" ${open ? "open" : ""}>
             <summary>
-              <span>${escapeHtml(field.field_id)}</span>
-              <span>${escapeHtml(field.state === "absent" ? "Not found" : formatValue(field.value))}</span>
-              <span class="status ${escapeHtml(field.state)}">${escapeHtml(fieldSummary(field))}</span>
+              <span class="field-name">${escapeHtml(field.field_id)}</span>
+              <span class="field-value">${escapeHtml(field.state === "absent" ? "Not found" : formatValue(field.value))}</span>
+              <span class="status ${escapeHtml(chip)}">${escapeHtml(fieldSummary(field))}</span>
             </summary>
             <div class="field-body">
               <div>
@@ -488,12 +511,13 @@ function renderResults(result, documentRecord) {
                 <p class="value">${escapeHtml(field.state === "absent" ? "Not found" : formatValue(field.value))}</p>
               </div>
               ${field.evidence && field.evidence.length
-                ? field.evidence.map((item) => `<div><p class="kicker">Evidence quote</p>${evidenceBlock(item)}</div>`).join("")
+                ? field.evidence.map((item) => `<div><p class="kicker">In the document</p>${evidenceBlock(item)}</div>`).join("")
                 : `<p class="muted">No evidence quote was returned for this term.</p>`}
               ${field.failure_detail ? `<div class="banner warn">${escapeHtml(field.failure_detail)}</div>` : ""}
             </div>
           </details>
-        `).join("")}
+        `;
+        }).join("")}
       </div>
     </section>
     <details class="run-details">

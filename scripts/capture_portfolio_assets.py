@@ -18,7 +18,7 @@ from playwright.sync_api import sync_playwright
 REPO = Path(__file__).resolve().parents[1]
 ASSETS = REPO / "docs" / "assets"
 SHOTS = ASSETS / "screenshots"
-VIDEO_MASTER = REPO / "video" / "output" / "contractiq-final-master.mp4"
+VIDEO_MASTER = REPO / "video" / "output" / "contractiq-recruiter-master-v2.mp4"
 VIDEO_STUDIO = REPO / "data" / "video-studio"
 EMPTY_DIR = REPO / "data" / "readme-empty"
 PYTHON = REPO / ".venv" / "bin" / "python"
@@ -282,15 +282,12 @@ def render_video_poster(path: Path) -> None:
         fill=PAPER,
         anchor="ls",
     )
-    draw.text((240, 1056), "Product walkthrough  ·  2:40", font=sans(15), fill=MUTED, anchor="ls")
+    draw.text((240, 1056), "Product walkthrough  ·  1:42", font=sans(15), fill=MUTED, anchor="ls")
     canvas.save(path, "PNG", optimize=True)
 
 
 def main() -> int:
     SHOTS.mkdir(parents=True, exist_ok=True)
-    write_banner_svg(ASSETS / "contractiq-banner.svg")
-    render_banner_png(ASSETS / "contractiq-banner.png")
-    render_video_poster(ASSETS / "contractiq-video-poster.png")
 
     started_empty = False
     started_studio = False
@@ -311,6 +308,10 @@ def main() -> int:
             stop_showcase(EMPTY_DIR)
         if started_studio:
             stop_showcase(VIDEO_STUDIO)
+
+    write_banner_svg(ASSETS / "contractiq-banner.svg")
+    render_banner_png(ASSETS / "contractiq-banner.png")
+    render_video_poster(ASSETS / "contractiq-video-poster.png")
 
     print("wrote", ASSETS)
     for path in sorted(ASSETS.rglob("*")):
