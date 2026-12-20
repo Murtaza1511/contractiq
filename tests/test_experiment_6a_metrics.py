@@ -3,6 +3,8 @@
 import sys
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
@@ -30,6 +32,10 @@ def test_false_positive_and_false_negative_both_count_on_a_wrong_value():
     assert scores["precision"] == 0.5
 
 
+@pytest.mark.skipif(
+    not experiment.DRAFT.is_file(),
+    reason="Local research artefact experiments/prompt_improvement/phase_6/prompt_v002_parties_draft.md is absent. Default CI does not publish experiments/. Party-set measurement tests in this module still run.",
+)
 def test_party_draft_keeps_the_v001_field_template():
     draft = experiment._load_draft()
     baseline = load_prompt("v001")

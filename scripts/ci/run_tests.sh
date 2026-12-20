@@ -6,6 +6,8 @@ set -eu
 ROOT=$(CDPATH= cd -- "$(dirname "$0")/../.." && pwd)
 cd "$ROOT"
 PYTHON=${PYTHON:-python}
+# Child processes do not inherit pytest's pythonpath setting.
+export PYTHONPATH="${ROOT}/src${PYTHONPATH:+:${PYTHONPATH}}"
 
 CORPUS_TESTS="
 tests/test_gold.py::test_checksums_match_the_downloaded_files
@@ -16,6 +18,10 @@ tests/test_parsing_and_ingestion.py::test_pdfium_reads_real_cuad_pdfs_with_stabl
 tests/test_parsing_and_ingestion.py::test_pdfplumber_also_reads_the_same_files
 tests/test_parsing_and_ingestion.py::test_ingestion_hashes_and_identifies_without_labels
 "
+
+if [ ! -d experiments ]; then
+  echo "Local experiments/ artefacts are absent. Historical research-artifact tests will skip with an explicit reason."
+fi
 
 if [ -f data/raw/cuad/master_clauses.csv ] && [ -f data/manifests/dev_split.json ]; then
   echo "CUAD corpus is present. Running the full suite."

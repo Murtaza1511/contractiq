@@ -274,6 +274,8 @@ Research tests do not call a model:
 .venv/bin/pytest -o addopts= --tb=line -q
 ```
 
+Hosted CI installs the hashed locks and the local project, then runs `scripts/ci/run_tests.sh`. Details: [docs/CI.md](docs/CI.md).
+
 Local API and worker, without the showcase UI:
 
 ```bash

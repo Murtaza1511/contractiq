@@ -5,6 +5,8 @@ import csv
 import hashlib
 from pathlib import Path
 
+import pytest
+
 from contractiq.config import PROMPT_VERSION
 from contractiq.extraction.prompt import load_prompt
 
@@ -43,10 +45,22 @@ def test_production_prompt_is_still_v001():
     assert installed == ["v001.md", "v001_lexicon.json"]
     digest = hashlib.sha1((PRODUCTION / "v001.md").read_bytes()).hexdigest()
     assert digest == V001_SHA1
-    assert (PHASE / "prompt_v001_baseline.md").read_bytes() == (PRODUCTION / "v001.md").read_bytes()
     assert load_prompt("v001").version == "v001"
 
 
+@pytest.mark.skipif(
+    not (PHASE / "prompt_v001_baseline.md").is_file(),
+    reason="Local research artefact experiments/prompt_improvement/phase_6/prompt_v001_baseline.md is absent. Default CI does not publish experiments/. Production prompt freeze is still checked.",
+)
+def test_phase6_baseline_matches_production_prompt():
+    assert (PHASE / "prompt_v001_baseline.md").read_bytes() == (PRODUCTION / "v001.md").read_bytes()
+
+
+@pytest.mark.skipif(
+    not (PHASE / "prompt_v002_parties_draft.md").is_file()
+    or not (PHASE / "prompt_v003_explicit_dates_draft.md").is_file(),
+    reason="Local research artefacts experiments/prompt_improvement/phase_6 prompt drafts are absent. Default CI does not publish experiments/.",
+)
 def test_drafts_are_not_installed_and_do_not_derive_expiration():
     for name in ("prompt_v002_parties_draft.md", "prompt_v003_explicit_dates_draft.md"):
         text = (PHASE / name).read_text(encoding="utf-8")
@@ -66,6 +80,12 @@ def test_drafts_are_not_installed_and_do_not_derive_expiration():
     assert "Agreement date, effective date, and expiration date are different fields." in dates
 
 
+@pytest.mark.skipif(
+    not (PHASE / "failure_examples.csv").is_file()
+    or not (PHASE / "prompt_v002_parties_draft.md").is_file()
+    or not (PHASE / "prompt_v003_explicit_dates_draft.md").is_file(),
+    reason="Local research artefacts experiments/prompt_improvement/phase_6 drafts or failure_examples.csv are absent. Default CI does not publish experiments/.",
+)
 def test_drafts_do_not_contain_failure_example_labels():
     rows = list(csv.DictReader((PHASE / "failure_examples.csv").open(encoding="utf-8")))
     assert {row["failure_category"] for row in rows} >= REQUIRED

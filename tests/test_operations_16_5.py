@@ -144,6 +144,9 @@ def _fresh(serving: Path) -> None:
 
 def _env(data_dir: Path) -> dict[str, str]:
     env = {key: value for key, value in os.environ.items() if key != "OPENROUTER_API_KEY"}
+    src = str(ROOT / "src")
+    current = env.get("PYTHONPATH", "")
+    env["PYTHONPATH"] = src if not current else src + os.pathsep + current
     env["CONTRACTIQ_DATA_DIR"] = str(data_dir)
     env["CONTRACTIQ_MIN_FREE_BYTES"] = "1"
     env.pop("CONTRACTIQ_SERVING_BUDGET_USD", None)

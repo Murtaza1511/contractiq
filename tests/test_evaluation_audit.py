@@ -228,6 +228,10 @@ def test_audit_ambiguous_evidence_cannot_carry_a_unique_offset() -> None:
         )
 
 
+@pytest.mark.skipif(
+    not V2_REPORT.is_file() or not V1_CSV.is_file() or not V2_CHANGES.is_file(),
+    reason="Local research artefacts under experiments/model_comparison/ are absent. Default CI does not publish experiments/. Evaluation logic tests in this module still run.",
+)
 def test_audit_published_scores_still_reconcile() -> None:
     report = json.loads(V2_REPORT.read_text(encoding="utf-8"))
     assert report["evaluation_version"] == "v2"

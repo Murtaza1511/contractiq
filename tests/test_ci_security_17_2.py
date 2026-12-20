@@ -47,6 +47,17 @@ def test_ci_scripts_do_not_upgrade_or_publish() -> None:
     assert "OPENROUTER_API_KEY" not in container or "provider key" in container
 
 
+def test_ci_installs_the_local_project_without_reinstalling_locked_dependencies() -> None:
+    text = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+    assert "pip install --require-hashes --no-deps -r requirements.lock" in text
+    assert "pip install --require-hashes --no-deps -r requirements-ci.lock" in text
+    assert "pip install --no-deps --no-build-isolation ." in text
+    lock = (ROOT / "requirements-ci.lock").read_text(encoding="utf-8")
+    assert "setuptools==" in lock
+    script = (ROOT / "scripts" / "ci" / "run_tests.sh").read_text(encoding="utf-8")
+    assert "PYTHONPATH=" in script
+
+
 def test_secret_scan_allows_only_manifests_and_the_sample_pdf() -> None:
     text = (ROOT / "scripts" / "ci" / "secret_scan.sh").read_text(encoding="utf-8")
     assert "data/manifests/" in text

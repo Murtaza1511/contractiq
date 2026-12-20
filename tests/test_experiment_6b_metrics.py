@@ -3,6 +3,8 @@
 import sys
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
@@ -88,6 +90,10 @@ def test_collapsed_dates_are_not_counted_as_distinguished():
     assert swapped["distinguished"] is False
 
 
+@pytest.mark.skipif(
+    not experiment.DRAFT.is_file(),
+    reason="Local research artefact experiments/prompt_improvement/phase_6/prompt_v003_explicit_dates_draft.md is absent. Default CI does not publish experiments/. Date measurement tests in this module still run.",
+)
 def test_date_draft_keeps_v001_fields_and_does_not_add_party_rules():
     draft = experiment._load_draft()
     baseline = load_prompt("v001")

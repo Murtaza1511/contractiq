@@ -121,10 +121,15 @@ from pathlib import Path
 from contractiq.ops.health import sync_alert_history
 print(json.dumps(sync_alert_history(Path(sys.argv[1]), ["backup_failed"])))
 """
+    env = os.environ.copy()
+    src = str(Path(__file__).resolve().parents[1] / "src")
+    current = env.get("PYTHONPATH", "")
+    env["PYTHONPATH"] = src if not current else src + os.pathsep + current
     processes = [
         subprocess.Popen(
             [sys.executable, "-c", script, str(serving)],
             cwd=tmp_path,
+            env=env,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             text=True,

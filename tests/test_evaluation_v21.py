@@ -183,6 +183,10 @@ def test_v21_reuses_v2_outside_party_parentheticals() -> None:
     }
 
 
+@pytest.mark.skipif(
+    not (ROOT / "experiments" / "model_comparison" / "v2_1" / "model_metrics.json").is_file(),
+    reason="Local research artefact experiments/model_comparison/v2_1/model_metrics.json is absent. Default CI does not publish experiments/. v2.1 comparison logic tests in this module still run.",
+)
 def test_v21_stored_pilot_keeps_v2_party_counts() -> None:
     payload = json.loads((ROOT / "experiments" / "model_comparison" / "v2_1" / "model_metrics.json").read_text())
     assert payload["evaluation_version"] == "v2.1"
@@ -203,6 +207,10 @@ def test_v21_stored_pilot_keeps_v2_party_counts() -> None:
         assert "v2.1" in text
 
 
+@pytest.mark.skipif(
+    not all((ROOT / relative).is_file() for relative in HISTORICAL_SHA1),
+    reason="Local historical evaluation artefacts under experiments/model_comparison/ are absent. Default CI does not publish experiments/. Frozen hashes are checked only when those files are present.",
+)
 def test_v1_and_v2_artifact_hashes_are_unchanged() -> None:
     for relative, digest in HISTORICAL_SHA1.items():
         payload = (ROOT / relative).read_bytes()

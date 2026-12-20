@@ -12,12 +12,15 @@ from contractiq.ops.permissions import prepare_serving_tree
 
 
 def _child_env(data_dir: Path, **extra: str) -> dict[str, str]:
+    src = str(Path(__file__).resolve().parents[1] / "src")
+    current = os.environ.get("PYTHONPATH", "")
     env = {
         "PATH": os.environ["PATH"],
         "HOME": str(data_dir),
         "LANG": "C.UTF-8",
         "PYTHONDONTWRITEBYTECODE": "1",
         "CONTRACTIQ_DATA_DIR": str(data_dir),
+        "PYTHONPATH": src if not current else src + os.pathsep + current,
     }
     env.update(extra)
     return env

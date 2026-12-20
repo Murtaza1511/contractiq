@@ -69,6 +69,7 @@ Authoritative score artifacts live under `experiments/` on a research machine. T
 | [SHOWCASE_SAMPLE_CONTRACT.md](SHOWCASE_SAMPLE_CONTRACT.md) | Fictional sample agreement |
 | [SHOWCASE_ROADMAP.md](SHOWCASE_ROADMAP.md) | Showcase phases |
 | [DOCKER_SETUP.md](DOCKER_SETUP.md) | Loopback container stack |
+| [CI.md](CI.md) | Hosted CI install, default tests, and optional local artefacts |
 | [REPOSITORY_CLEANUP_AUDIT.md](REPOSITORY_CLEANUP_AUDIT.md) | S6 inventory, retained research, and remaining public-release blockers |
 | [PUBLIC_RELEASE_SECURITY_AUDIT.md](PUBLIC_RELEASE_SECURITY_AUDIT.md) | S7 secret, history, licensing, and CI readiness audit |
 | [PUBLIC_REPOSITORY_MANIFEST.md](PUBLIC_REPOSITORY_MANIFEST.md) | Proposed public, excluded, and review file categories |
